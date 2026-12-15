@@ -5,16 +5,19 @@ import Homepage from "./pages/Homepage";
 import SignInPage from "./pages/auth/SigninPage";
 import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
+
 function App() {
   return (
-    <div>
-      <Navbar/>
-      <Routes>
-        <Route path="/" element={<Homepage />} />
-        <Route path="/sign-up" element={<SignupPage />} />
-        <Route path="/sign-in" element={<SignInPage />} />
-        <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-      </Routes>
+    <div className="app-layout">
+      <Navbar />
+
+      <main className="app-content">
+        <Routes>
+          <Route path="/" element={<Homepage />} />
+          <Route path="/sign-up" element={<SignupPage />} />
+          <Route path="/sign-in" element={<SignInPage />} />
+        </Routes>
+      </main>
     </div>
   );
 }

@@ -1,23 +1,49 @@
-import { Link } from 'react-router'
-import { useAuth } from '../context/AuthContext'
+import { Link, NavLink } from "react-router";
+import { useAuth } from "../context/AuthContext";
+import jamaaLogo from "../assets/jamaa_logo.png";
+import '../style/Navbar.css';
 
 function Navbar() {
-  const { logout, user} = useAuth()
+  const { logout, user } = useAuth();
+
   return (
-    <nav>
-      <Link to='/'>Homepage</Link> 
-      {user 
-      ? 
-      (<>
-      <Link to='/dashboard'>Dashboard</Link>
-      <button onClick={logout}>Sign Out</button>
-      </>) : 
-      (<>
-        <Link to='/sign-up'>Sign Up</Link>
-        <Link to='/sign-in'>Sign In</Link>
-      </>)}
-    </nav>
-  )
+    <aside className="sidebar">
+
+      <Link className="sidebar-brand" to="/">
+        <img src={jamaaLogo} alt="Jamaa Logo" />
+      </Link>
+
+      <nav className="sidebar-links">
+
+        <NavLink to="/" end>
+          Homepage
+        </NavLink>
+      </nav>
+
+      <div className="sidebar-footer">
+        {user ? (
+          <div className="sidebar-account">
+
+            <div className="sidebar-avatar">
+              {user.username?.charAt(0).toUpperCase() || "J"}
+            </div>
+
+            <div>
+              <strong>{user.username}</strong>
+              <button onClick={logout}>Sign Out</button>
+            </div>
+
+          </div>
+        ) : (
+          <div className="sidebar-auth">
+            <Link to="/sign-in">Sign In</Link>
+            <Link to="/sign-up">Sign Up</Link>
+          </div>
+        )}
+      </div>
+
+    </aside>
+  );
 }
 
-export default Navbar
+export default Navbar;

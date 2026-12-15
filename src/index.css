@@ -1,7 +1,66 @@
-.error{
-    color: red
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Main Colors */
+  --forest-green: #254D40;
+  --parchment: #F7F4EC;
+  --ivory: #FFFEFA;
+  --sage: #EAF0E5;
+  --sage-green: #658665;
+
+  /* Accent Colors */
+  --terracotta: #A56C47;
+  --taupe: #805E50;
+
+  /* Text Colors */
+  --text-primary: #263330;
+  --text-secondary: #586860;
+
+  /* Borders and Backgrounds */
+  --border: #E3E3D8;
+  --sidebar-bg: #FAF8F1;
+  --map-bg: #D9E9E7;
+  --match-bg: #DFEADC;
+
+  /* Fonts */
+  --font-primary: 'DM Sans', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-brand: 'Playfair Display', Georgia, serif;
 }
 
-nav a{
-    margin-right: 10px
+/* General Styling */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--parchment);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  color: var(--forest-green);
+}
+
+button, input, textarea, select {
+  font-family: var(--font-primary);
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.error {
+  color: red;
 }
