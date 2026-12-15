@@ -1,4 +1,4 @@
-import { Route, Routes, useMatch } from "react-router-dom";
+import { Route, Routes, useMatch } from "react-router";
 import Navbar from "./components/Navbar";
 import SignupPage from "./pages/auth/SignupPage";
 import Homepage from "./pages/Homepage";
@@ -12,18 +12,19 @@ function App() {
   const isAuthPage = Boolean(signInMatch || signUpMatch);
 
   return (
-      <div className="app-layout">
-      {!isAuthPage && <Navbar />}
+    <div className="app-layout">
+      <Navbar />
       <main className="app-content">
-        <Routes>
-          <Route path="/" element={<Homepage />} />
-          <Route path="/sign-up" element={<SignupPage />} />
-          <Route path="/sign-in" element={<SignInPage />} />
-        </Routes>
+      {!isAuthPage && <Navbar />}
+      <Routes>
+        <Route path="/" element={<Homepage />} />
+        <Route path="/sign-up" element={<SignupPage />} />
+        <Route path="/sign-in" element={<SignInPage />} />
+        <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+      </Routes>
       </main>
     </div>
   );
 }
-
 
 export default App;
