@@ -11,7 +11,6 @@ async function signIn(formData){
     return response.data.user
 }
 
-
 async function getCurrentUser(){
 
     const response = await api.get(

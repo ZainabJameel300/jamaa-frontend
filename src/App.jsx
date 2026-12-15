@@ -8,15 +8,18 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import CreateEventPage from "./pages/event/CreateEventPage";
 function App() {
   return (
-    <div>
-      <Navbar/>
-      <Routes>
-        <Route path="/" element={<Homepage />} />
-        <Route path="/sign-up" element={<SignupPage />} />
-        <Route path="/sign-in" element={<SignInPage />} />
-        <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-        <Route path="/event/create" element={<CreateEventPage />} />
-      </Routes>
+    <div className="app-layout">
+      <Navbar />
+
+      <main className="app-content">
+        <Routes>
+          <Route path="/" element={<Homepage />} />
+          <Route path="/sign-up" element={<SignupPage />} />
+          <Route path="/sign-in" element={<SignInPage />} />
+          <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+          <Route path="/event/create" element={<CreateEventPage />} />
+        </Routes>
+      </main>
     </div>
   );
 }

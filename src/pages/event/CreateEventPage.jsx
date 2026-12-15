@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import L from 'leaflet';
+import { useNavigate } from 'react-router';
 import { MapContainer, Marker, TileLayer, useMap, useMapEvents } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import './CreateEventPage.css';
+import { createEvent } from '../../services/eventService';  
 
 const initialMapPosition = [26.2154, 50.5832];
 const eventMapMarker = L.divIcon({
@@ -11,6 +13,25 @@ const eventMapMarker = L.divIcon({
   iconSize: [22, 22],
   iconAnchor: [11, 11],
 });
+
+
+
+const personalityTraits = [
+  { id: 'adventurous', left: 'Routine-loving', right: 'Adventurous', value: 74 },
+  { id: 'social', left: 'Reserved', right: 'Social', value: 66 },
+  { id: 'creative', left: 'Practical', right: 'Creative', value: 81 },
+  { id: 'energetic', left: 'Relaxed', right: 'Energetic', value: 59 },
+];
+
+const eventCategories = [
+  'Sports',
+  'Arts & crafts',
+  'Food & drink',
+  'Outdoors',
+  'Music',
+  'Wellness',
+  'Games',
+];
 
 function MapClickHandler({ onLocationChange }) {
   useMapEvents({
@@ -33,9 +54,80 @@ function MapViewport({ center }) {
 }
 
 function CreateEventPage() {
-  const [markerPosition, setMarkerPosition] = useState(initialMapPosition);
+  const navigate = useNavigate();
   const [mapCenter, setMapCenter] = useState(initialMapPosition);
   const [locationMessage, setLocationMessage] = useState('');
+  const [error, setError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formData, setFormData] = useState({
+    title: '',
+    description: '',
+    capacity: '',
+    visibility: 'public',
+    startDate: '',
+    startTime: '',
+    endDate: '',
+    endTime: '',
+    location: initialMapPosition,
+    personality: Object.fromEntries(personalityTraits.map(({ id, value }) => [id, value])),
+    categories: [],
+    activities: [''],
+    coverImage: null,
+    ticketType: 'paid',
+    price: '0.00',
+  });
+
+  const handleCoverFile = (file) => {
+    if (!file) return;
+    if (!['image/jpeg', 'image/png'].includes(file.type) || file.size > 10 * 1024 * 1024) {
+      setError('Choose a JPG or PNG image up to 10 MB.');
+      return;
+    }
+    setFormData((current) => ({ ...current, coverImage: file }));
+    setError('');
+  };
+
+  const handleChange = (event) => {
+    const { name, value, type, checked, files, dataset } = event.target;
+    setError('');
+
+    if (name === 'coverImage') {
+      handleCoverFile(files[0]);
+      return;
+    }
+    if (name === 'categories') {
+      setFormData((current) => ({
+        ...current,
+        categories: checked
+          ? [...current.categories, value]
+          : current.categories.filter((category) => category !== value),
+      }));
+      return;
+    }
+    if (name === 'activities') {
+      const index = Number(dataset.index);
+      setFormData((current) => ({
+        ...current,
+        activities: current.activities.map((activity, activityIndex) =>
+          activityIndex === index ? value : activity,
+        ),
+      }));
+      return;
+    }
+    if (name.startsWith('personality.')) {
+      const trait = name.slice('personality.'.length);
+      setFormData((current) => ({
+        ...current,
+        personality: { ...current.personality, [trait]: Number(value) },
+      }));
+      return;
+    }
+
+    setFormData((current) => ({
+      ...current,
+      [name]: type === 'checkbox' ? checked : value,
+    }));
+  };
 
   const useMyLocation = () => {
     if (!navigator.geolocation) {
@@ -46,7 +138,7 @@ function CreateEventPage() {
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
         const position = [coords.latitude, coords.longitude];
-        setMarkerPosition(position);
+        setFormData((current) => ({ ...current, location: position }));
         setMapCenter(position);
         setLocationMessage('');
       },
@@ -56,6 +148,48 @@ function CreateEventPage() {
     );
   };
 
+  const addActivity = () => {
+    setFormData((current) => ({ ...current, activities: [...current.activities, ''] }));
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setError('');
+    setIsSubmitting(true);
+
+    try {
+      await createEvent({
+        title: formData.title,
+        descreption: formData.description,
+        capacity: Number(formData.capacity),
+        isPublic: formData.visibility === 'public',
+        isPaid: formData.ticketType === 'paid',
+        startDate: formData.startDate,
+        startTime: formData.startTime,
+        endDate: formData.endDate,
+        endTime: formData.endTime,
+        price: formData.ticketType === 'paid' ? Number(formData.price) : 0,
+        activity: formData.activities.map((activity) => activity.trim()).filter(Boolean),
+        adventurous: formData.personality.adventurous,
+        social: formData.personality.social,
+        creative: formData.personality.creative,
+        energetic: formData.personality.energetic,
+        latitude: formData.location[0],
+        longitude: formData.location[1],
+      });
+
+      navigate('/dashboard');
+    } catch (submitError) {
+      setError(
+        submitError?.response?.data?.message
+          || submitError?.message
+          || 'Unable to create event.',
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <main className="create-event">
       <header className="create-event__header">
@@ -63,109 +197,324 @@ function CreateEventPage() {
         <p>Give people a reason to get together.</p>
       </header>
 
-      <section className="create-event__card" aria-labelledby="event-details-heading">
-        <h2 id="event-details-heading">Event details</h2>
-        <form className="create-event__form">
-          <div className="create-event__field">
-            <label htmlFor="event-title">Event title</label>
-            <input
-              id="event-title"
-              name="title"
-              type="text"
-              placeholder="e.g. Clay & Conversations"
-            />
-          </div>
+      <form className="create-event__submit-form" onSubmit={handleSubmit}>
+      <div className="create-event__layout">
+        <div className="create-event__main-column">
+          <section className="create-event__card" aria-labelledby="event-details-heading">
+            <h2 id="event-details-heading">Event details</h2>
+            <div className="create-event__form">
+              <div className="create-event__field">
+                <label htmlFor="event-title">Event title</label>
+                <input
+                  id="event-title"
+                  name="title"
+                  type="text"
+                  placeholder="e.g. Clay & Conversations"
+                  value={formData.title}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
 
-          <div className="create-event__field">
-            <label htmlFor="event-description">Description</label>
-            <textarea
-              id="event-description"
-              name="description"
-              placeholder="What will guests do? What should they bring?"
-              rows="4"
-            />
-          </div>
+              <div className="create-event__field">
+                <label htmlFor="event-description">Description</label>
+                <textarea
+                  id="event-description"
+                  name="description"
+                  placeholder="What will guests do? What should they bring?"
+                  rows="4"
+                  value={formData.description}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
 
-          <div className="create-event__options">
-            <div className="create-event__field">
-              <label htmlFor="event-capacity">Capacity</label>
-              <input
-                id="event-capacity"
-                name="capacity"
-                type="number"
-                min="1"
-                placeholder="Number of guests"
-              />
+              <div className="create-event__options">
+                <div className="create-event__field">
+                  <label htmlFor="event-capacity">Capacity</label>
+                  <input
+                    id="event-capacity"
+                    name="capacity"
+                    type="number"
+                    min="2"
+                    placeholder="Number of guests"
+                    value={formData.capacity}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+
+                <fieldset className="create-event__visibility">
+                  <legend>Visibility</legend>
+                  <div className="create-event__visibility-options">
+                    <label className="create-event__visibility-option">
+                      <input
+                        type="radio"
+                        name="visibility"
+                        value="public"
+                        checked={formData.visibility === 'public'}
+                        onChange={handleChange}
+                      />
+                      <span>Public</span>
+                    </label>
+                    <label className="create-event__visibility-option">
+                      <input
+                        type="radio"
+                        name="visibility"
+                        value="private"
+                        checked={formData.visibility === 'private'}
+                        onChange={handleChange}
+                      />
+                      <span>Private</span>
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+          </section>
+
+          <section className="create-event__schedule-card" aria-labelledby="schedule-heading">
+            <h2 id="schedule-heading">Schedule &amp; location</h2>
+            <div className="create-event__schedule-fields">
+              <div className="create-event__field">
+                <label htmlFor="event-start-date">Start date</label>
+                <input
+                  id="event-start-date"
+                  name="startDate"
+                  type="date"
+                  value={formData.startDate}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+              <div className="create-event__field">
+                <label htmlFor="event-start-time">Start time</label>
+                <input
+                  id="event-start-time"
+                  name="startTime"
+                  type="time"
+                  value={formData.startTime}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+              <div className="create-event__field">
+                <label htmlFor="event-end-date">End date</label>
+                <input
+                  id="event-end-date"
+                  name="endDate"
+                  type="date"
+                  value={formData.endDate}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+              <div className="create-event__field">
+                <label htmlFor="event-end-time">End time</label>
+                <input
+                  id="event-end-time"
+                  name="endTime"
+                  type="time"
+                  value={formData.endTime}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
             </div>
 
-            <fieldset className="create-event__visibility">
-              <legend>Visibility</legend>
-              <div className="create-event__visibility-options">
-                <label className="create-event__visibility-option">
-                  <input type="radio" name="visibility" value="public" defaultChecked />
-                  <span>Public</span>
+            <div className="create-event__map-wrap" aria-label="Select event location on the map">
+              <MapContainer
+                center={initialMapPosition}
+                zoom={15}
+                scrollWheelZoom
+                className="create-event__map"
+              >
+                <TileLayer
+                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                />
+                <MapViewport center={mapCenter} />
+                <MapClickHandler
+                  onLocationChange={(location) =>
+                    setFormData((current) => ({ ...current, location }))
+                  }
+                />
+                <Marker position={formData.location} icon={eventMapMarker} />
+              </MapContainer>
+              <button
+                className="create-event__locate-button"
+                type="button"
+                onClick={useMyLocation}
+              >
+                <span className="create-event__locate-icon" aria-hidden="true" />
+                Use my location
+              </button>
+            </div>
+            {locationMessage && (
+              <p className="create-event__location-message" role="status">
+                {locationMessage}
+              </p>
+            )}
+          </section>
+        </div>
+
+        <div className="create-event__side-column">
+          <section className="create-event__personality-card" aria-labelledby="personality-heading">
+            <h2 id="personality-heading">Personality &amp; Atmosphere</h2>
+            <p>Describe your event’s atmosphere to help us find the right people.</p>
+            <div className="create-event__traits">
+              {personalityTraits.map(({ id, left, right }) => (
+                <div
+                  className={`create-event__trait create-event__trait--${id}`}
+                  key={id}
+                  style={{ '--trait-value': `${formData.personality[id]}%` }}
+                >
+                  <div className="create-event__trait-labels">
+                    <span><strong>{right}</strong> {formData.personality[id]}%</span>
+                    <span>{100 - formData.personality[id]}% <strong>{left}</strong></span>
+                  </div>
+                  <input
+                    id={`personality-${id}`}
+                    name={`personality.${id}`}
+                    type="range"
+                    min="0"
+                    max="100"
+                    value={formData.personality[id]}
+                    onChange={handleChange}
+                    aria-label={`${left} to ${right}`}
+                  />
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="create-event__cover-card" aria-labelledby="cover-heading">
+            <h2 id="cover-heading">Cover &amp; categories</h2>
+            <label className="create-event__upload-label" htmlFor="event-cover">Images:</label>
+            <label
+              className="create-event__upload"
+              htmlFor="event-cover"
+              onDragOver={(event) => event.preventDefault()}
+              onDrop={(event) => {
+                event.preventDefault();
+                handleCoverFile(event.dataTransfer.files[0]);
+              }}
+            >
+              <input
+                id="event-cover"
+                name="coverImage"
+                type="file"
+                accept="image/jpeg,image/png"
+                onChange={handleChange}
+              />
+              <span className="create-event__upload-icon" aria-hidden="true">↑</span>
+              <strong>{formData.coverImage?.name || 'Click to upload or drag and drop'}</strong>
+              <span>JPG or PNG · Up to 10 MB</span>
+            </label>
+            {error && (
+              <p className="create-event__form-error" role="alert">{error}</p>
+            )}
+
+            <h3>Categories</h3>
+            <div className="create-event__categories">
+              {eventCategories.map((category) => (
+                <label
+                  className={formData.categories.includes(category) ? 'is-selected' : ''}
+                  key={category}
+                >
+                  <input
+                    className="create-event__visually-hidden"
+                    type="checkbox"
+                    name="categories"
+                    value={category}
+                    checked={formData.categories.includes(category)}
+                    onChange={handleChange}
+                  />
+                  <span>{category}</span>
                 </label>
-                <label className="create-event__visibility-option">
-                  <input type="radio" name="visibility" value="private" />
-                  <span>Private</span>
-                </label>
-              </div>
+              ))}
+            </div>
+
+            <h3 className="create-event__activities-heading">Activities</h3>
+            <div className="create-event__activity-fields">
+              {formData.activities.map((activity, index) => (
+                <div className="create-event__activity-form" key={index}>
+                  <label
+                    className="create-event__visually-hidden"
+                    htmlFor={`event-activity-${index}`}
+                  >
+                    Activity {index + 1}
+                  </label>
+                  <input
+                    id={`event-activity-${index}`}
+                    name="activities"
+                    data-index={index}
+                    value={activity}
+                    onChange={handleChange}
+                    placeholder="Add an activity"
+                  />
+                  <button
+                    type="button"
+                    onClick={addActivity}
+                    aria-label="Add another activity"
+                  >
+                    +
+                  </button>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="create-event__tickets-card" aria-labelledby="tickets-heading">
+            <h2 id="tickets-heading">Tickets &amp; pricing</h2>
+            <fieldset className="create-event__ticket-options">
+              <legend className="create-event__visually-hidden">Ticket type</legend>
+              <label className={formData.ticketType === 'free' ? 'is-selected' : ''}>
+                <input
+                  type="radio"
+                  name="ticketType"
+                  value="free"
+                  checked={formData.ticketType === 'free'}
+                  onChange={handleChange}
+                />
+                Free event
+              </label>
+              <label className={formData.ticketType === 'paid' ? 'is-selected' : ''}>
+                <input
+                  type="radio"
+                  name="ticketType"
+                  value="paid"
+                  checked={formData.ticketType === 'paid'}
+                  onChange={handleChange}
+                />
+                Paid event
+              </label>
             </fieldset>
-          </div>
-        </form>
-      </section>
-
-      <section className="create-event__schedule-card" aria-labelledby="schedule-heading">
-        <h2 id="schedule-heading">Schedule &amp; location</h2>
-        <div className="create-event__schedule-fields">
-          <div className="create-event__field">
-            <label htmlFor="event-start-date">Start date</label>
-            <input id="event-start-date" name="startDate" type="date" />
-          </div>
-          <div className="create-event__field">
-            <label htmlFor="event-start-time">Start time</label>
-            <input id="event-start-time" name="startTime" type="time" />
-          </div>
-          <div className="create-event__field">
-            <label htmlFor="event-end-date">End date</label>
-            <input id="event-end-date" name="endDate" type="date" />
-          </div>
-          <div className="create-event__field">
-            <label htmlFor="event-end-time">End time</label>
-            <input id="event-end-time" name="endTime" type="time" />
-          </div>
+            {formData.ticketType === 'paid' && (
+              <div className="create-event__field create-event__price-field">
+                <label htmlFor="event-price">Price in BHD</label>
+                <div className="create-event__price-input">
+                  <span>BHD</span>
+                  <input
+                    id="event-price"
+                    name="price"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="0.00"
+                    value={formData.price}
+                    onChange={handleChange}
+                  />
+                </div>
+              </div>
+            )}
+          </section>
         </div>
-
-        <div className="create-event__map-wrap" aria-label="Select event location on the map">
-          <MapContainer
-            center={initialMapPosition}
-            zoom={15}
-            scrollWheelZoom
-            className="create-event__map"
-          >
-            <TileLayer
-              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            />
-            <MapViewport center={mapCenter} />
-            <MapClickHandler onLocationChange={setMarkerPosition} />
-            <Marker position={markerPosition} icon={eventMapMarker} />
-          </MapContainer>
-          <button
-            className="create-event__locate-button"
-            type="button"
-            onClick={useMyLocation}
-          >
-            <span className="create-event__locate-icon" aria-hidden="true" />
-            Use my location
-          </button>
-        </div>
-        {locationMessage && (
-          <p className="create-event__location-message" role="status">
-            {locationMessage}
-          </p>
-        )}
-      </section>
+      </div>
+      <button className="create-event__submit" type="submit" disabled={isSubmitting}>
+        {isSubmitting ? 'Creating event...' : 'Create event'}
+      </button>
+      </form>
     </main>
   );
 }
