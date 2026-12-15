@@ -1,0 +1,162 @@
+.auth-page {
+  width: 100%;
+  max-width: 1000px;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: 28px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 24px;
+  align-content: center;
+}
+
+.auth-art {
+  background: var(--forest-green);
+  border-radius: 28px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.auth-tagline {
+  font-weight: 500;
+  font-size: clamp(2.2rem, 3.5vw, 3.5rem);
+  line-height: 1.15;
+  color: var(--parchment);
+  margin: 0;
+}
+
+.auth-card {
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 32px;
+}
+
+.auth-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--forest-green);
+  margin: 0 0 8px;
+}
+
+.auth-title {
+  font-weight: 600;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  margin: 0 0 24px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-form label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+
+.auth-form input {
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 1rem;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+}
+
+.auth-form input::placeholder {
+  color: var(--text-secondary);
+}
+
+.auth-form input:focus {
+  outline: none;
+  border-color: var(--forest-green);
+  box-shadow: 0 0 0 3px var(--match-bg);
+}
+
+.auth-forgot {
+  align-self: flex-end;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--forest-green);
+  margin: 4px 10px 36px 0;
+}
+
+.auth-error {
+  color: var(--terracotta);
+  font-size: 0.9rem;
+  margin: 0 0 12px;
+}
+
+.auth-button {
+  background: var(--forest-green);
+  color: var(--parchment);
+  border: none;
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.auth-button:hover {
+  opacity: 0.92;
+}
+
+.auth-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* sign-up has no "Forgot password?" link, so add the gap above the button */
+.auth-form--signup .auth-button {
+  margin-top: 12px;
+}
+
+.auth-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 20px 0 16px;
+}
+
+.auth-switch {
+  text-align: center;
+  font-weight: 600;
+  color: var(--forest-green);
+  margin: 0;
+}
+
+.auth-switch a {
+  margin-left: 6px;
+}
+
+.auth-switch a:hover,
+.auth-forgot:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .auth-page {
+    max-width: 480px;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    padding: 20px 16px;
+    gap: 16px;
+  }
+  .auth-art {
+    padding: 20px;
+  }
+  .auth-card {
+    padding: 24px 20px;
+  }
+  .auth-tagline {
+    font-size: 1.6rem;
+  }
+}
