@@ -11,18 +11,21 @@ function App() {
   const signUpMatch = useMatch("/sign-up");
   const isAuthPage = Boolean(signInMatch || signUpMatch);
 
+  const routes = (
+    <Routes>
+      <Route path="/" element={<Homepage />} />
+      <Route path="/sign-up" element={<SignupPage />} />
+      <Route path="/sign-in" element={<SignInPage />} />
+      <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+    </Routes>
+  );
+
+  if (isAuthPage) return routes;
+
   return (
     <div className="app-layout">
       <Navbar />
-      <main className="app-content">
-      {!isAuthPage && <Navbar />}
-      <Routes>
-        <Route path="/" element={<Homepage />} />
-        <Route path="/sign-up" element={<SignupPage />} />
-        <Route path="/sign-in" element={<SignInPage />} />
-        <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-      </Routes>
-      </main>
+      <main className="app-content">{routes}</main>
     </div>
   );
 }
