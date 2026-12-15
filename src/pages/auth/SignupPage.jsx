@@ -1,86 +1,115 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
-import { signUp } from "../../services/authService";
+import { Link, useNavigate } from "react-router";
 
-function Signup() {
+import { signUp } from "../../services/authService";
+import "../../style/SigninPage.css";
+
+function SignupPage() {
   const navigate = useNavigate();
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
+    fullName: "",
     username: "",
+    email: "",
     password: "",
-    passwordConf: "",
   });
-  const [ submitting, setSubmitting ] = useState(false)
 
-  const { username, password, passwordConf } = formData;
-
-  function handleChange(event){
-    setError("");
+  function handleChange(event) {
     setFormData({ ...formData, [event.target.name]: event.target.value });
-
+    setError("");
   }
 
-
-  async function handleSubmit(event){
+  async function handleSubmit(event) {
     event.preventDefault();
+    setLoading(true);
     try {
-      setSubmitting(true)
       await signUp(formData);
-      navigate('/sign-in')
+      navigate("/sign-in");
     } catch (err) {
-      setError(err.response.data.message);
-      setSubmitting(false)
+      setError(err?.response?.data?.message || "Something went wrong. Try again.");
+    } finally {
+      setLoading(false);
     }
   }
 
-  function isFormInvalid(){
-    return !(username && password && password === passwordConf);
-  };
-
   return (
-    <main>
-      <h1>Sign Up</h1>
-      <p className="error">{error}</p>
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="username">Username:</label>
+    <main className="auth-page">
+      <section className="auth-art">
+        <h2 className="auth-tagline">
+          Good things
+          <br />
+          happen together.
+        </h2>
+      </section>
+
+      <section className="auth-card">
+        <p className="auth-eyebrow">Join us</p>
+        <h1 className="auth-title">Create your account</h1>
+
+        <form onSubmit={handleSubmit} className="auth-form auth-form--signup">
+          <label htmlFor="fullName">Full name</label>
           <input
-            type="text"
-            id="username"
-            value={username}
-            name="username"
+            id="fullName"
+            name="fullName"
+            placeholder="Zainab Jameel"
+            value={formData.fullName}
             onChange={handleChange}
+            autoComplete="name"
             required
           />
-        </div>
-        <div>
-          <label htmlFor="password">Password:</label>
+
+          <label htmlFor="username">Username</label>
+          <input
+            id="username"
+            name="username"
+            placeholder="zainabjameel300"
+            value={formData.username}
+            onChange={handleChange}
+            autoComplete="username"
+            required
+          />
+
+          <label htmlFor="email">Email address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            value={formData.email}
+            onChange={handleChange}
+            autoComplete="email"
+            required
+          />
+
+          <label htmlFor="password">Password</label>
           <input
             type="password"
             id="password"
-            value={password}
             name="password"
+            placeholder="At least 6 characters"
+            value={formData.password}
             onChange={handleChange}
+            autoComplete="new-password"
+            minLength={6}
             required
           />
-        </div>
-        <div>
-          <label htmlFor="confirm">Confirm Password:</label>
-          <input
-            type="password"
-            id="confirm"
-            value={passwordConf}
-            name="passwordConf"
-            onChange={handleChange}
-            required
-          />
-        </div>
-        <div>
-          <button disabled={isFormInvalid() || submitting}>{submitting ? 'Signing up...' : 'Sign Up'}</button>
-          <button onClick={() => navigate("/")}>Cancel</button>
-        </div>
-      </form>
+
+          {error && <p className="auth-error">{error}</p>}
+
+          <button type="submit" className="auth-button" disabled={loading}>
+            {loading ? "Creating account…" : "Create account"} <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <hr className="auth-divider" />
+
+        <p className="auth-switch">
+          Already have an account? <Link to="/sign-in">Sign in</Link>
+        </p>
+      </section>
     </main>
   );
 }
-export default Signup;
+
+export default SignupPage;
