@@ -1,4 +1,3 @@
-
 import api from './api'
 
 async function signUp(formData){
