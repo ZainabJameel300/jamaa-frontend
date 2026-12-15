@@ -1,0 +1,299 @@
+.create-event {
+  width: 100%;
+  padding: 8px 16px 16px;
+}
+
+.create-event__header h1 {
+  margin: 0;
+  font-size: 54px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.create-event__header p {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.create-event__card {
+  width: 100%;
+  max-width: 630px;
+  height: 396px;
+  margin-top: 32px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background-color: var(--ivory);
+}
+
+.create-event__card h2 {
+  margin: 0 0 16px;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.create-event__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.create-event__field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.create-event__field label,
+.create-event__visibility legend {
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.create-event__field input,
+.create-event__field textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: var(--parchment);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.create-event__field input {
+  height: 44px;
+  padding: 0 12px;
+}
+
+.create-event__field textarea {
+  min-height: 90px;
+  padding: 12px;
+  resize: vertical;
+}
+
+.create-event__field input::placeholder,
+.create-event__field textarea::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+
+.create-event__field input:focus,
+.create-event__field textarea:focus {
+  border-color: var(--sage-green);
+  outline: 2px solid var(--sage-green);
+  outline-offset: 1px;
+}
+
+.create-event__options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 24px;
+}
+
+.create-event__visibility {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.create-event__visibility legend {
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+.create-event__visibility-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.create-event__visibility-option {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: var(--ivory);
+  color: var(--forest-green);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.create-event__visibility-option:has(input:checked) {
+  background-color: var(--sage);
+}
+
+.create-event__visibility-option input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--forest-green);
+}
+
+.create-event__schedule-card {
+  width: 100%;
+  max-width: 630px;
+  margin-top: 16px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background-color: var(--ivory);
+}
+
+.create-event__schedule-card h2 {
+  margin: 16px 0 24px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.create-event__schedule-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 14px;
+  row-gap: 26px;
+}
+
+.create-event__schedule-card .create-event__field label {
+  font-size: 0.75rem;
+}
+
+.create-event__schedule-card .create-event__field input {
+  height: 37px;
+  padding: 0 9px;
+  border-radius: 9px;
+  font-size: 0.75rem;
+}
+
+.create-event__location-field {
+  margin-top: 18px;
+}
+
+.create-event__map-wrap {
+  position: relative;
+  height: 260px;
+  margin-top: 28px;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: var(--map-bg);
+}
+
+.create-event__map.leaflet-container {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-body);
+}
+
+.create-event__map-marker-icon {
+  border: 0;
+  background: transparent;
+}
+
+.create-event__map-marker {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border: 5px solid var(--ivory);
+  border-radius: 50%;
+  background-color: var(--forest-green);
+  box-shadow: 0 1px 5px var(--text-secondary);
+}
+
+.create-event__locate-button {
+  position: absolute;
+  z-index: 500;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--ivory);
+  color: var(--forest-green);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.create-event__locate-icon {
+  position: relative;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--sage-green);
+  border-radius: 50%;
+}
+
+.create-event__locate-icon::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--sage-green);
+  content: '';
+}
+
+.create-event__location-message {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 600px) {
+  .create-event {
+    padding: 16px;
+  }
+
+  .create-event__header h1 {
+    font-size: 2.75rem;
+  }
+
+  .create-event__header p {
+    font-size: 1rem;
+  }
+
+  .create-event__card {
+    height: auto;
+    margin-top: 32px;
+    padding: 20px;
+  }
+
+  .create-event__card h2 {
+    font-size: 1.75rem;
+  }
+
+  .create-event__options {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .create-event__schedule-card {
+    padding: 16px;
+  }
+
+  .create-event__schedule-card h2 {
+    margin-top: 4px;
+  }
+
+  .create-event__schedule-fields {
+    column-gap: 10px;
+    row-gap: 18px;
+  }
+
+  .create-event__map-wrap {
+    height: 220px;
+    margin-top: 20px;
+  }
+}
