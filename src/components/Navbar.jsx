@@ -1,6 +1,8 @@
 import { Link, NavLink } from "react-router";
 import { useAuth } from "../context/AuthContext";
 import jamaaLogo from "../assets/jamaa_logo.png";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faHouse } from "@fortawesome/free-solid-svg-icons";
 import '../style/Navbar.css';
 
 function Navbar() {
@@ -16,6 +18,7 @@ function Navbar() {
       <nav className="sidebar-links">
 
         <NavLink to="/" end>
+        <FontAwesomeIcon icon={faHouse}/>
           Homepage
         </NavLink>
       </nav>
@@ -25,7 +28,11 @@ function Navbar() {
           <div className="sidebar-account">
 
             <div className="sidebar-avatar">
-              {user.username?.charAt(0).toUpperCase() || "J"}
+              {user.avatar ? (
+                <img src={user.avatar} alt={user.username} />
+              ) : (
+                user.username?.charAt(0).toUpperCase() || ""
+              )}
             </div>
 
             <div>
