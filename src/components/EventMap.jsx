@@ -1,83 +1,67 @@
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import { MapContainer, TileLayer, Marker } from "react-leaflet";
 import { useAuth } from "../context/AuthContext";
-import { calculatePersonalityMatch, getMatchColor } from "../../utils/personalityMatch";
+import {calculatePersonalityMatch,getMatchColor,} from "../../utils/personalityMatch";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "../style/EventMap.css";
 
-
 function createMatchIcon(match) {
+  const color = getMatchColor(match);
 
-    const color = getMatchColor(match);
-
-    return L.divIcon({
-        className: "custom-event-marker",
-        html: `
+  return L.divIcon({
+    className: "custom-event-marker",
+    html: `
             <div class="match-marker" style="background-color: ${color}">
                 ${match === null ? "•" : `${match}%`}
             </div>
         `,
-        iconSize: [48, 48],
-        iconAnchor: [24, 24],
-        popupAnchor: [0, -24]
-    });
+    iconSize: [48, 48],
+    iconAnchor: [24, 24],
+    popupAnchor: [0, -24],
+  });
 }
 
+function EventMap({ events, onEventSelect }) {
+  const { user } = useAuth();
 
-function EventMap({ events }) {
+  const bahrainCenter = [26.0667, 50.5577];
 
-    const { user } = useAuth();
+  return (
+    <MapContainer
+      center={bahrainCenter}
+      zoom={11}
+      minZoom={9}
+      maxZoom={18}
+      className="event-map"
+    >
+      <TileLayer
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+      />
 
-    const bahrainCenter = [26.0667, 50.5577];
+      {events.map((event) => {
+        if (
+          event.location?.latitude == null ||
+          event.location?.longitude == null
+        ) {
+          return null;
+        }
 
-    return (
-        <MapContainer
-            center={bahrainCenter}
-            zoom={11}
-            minZoom={9}
-            maxZoom={18}
-            className="event-map"
-        >
-            <TileLayer
-                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-            />
+        const match = calculatePersonalityMatch(user, event);
 
-            {events.map((event) => {
-
-                if (
-                    event.location?.latitude == null ||
-                    event.location?.longitude == null
-                ) {
-                    return null;
-                }
-
-                const match = calculatePersonalityMatch(user, event);
-
-                return (
-                    <Marker
-                        key={event._id}
-                        position={[
-                            event.location.latitude,
-                            event.location.longitude
-                        ]}
-                        icon={createMatchIcon(match)}
-                    >
-                        <Popup>
-                            <strong>{event.title}</strong>
-
-                            <p>{event.location.address}</p>
-
-                            {match !== null && (
-                                <p>Personality Match: {match}%</p>
-                            )}
-                        </Popup>
-                    </Marker>
-                );
-            })}
-
-        </MapContainer>
-    );
+        return (
+          <Marker
+            key={event._id}
+            position={[event.location.latitude, event.location.longitude]}
+            icon={createMatchIcon(match)}
+            eventHandlers={{
+              click: () => onEventSelect(event),
+            }}
+          />
+        );
+      })}
+    </MapContainer>
+  );
 }
 
 export default EventMap;
