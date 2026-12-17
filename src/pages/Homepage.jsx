@@ -1,9 +1,12 @@
-import React from 'react'
+import EventMap from "../components/EventMap";
+import "../style/Homepage.css";
 
 function Homepage() {
   return (
-    <div></div>
-  )
+    <section className="homepage">
+      <EventMap />
+    </section>
+  );
 }
 
-export default Homepage
+export default Homepage;
