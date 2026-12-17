@@ -1,5 +1,40 @@
 .event-map {
-  width: 100%;
-  height: 100%;
-  z-index: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* .event-map .leaflet-tile-pane {
+    filter: saturate(0.45) brightness(1.03);
+} */
+
+
+.custom-event-marker {
+    background: transparent;
+    border: none;
+}
+
+.match-marker {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 3px solid white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 700;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+
+    transition: transform 0.2s ease;
+}
+
+.match-marker:hover {
+    transform: scale(1.15);
 }

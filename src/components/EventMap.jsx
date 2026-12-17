@@ -1,8 +1,32 @@
-import { MapContainer, TileLayer } from "react-leaflet";
+import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import { useAuth } from "../context/AuthContext";
+import { calculatePersonalityMatch, getMatchColor } from "../../utils/personalityMatch";
+import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "../style/EventMap.css";
 
-function EventMap() {
+
+function createMatchIcon(match) {
+
+    const color = getMatchColor(match);
+
+    return L.divIcon({
+        className: "custom-event-marker",
+        html: `
+            <div class="match-marker" style="background-color: ${color}">
+                ${match === null ? "•" : `${match}%`}
+            </div>
+        `,
+        iconSize: [48, 48],
+        iconAnchor: [24, 24],
+        popupAnchor: [0, -24]
+    });
+}
+
+
+function EventMap({ events }) {
+
+    const { user } = useAuth();
 
     const bahrainCenter = [26.0667, 50.5577];
 
@@ -18,6 +42,40 @@ function EventMap() {
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
+
+            {events.map((event) => {
+
+                if (
+                    event.location?.latitude == null ||
+                    event.location?.longitude == null
+                ) {
+                    return null;
+                }
+
+                const match = calculatePersonalityMatch(user, event);
+
+                return (
+                    <Marker
+                        key={event._id}
+                        position={[
+                            event.location.latitude,
+                            event.location.longitude
+                        ]}
+                        icon={createMatchIcon(match)}
+                    >
+                        <Popup>
+                            <strong>{event.title}</strong>
+
+                            <p>{event.location.address}</p>
+
+                            {match !== null && (
+                                <p>Personality Match: {match}%</p>
+                            )}
+                        </Popup>
+                    </Marker>
+                );
+            })}
+
         </MapContainer>
     );
 }

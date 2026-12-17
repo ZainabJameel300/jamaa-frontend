@@ -2,7 +2,7 @@ import { Link, NavLink } from "react-router";
 import { useAuth } from "../context/AuthContext";
 import jamaaLogo from "../assets/jamaa_logo.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faHouse } from "@fortawesome/free-solid-svg-icons";
+import { faMap } from "@fortawesome/free-solid-svg-icons";
 import '../style/Navbar.css';
 
 function Navbar() {
@@ -18,8 +18,8 @@ function Navbar() {
       <nav className="sidebar-links">
 
         <NavLink to="/" end>
-        <FontAwesomeIcon icon={faHouse}/>
-          Homepage
+        <FontAwesomeIcon icon={faMap}/>
+          Home
         </NavLink>
       </nav>
 
