@@ -19,7 +19,7 @@ function Navbar() {
 
         <NavLink to="/" end>
         <FontAwesomeIcon icon={faMap}/>
-          Home
+          Discover
         </NavLink>
       </nav>
 

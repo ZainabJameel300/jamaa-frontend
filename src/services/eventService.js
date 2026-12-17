@@ -5,8 +5,12 @@ export async function createEvent(postBody) {
     return response.data;
 }
 
-export async function getAllEvents() {
-    const response = await api.get('/event');
+export async function getAllEvents(search = "") {
+    const response = await api.get('/event',{
+        params:{
+            search:search
+        }
+    });
     return response.data;
 }
 
