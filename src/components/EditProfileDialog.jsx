@@ -11,22 +11,29 @@ function EditProfileDialog({ userId, onClose }) {
         bio: ""
     });
 
+    const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
     async function loadProfile() {
         try {
+            setLoading(true);
+            setError("");
+
             const response = await getProfileById(userId);
 
             setFormData({
                 username: response.username,
                 fullName: response.fullName,
-                avatar: response.avatar || "",
+                avatar: "",
                 bio: response.bio || ""
             });
 
         } catch (err) {
             console.log(err);
-            setError("Unable to load profile.");
+            setError(err.response?.data?.message || "Unable to load profile.");
+
+        } finally {
+            setLoading(false);
         }
     }
 
@@ -41,22 +48,41 @@ function EditProfileDialog({ userId, onClose }) {
         });
     }
 
+    function handleImage(event) {
+        setFormData({
+            ...formData,
+            avatar: event.target.files[0]
+        });
+    }
+
     async function handleSubmit(event) {
         event.preventDefault();
 
         try {
+            setLoading(true);
             setError("");
 
-            await updateProfile(userId, formData);
+            const data = new FormData();
+
+            data.append("fullName", formData.fullName);
+            data.append("username", formData.username);
+            data.append("bio", formData.bio);
+
+            if (formData.avatar) {
+                data.append("avatar", formData.avatar);
+            }
+
+            await updateProfile(userId, data);
 
             onClose();
             window.location.reload();
 
         } catch (err) {
             console.log(err);
-            setError(
-                err.response?.data?.message || "Unable to update profile."
-            );
+            setError(err.response?.data?.message || "Unable to update profile.");
+
+        } finally {
+            setLoading(false);
         }
     }
 
@@ -81,17 +107,6 @@ function EditProfileDialog({ userId, onClose }) {
                     >
                         ×
                     </button>
-                </div>
-
-                <div className="edit-profile-avatar">
-                    {formData.avatar ? (
-                        <img
-                            src={formData.avatar}
-                            alt="Profile preview"
-                        />
-                    ) : (
-                        formData.username.charAt(0).toUpperCase()
-                    )}
                 </div>
 
                 <form onSubmit={handleSubmit}>
@@ -123,16 +138,15 @@ function EditProfileDialog({ userId, onClose }) {
                     />
 
                     <label htmlFor="avatar">
-                        Profile Image URL <span>(optional)</span>
+                        Upload Profile Image <span>(optional)</span>
                     </label>
 
                     <input
-                        type="url"
+                        type="file"
                         name="avatar"
                         id="avatar"
-                        placeholder="https://example.com/image.jpg"
-                        value={formData.avatar}
-                        onChange={handleChange}
+                        accept="image/*"
+                        onChange={handleImage}
                     />
 
                     <label htmlFor="bio">
@@ -164,8 +178,9 @@ function EditProfileDialog({ userId, onClose }) {
                         <button
                             type="submit"
                             className="save-profile-button"
+                            disabled={loading}
                         >
-                            Save Changes
+                            {loading ? "Loading..." : "Save Changes"}
                         </button>
 
                     </div>

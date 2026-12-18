@@ -194,3 +194,7 @@
 .save-profile-button:hover {
     opacity: 0.85;
 }
+.save-profile-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
