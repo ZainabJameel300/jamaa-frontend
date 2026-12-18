@@ -1,129 +1,104 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router";
 import { getProfileById } from "../services/profileService";
+import EditProfileDialog from "../components/EditProfileDialog";
 
 import "../style/Profile.css";
 
 function Profile() {
+  const { userId } = useParams();
+  const [profile, setProfile] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
 
-    const { userId } = useParams();
+  async function loadProfile() {
+    try {
+      setLoading(true);
+      setError("");
 
-    const [profile, setProfile] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
+      const response = await getProfileById(userId);
 
-    async function loadProfile() {
-        try {
-            setLoading(true);
-            setError("");
+      setProfile(response);
+    } catch (err) {
+      console.log(err);
 
-            const response = await getProfileById(userId);
-
-            setProfile(response);
-
-        } catch (err) {
-            console.log(err);
-
-            setError(
-                err.response?.data?.message || "Unable to load profile."
-            );
-
-        } finally {
-            setLoading(false);
-        }
+      setError(err.response?.data?.message || "Unable to load profile.");
+    } finally {
+      setLoading(false);
     }
+  }
 
-    useEffect(() => {
-        loadProfile();
-    }, [userId]);
+  useEffect(() => {
+    loadProfile();
+  }, [userId]);
 
-
-    function getRoleLabel(role) {
-        if (role === "organizer") {
-            return "JAMAA Organizer";
-        } else if (role === "admin") {
-            return "JAMAA Admin";
-        } else {
-            return "JAMAA Member";
-        }
+  function getRoleLabel(role) {
+    if (role === "organizer") {
+      return "JAMAA Organizer";
+    } else if (role === "admin") {
+      return "JAMAA Admin";
+    } else {
+      return "JAMAA Member";
     }
+  }
 
+  if (loading) {
+    return <p className="profile-message">Loading profile...</p>;
+  }
 
-    if (loading) {
-        return <p className="profile-message">Loading profile...</p>;
-    }
+  if (error) {
+    return <p className="profile-message">{error}</p>;
+  }
 
-    if (error) {
-        return <p className="profile-message">{error}</p>;
-    }
+  if (!profile) {
+    return <p className="profile-message">Profile not found.</p>;
+  }
 
-    if (!profile) {
-        return <p className="profile-message">Profile not found.</p>;
-    }
+  return (
+    <section className="profile-page">
+      <div className="profile-heading">
+        <h1>My Profile</h1>
 
+        <p>A little about you, and how you like to get together.</p>
+      </div>
 
-    return (
-        <section className="profile-page">
+      <div className="profile-container">
+        <div className="profile-top">
+          <div className="profile-avatar">
+            {profile.avatar ? (
+              <img src={profile.avatar} alt={profile.fullName} />
+            ) : (
+              profile.username?.charAt(0).toUpperCase()
+            )}
+          </div>
 
+          <div className="profile-information">
+            <span className="profile-role">{getRoleLabel(profile.role)}</span>
 
-            <div className="profile-heading">
+            <h2>{profile.fullName}</h2>
 
-                <h1>My Profile</h1>
+            <span className="profile-username">@{profile.username}</span>
+          </div>
 
-                <p>
-                    A little about you, and how you like to get together.
-                </p>
+          <button
+            className="profile-edit-button"
+            onClick={() => setIsDialogOpen(true)}
+          >
+            Edit profile
+          </button>
+        </div>
 
-            </div>
-
-
-            <div className="profile-container">
-
-                <div className="profile-top">
-
-
-                    <div className="profile-avatar">
-
-                        {profile.avatar ? (
-                            <img
-                                src={profile.avatar}
-                                alt={profile.fullName}
-                            />
-                        ) : (
-                            profile.username?.charAt(0).toUpperCase()
-                        )}
-
-                    </div>
-
-                    <div className="profile-information">
-
-                        <span className="profile-role">
-                            {getRoleLabel(profile.role)}
-                        </span>
-
-                        <h2>{profile.fullName}</h2>
-
-                        <span className="profile-username">
-                            @{profile.username}
-                        </span>
-
-                    </div>
-
-
-                    <button className="profile-edit-button">
-                        Edit profile
-                    </button>
-
-                </div>
-
-                <p className="profile-bio">
-                    {profile.bio || "No bio added yet."}
-                </p>
-
-            </div>
-
-        </section>
-    );
+        <p className="profile-bio">{profile.bio || "No bio added yet."}</p>
+      </div>
+      {isDialogOpen && (
+        <EditProfileDialog
+          userId={userId}
+          onClose={() => setIsDialogOpen(false)}
+        />
+      )}
+    </section>
+  );
 }
 
 export default Profile;
