@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useParams } from "react-router";
 import { getProfileById } from "../services/profileService";
 import EditProfileDialog from "../components/EditProfileDialog";
+import MemberProfile from "../components/MemberProfile";
+import OrganizerProfile from "../components/OrganizerProfile";
 
 import "../style/Profile.css";
 
@@ -11,6 +13,7 @@ function Profile() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+
 
   async function loadProfile() {
     try {
@@ -91,6 +94,16 @@ function Profile() {
 
         <p className="profile-bio">{profile.bio || "No bio added yet."}</p>
       </div>
+
+      {profile.role === "user" && (
+          <MemberProfile />
+      )}
+
+      {profile.role === "organizer" && (
+        <OrganizerProfile/>
+      )}
+
+
       {isDialogOpen && (
         <EditProfileDialog
           userId={userId}

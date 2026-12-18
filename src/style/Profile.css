@@ -182,3 +182,35 @@
         margin-left: 0;
     }
 }
+
+.profile-bottom {
+    margin-top: 35px;
+}
+
+.profile-tabs {
+    display: flex;
+    gap: 35px;
+    margin-bottom: 25px;
+    padding: 0 25px;
+}
+
+.profile-tabs button {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 12px 0;
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.profile-tabs button.active {
+    color: var(--forest-green);
+    border-bottom: 3px solid var(--forest-green);
+    font-weight: 700;
+}
+
+.profile-tabs button:hover {
+    color: var(--forest-green);
+}
