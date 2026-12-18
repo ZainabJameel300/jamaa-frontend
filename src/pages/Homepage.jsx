@@ -3,6 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import EventMap from "../components/EventMap";
 import EventPreviewCard from "../components/EventPreviewCard";
 import EventSearchBar from "../components/EventSearchBar";
+import CategoryFilter from "../components/CategoryFilter";
 import { getAllEvents } from "../services/eventService";
 import { calculatePersonalityMatch } from "../../utils/personalityMatch";
 
@@ -15,6 +16,7 @@ function Homepage() {
     const [events, setEvents] = useState([]);
     const [selectedEvent, setSelectedEvent] = useState(null);
     const [search, setSearch] = useState("");
+    const [selectedCategory, setSelectedCategory] = useState("");
 
     useEffect(() => {
 
@@ -22,7 +24,7 @@ function Homepage() {
 
         async function loadEvents() {
             try {
-                const response = await getAllEvents(search);
+                const response = await getAllEvents(search,selectedCategory);
 
                 if (!ignore) {
                     setEvents(response);
@@ -40,12 +42,17 @@ function Homepage() {
             ignore = true;
         };
 
-    }, [search]);
+    }, [search,selectedCategory]);
 
     function handleSearch(value) {
         setSearch(value);
         setSelectedEvent(null);
     }
+
+    function handleCategoryChange(categoryId) {
+    setSelectedCategory(categoryId);
+    setSelectedEvent(null);
+     }     
 
     return (
         <section className="homepage">
@@ -60,6 +67,11 @@ function Homepage() {
                 <EventSearchBar
                     search={search}
                     setSearch={handleSearch}
+                />
+
+                <CategoryFilter
+                 selectedCategory={selectedCategory}
+                 setSelectedCategory={handleCategoryChange}
                 />
 
             </div>
