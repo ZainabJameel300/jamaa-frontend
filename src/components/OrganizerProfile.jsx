@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { getMyEvents } from "../services/eventService";
 import { faCalendarDays } from "@fortawesome/free-solid-svg-icons";
 import MyEventCard from "./MyEventCard";
+import EventRequests from "./EventRequests";
 import EmptyState from "./EmptyState";
 
 function OrganizerProfile() {
@@ -86,7 +87,7 @@ function OrganizerProfile() {
             )}
 
             {activeTab === "Event Requests" && (
-                <div>Event Requests content</div>
+                <EventRequests/>
             )}
 
         </div>

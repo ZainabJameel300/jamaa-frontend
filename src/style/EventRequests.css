@@ -1,0 +1,133 @@
+.event-requests-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.event-request-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+    background-color: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.request-user {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.request-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: var(--sage);
+    color: var(--forest-green);
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.request-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.request-user-info {
+    flex: 1;
+}
+
+.request-user-info h3 {
+    margin: 0 0 5px;
+    font-family: var(--font-body);
+    font-size: 17px;
+    color: var(--forest-green);
+}
+
+.request-user-info p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.request-status {
+    padding: 7px 14px;
+    border-radius: 20px;
+    background-color: #F7EFDD;
+    color: #9B742F;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.request-event-info {
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.request-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--text-secondary);
+}
+
+.request-event-info h2 {
+    margin: 8px 0;
+    font-size: 25px;
+    font-family: var(--font-heading);
+    color: var(--forest-green);
+    text-transform: capitalize;
+}
+
+.request-event-info p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.request-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.request-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.approve-request-button {
+    background-color: var(--forest-green);
+    color: var(--ivory);
+    border: 1px solid var(--forest-green);
+}
+
+.approve-request-button:hover {
+    background-color: #1C3D32;
+}
+
+.reject-request-button {
+    background-color: transparent;
+    color: #C75B5B;
+    border: 1px solid #D9B3B3;
+}
+
+.reject-request-button:hover {
+    background-color: #FBEAEA;
+}
