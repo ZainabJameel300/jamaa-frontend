@@ -1,5 +1,5 @@
 import { useState } from "react";
-import EmptyState from "./EmptyState";
+import MyTickets from "./MyTickets";
 
 function MemberProfile() {
 
@@ -27,7 +27,7 @@ function MemberProfile() {
             </div>
 
             {activeTab === "My Tickets" && (
-                <div>My Tickets content</div>
+                <MyTickets/>
             )}
 
             {activeTab === "Personality Test" && (
