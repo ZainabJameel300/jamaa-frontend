@@ -1,0 +1,306 @@
+.ticket-details-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 60px;
+    background-color: var(--parchment);
+    font-family: var(--font-body);
+}
+
+/* Back button */
+
+.ticket-back-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--forest-green);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ticket-back-button:hover {
+    text-decoration: underline;
+}
+
+/* Cover image */
+
+.ticket-cover {
+    width: 100%;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--sage);
+    color: var(--sage-green);
+    border-radius: 18px;
+    overflow: hidden;
+    font-size: 45px;
+}
+
+.ticket-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Main layout */
+
+.ticket-details-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+    gap: 30px;
+    margin-top: 25px;
+}
+
+/* Event information */
+
+.ticket-event-content h1 {
+    margin: 0 0 8px;
+    font-family: var(--font-heading);
+    color: var(--forest-green);
+    font-size: 42px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.ticket-host {
+    margin: 0 0 14px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Categories and activities */
+
+.ticket-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ticket-pills span {
+    padding: 7px 14px;
+    background-color: var(--sage);
+    color: var(--forest-green);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+/* Content sections */
+
+.ticket-content-section {
+    margin-top: 25px;
+}
+
+.ticket-content-section:first-of-type {
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+}
+
+.ticket-content-section h3 {
+    margin: 0 0 12px;
+    font-family: var(--font-body);
+    color: var(--forest-green);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.ticket-content-section p {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Location map */
+
+.ticket-location-map {
+    width: 100%;
+    height: 220px;
+    margin-top: 12px;
+    border-radius: 12px;
+    z-index: 0;
+}
+
+/* Organizer information */
+
+.ticket-organizer {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.ticket-organizer-avatar {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--sage);
+    color: var(--forest-green);
+    border-radius: 50%;
+    overflow: hidden;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.ticket-organizer-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ticket-organizer h3 {
+    margin: 0 0 5px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--forest-green);
+}
+
+.ticket-organizer p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Booking card */
+
+.ticket-booking-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 24px;
+    background-color: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.ticket-booking-card > h3 {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--forest-green);
+}
+
+.ticket-booking-price {
+    width: 100%;
+    margin: 0;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-heading);
+    font-size: 34px;
+    color: var(--forest-green);
+}
+
+/* Booking status */
+
+.ticket-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ticket-status.approved {
+    background-color: var(--sage);
+    color: var(--forest-green);
+}
+
+.ticket-status.pending {
+    background-color: #F7EFDD;
+    color: #9B742F;
+}
+
+.ticket-status.rejected {
+    background-color: #FBEAEA;
+    color: #C75B5B;
+}
+
+.ticket-status.cancelled {
+    background-color: #EEEEEE;
+    color: var(--text-secondary);
+}
+
+/* Booking information */
+
+.ticket-booking-field h4 {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--forest-green);
+}
+
+.ticket-booking-field p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-primary);
+}
+
+.ticket-booking-message {
+    width: 100%;
+    margin: 0;
+    padding: 12px;
+    background-color: var(--parchment);
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Cancel button */
+
+.cancel-booking-button {
+    width: 100%;
+    padding: 13px;
+    background-color: transparent;
+    border: 1px solid #D9B3B3;
+    border-radius: 9px;
+    color: #C75B5B;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.cancel-booking-button:hover {
+    background-color: #FBEAEA;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1000px) {
+    .ticket-details-page {
+        padding: 30px;
+    }
+
+    .ticket-details-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket-cover {
+        height: 220px;
+    }
+
+    .ticket-event-content h1 {
+        font-size: 32px;
+    }
+}

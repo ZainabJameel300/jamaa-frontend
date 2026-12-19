@@ -4,6 +4,7 @@ import SignupPage from "./pages/auth/SignupPage";
 import Homepage from "./pages/Homepage";
 import SignInPage from "./pages/auth/SigninPage";
 import Profile from "./pages/Profile";
+import TicketDetails from "./pages/TicketDetails";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
       <Route path="/sign-up" element={<SignupPage />} />
       <Route path="/sign-in" element={<SignInPage />} />
       <Route path="/profile/:userId" element={<ProtectedRoute><Profile/></ProtectedRoute>}/>
+      <Route path="/tickets/:bookingId" element={<ProtectedRoute><TicketDetails/></ProtectedRoute>}/>
     </Routes>
   );
 

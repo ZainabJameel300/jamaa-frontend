@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router";
 import { myBookings } from "../services/bookingService";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {faTicket,faImage,faArrowRight} from "@fortawesome/free-solid-svg-icons";
@@ -10,6 +11,7 @@ function MyTickets() {
     const [bookings, setBookings] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const navigate = useNavigate()
 
     async function loadBookings() {
         try {
@@ -92,7 +94,9 @@ function MyTickets() {
 
                     </div>
 
-                    <button className="ticket-details-button">
+                    <button className="ticket-details-button"
+                     onClick={()=> navigate(`/tickets/${booking._id}`)}
+                    >
                         View Details
                         <FontAwesomeIcon icon={faArrowRight} />
                     </button>
