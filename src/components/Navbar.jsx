@@ -18,6 +18,9 @@ function Navbar() {
         <NavLink to="/" end>
           Homepage
         </NavLink>
+        <NavLink to="/event" end>
+          Browse events
+        </NavLink>
       </nav>
 
       <div className="sidebar-footer">

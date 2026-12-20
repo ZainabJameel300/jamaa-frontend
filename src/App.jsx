@@ -6,6 +6,8 @@ import SignInPage from "./pages/auth/SigninPage";
 import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import CreateEventPage from "./pages/event/CreateEventPage";
+import BrowseEventsPage from "./pages/event/BrowseEventsPage";
+import EventDetailsPage from "./pages/event/EventDetailsPage";
 function App() {
   const signInMatch = useMatch("/sign-in");
   const signUpMatch = useMatch("/sign-up");
@@ -32,7 +34,9 @@ function App() {
           <Route path="/sign-up" element={<SignupPage />} />
           <Route path="/sign-in" element={<SignInPage />} />
           <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+          <Route path="/event" element={<BrowseEventsPage />} />
           <Route path="/event/create" element={<CreateEventPage />} />
+          <Route path="/event/:eventId" element={<EventDetailsPage />} />
         </Routes>
       </main>
     </div>
