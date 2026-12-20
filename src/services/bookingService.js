@@ -24,7 +24,16 @@ export async function getMyEventsBookings(eventId){
     return respone.data
 }
 
-export async function updteBookingStatus(bookingId){
-    const respone = await api.patch(`/booking/${bookingId}/status`)
+export async function updateBookingStatus(bookingId, status) {
+    const response = await api.patch(
+        `/booking/${bookingId}/status`,
+        { status: status }
+    );
+
+    return response.data;
+}
+
+export async function getEventRequests(){
+    const respone = await api.get('booking/event-requests')
     return respone.data
-} 
+}
