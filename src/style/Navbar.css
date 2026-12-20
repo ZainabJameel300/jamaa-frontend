@@ -81,6 +81,18 @@
   font-weight: 700;
 }
 
+.sidebar-links .sidebar-results-link {
+  position: relative;
+  margin-top: 20px;
+}
+
+.sidebar-results-link::before {
+  position: absolute;
+  inset-inline: 0;
+  top: -14px;
+  border-top: 1px solid var(--border);
+  content: "";
+}
 
 
 .sidebar-footer {

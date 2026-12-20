@@ -9,25 +9,36 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import CreateEventPage from "./pages/event/CreateEventPage";
 import BrowseEventsPage from "./pages/event/BrowseEventsPage";
 import EventDetailsPage from "./pages/event/EventDetailsPage";
+import PersonalityTest from "./pages/question/PersonalityTest";
+import PersonalityQuestions from "./pages/question/PersonalityQuestions";
+import PersonalityResults from "./pages/question/PersonalityResults";
 function App() {
   const signInMatch = useMatch("/sign-in");
   const signUpMatch = useMatch("/sign-up");
-  const isAuthPage = Boolean(signInMatch || signUpMatch);
+  const testMatch = useMatch("/personality-test");
+  const questionsMatch = useMatch("/personality-test/questions");
+  const resultsMatch = useMatch("/personality-test/results");
+  const isStandalonePage = Boolean(signInMatch || signUpMatch || testMatch || questionsMatch);
 
   const routes = (
     <Routes>
       <Route path="/" element={<Homepage />} />
       <Route path="/sign-up" element={<SignupPage />} />
       <Route path="/sign-in" element={<SignInPage />} />
+      <Route path="/personality-test" element={<ProtectedRoute><PersonalityTest /></ProtectedRoute>} />
+      <Route
+        path="/personality-test/questions"
+        element={<ProtectedRoute><PersonalityQuestions /></ProtectedRoute>}
+      />
       <Route path="/profile/:userId" element={<ProtectedRoute><Profile/></ProtectedRoute>}/>
       <Route path="/tickets/:bookingId" element={<ProtectedRoute><TicketDetails/></ProtectedRoute>}/>
     </Routes>
   );
 
-  if (isAuthPage) return routes;
+  if (isStandalonePage) return routes;
 
   return (
-    <div className="app-layout">
+    <div className={resultsMatch ? "app-layout app-layout--personality-results" : "app-layout"}>
       <Navbar />
 
       <main className="app-content">
@@ -38,6 +49,10 @@ function App() {
           <Route path="/event" element={<BrowseEventsPage />} />
           <Route path="/event/create" element={<CreateEventPage />} />
           <Route path="/event/:eventId" element={<EventDetailsPage />} />
+          <Route
+            path="/personality-test/results"
+            element={<ProtectedRoute><PersonalityResults /></ProtectedRoute>}
+          />
           <Route path="/profile/:userId" element={<ProtectedRoute><Profile/></ProtectedRoute>}/>
           <Route path="/tickets/:bookingId" element={<ProtectedRoute><TicketDetails/></ProtectedRoute>}/>
         </Routes>

@@ -4,11 +4,14 @@ import jamaaLogo from "../assets/jamaa_logo.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCompass } from "@fortawesome/free-solid-svg-icons";
 import "../style/Navbar.css";
-import { faMap, faPlus, faUser } from "@fortawesome/free-solid-svg-icons";
+import { faPlus, faUser } from "@fortawesome/free-solid-svg-icons";
+import { faMap, faStar,} from "@fortawesome/free-solid-svg-icons";
+import { getPersonalityResults } from "../../utils/personalityResults";
 import '../style/Navbar.css';
 
 function Navbar() {
   const { logout, user } = useAuth();
+  const results = getPersonalityResults(user);
 
   return (
     <aside className="sidebar">
@@ -39,6 +42,16 @@ function Navbar() {
             My Profile
           </NavLink>
         )}
+        {results && (
+          <NavLink
+            className="sidebar-results-link"
+            to="/personality-test/results"
+          >
+            <FontAwesomeIcon icon={faStar} />
+            Personality Results
+          </NavLink>
+        )}
+
       </nav>
 
       <div className="sidebar-footer">
