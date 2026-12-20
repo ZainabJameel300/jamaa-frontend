@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
 import L from 'leaflet';
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { MapContainer, Marker, TileLayer } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import { getEvents } from '../../services/eventService';
+import { createBooking, myBookings } from '../../services/bookingService';
+import { useAuth } from '../../context/AuthContext';
+import { calculatePersonalityMatch } from '../../../utils/personalityMatch';
 import './EventDetailsPage.css';
 
 const eventMapMarker = L.divIcon({
@@ -64,11 +67,39 @@ function getCoordinates(event) {
   return [latitude, longitude];
 }
 
+function getCategoryNames(categories) {
+  const categoryList = Array.isArray(categories) ? categories : [categories];
+
+  return categoryList
+    .map((category) => {
+      if (typeof category === 'string') return category.trim();
+      return category?.category || category?.name || category?.title || '';
+    })
+    .filter((category, index, names) => (
+      typeof category === 'string'
+      && category.trim()
+      && names.findIndex((name) => name.trim().toLowerCase() === category.trim().toLowerCase()) === index
+    ));
+}
+
+function getPersonalityValue(value, fallback = 50) {
+  const number = Number(value);
+  return Number.isFinite(number)
+    ? Math.min(100, Math.max(0, number))
+    : fallback;
+}
+
 function EventDetailsPage() {
   const { eventId } = useParams();
+  const navigate = useNavigate();
+  const { user } = useAuth();
   const [event, setEvent] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
+  const [bookingError, setBookingError] = useState('');
+  const [isBooking, setIsBooking] = useState(false);
+  const [bookingCheck, setBookingCheck] = useState(null);
+  const userId = user?._id || user?.id;
 
   useEffect(() => {
     let isCurrent = true;
@@ -76,7 +107,7 @@ function EventDetailsPage() {
     getEvents()
       .then((events) => {
         const foundEvent = Array.isArray(events)
-          ? events.find((item) => (item._id || item.id) === eventId && item.isPublic !== false)
+            ? events.find((item) => (item._id || item.id) === eventId)
           : null;
 
         if (isCurrent) setEvent(foundEvent || null);
@@ -98,6 +129,43 @@ function EventDetailsPage() {
       isCurrent = false;
     };
   }, [eventId]);
+
+  useEffect(() => {
+    if (!userId || !eventId) return undefined;
+
+    let isCurrent = true;
+    const key = `${userId}:${eventId}`;
+
+    myBookings()
+      .then((bookings) => {
+        const foundBooking = Array.isArray(bookings)
+          ? bookings.find((booking) => {
+            const bookedEventId = booking.event?._id || booking.event?.id || booking.event;
+            return bookedEventId === eventId
+              && ['Pending', 'Approved'].includes(booking.status);
+          })
+          : null;
+
+        if (isCurrent) {
+          setBookingCheck({ key, booking: foundBooking || null, error: '' });
+        }
+      })
+      .catch((requestError) => {
+        if (isCurrent) {
+          setBookingCheck({
+            key,
+            booking: null,
+            error: requestError?.response?.data?.message
+              || requestError?.message
+              || 'Unable to check your booking status.',
+          });
+        }
+      });
+
+    return () => {
+      isCurrent = false;
+    };
+  }, [eventId, userId]);
 
   if (isLoading) {
     return (
@@ -135,7 +203,48 @@ function EventDetailsPage() {
   const activities = Array.isArray(event.activity)
     ? event.activity.filter((activity) => typeof activity === 'string' && activity.trim())
     : [];
+  const categories = getCategoryNames(event.category);
   const address = event.location?.address;
+  const personalityMatch = calculatePersonalityMatch(user, event);
+  const personalityTraits = [
+    { label: 'Adventurous', key: 'adventurous' },
+    { label: 'Social', key: 'social' },
+    { label: 'Creative', key: 'creative' },
+    { label: 'Energetic', key: 'energetic' },
+  ];
+  const ringValue = personalityMatch ?? 0;
+  const bookingCheckKey = `${userId || ''}:${eventId}`;
+  const activeBooking = bookingCheck?.key === bookingCheckKey ? bookingCheck.booking : null;
+  const isCheckingBooking = Boolean(userId) && bookingCheck?.key !== bookingCheckKey;
+  const bookingMessage = bookingError
+    || (bookingCheck?.key === bookingCheckKey ? bookingCheck.error : '');
+  const isOrganizer = (event.organizer?._id || event.organizer) === userId;
+
+  async function handleBooking() {
+    if (!user) {
+      navigate('/sign-in');
+      return;
+    }
+
+    setBookingError('');
+    setIsBooking(true);
+
+    try {
+      const booking = await createBooking(event._id || event.id, {});
+      if (!booking?._id) {
+        throw new Error('Booking was created, but the ticket could not be opened.');
+      }
+      navigate(`/tickets/${booking._id}`);
+    } catch (requestError) {
+      setBookingError(
+        requestError?.response?.data?.message
+          || requestError?.message
+          || 'Unable to book this event.',
+      );
+    } finally {
+      setIsBooking(false);
+    }
+  }
 
   return (
     <main className="event-details">
@@ -153,12 +262,13 @@ function EventDetailsPage() {
         )}
       </div>
 
-      <article className="event-details__content">
+      <div className="event-details__layout">
+        <article className="event-details__content">
         <header className="event-details__header">
           <h1>{event.title}</h1>
           <p>Hosted by {organizerName}</p>
           {(dateRange || timeRange || !event.isPaid || typeof event.price === 'number') && (
-            <div className="event-details__summary">
+            <><div className="event-details__summary">
               {dateRange && <span>{dateRange}</span>}
               {timeRange && <span>{timeRange}</span>}
               <span>
@@ -168,23 +278,33 @@ function EventDetailsPage() {
                     ? `BHD ${event.price.toFixed(2)}`
                     : 'Paid event'}
               </span>
-            </div>
+              
+            </div><div className="event-details__categories">
+                {categories.map((category, index) => (
+                  <span key={`${category}-${index}`}>{category}</span>
+                ))}
+              </div></>
+            
           )}
         </header>
+
+
 
         <section className="event-details__section" aria-labelledby="event-about-heading">
           <h2 id="event-about-heading">About this event</h2>
           <p>{event.descreption || 'More details about this event will be shared soon.'}</p>
         </section>
 
+        
+
         {activities.length > 0 && (
           <section className="event-details__section" aria-labelledby="event-activities-heading">
             <h2 id="event-activities-heading">Activities</h2>
-            <ul className="event-details__activities">
+            <div className="event-details__activities">
               {activities.map((activity, index) => (
-                <li key={`${activity}-${index}`}>{activity}</li>
+                <span key={`${activity}-${index}`}>{activity}</span>
               ))}
-            </ul>
+            </div>
           </section>
         )}
 
@@ -226,7 +346,127 @@ function EventDetailsPage() {
             <p>{organizer?.bio || 'This is where the organizer bio will go.'}</p>
           </div>
         </section>
-      </article>
+        </article>
+
+        <div className="event-details__sidebar">
+          <aside className="event-details__match" aria-labelledby="personality-match-heading">
+            <h2 id="personality-match-heading">Your Personality Match</h2>
+            <div className="event-details__match-intro">
+              <div
+                className="event-details__match-ring"
+                style={{ '--match-value': `${ringValue * 3.6}deg` }}
+                aria-label={`${ringValue}% personality match`}
+              >
+                <span>{ringValue}%</span>
+              </div>
+              <p>
+                {personalityMatch === null
+                  ? 'Sign in to see how well this event matches your personality!'
+                  : 'This event is a great match for your personality!'}
+              </p>
+            </div>
+
+            <div className="event-details__match-legend" aria-label="Personality match legend">
+              <span><i className="event-details__legend-user" />Your Personality</span>
+              <span><i className="event-details__legend-event" />Event Personality</span>
+            </div>
+
+            <div className="event-details__traits">
+              {personalityTraits.map(({ label, key }) => {
+                const userValue = getPersonalityValue(user?.[key]);
+                const eventValue = getPersonalityValue(event?.[key]);
+
+                return (
+                  <div className="event-details__trait" key={key}>
+                    <strong>{label}</strong>
+                    <div className="event-details__trait-bars">
+                      <span style={{ '--trait-width': `${userValue}%` }} />
+                      <span style={{ '--trait-width': `${eventValue}%` }} />
+                    </div>
+                    <div className="event-details__trait-values">
+                      <span>{userValue}%</span>
+                      <span>{eventValue}%</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </aside>
+
+          <aside className="event-details__booking" aria-labelledby="booking-heading">
+            <p className="event-details__booking-eyebrow" id="booking-heading">Book your spot</p>
+            <p className="event-details__booking-price">
+              <strong>
+                {!event.isPaid || event.price === 0
+                  ? 'Free'
+                  : typeof event.price === 'number'
+                    ? `${event.price} BHD`
+                    : 'Price unavailable'}
+              </strong>
+              {event.isPaid && event.price > 0 && <span>per person</span>}
+            </p>
+
+            <div className="event-details__booking-info">
+              <div>
+                <h3>When</h3>
+                <p>{[dateRange, timeRange].filter(Boolean).join(' · ') || 'Date and time to be announced'}</p>
+              </div>
+              <div>
+                <h3>Where</h3>
+                <p>{address || 'Location to be announced'}</p>
+              </div>
+              {event.capacity && (
+                <div>
+                  <h3>Capacity</h3>
+                  <p>{event.capacity} guests</p>
+                </div>
+              )}
+              <div>
+                <h3>Event type</h3>
+                <p className="event-details__booking-type">
+                  <span aria-hidden="true">◎</span> {event.isPublic ? 'Public event' : 'Private event'}
+                </p>
+                <p className="event-details__booking-confirmation">
+                  {event.isPublic
+                    ? 'Open to everyone · Instant confirmation'
+                    : 'Booking request requires organizer approval'}
+                </p>
+              </div>
+            </div>
+
+            {bookingMessage && (
+              <p className="event-details__booking-error" role="alert">{bookingMessage}</p>
+            )}
+            {!isOrganizer && (
+              activeBooking ? (
+                <button
+                  className="event-details__book-button event-details__book-button--booked"
+                  type="button"
+                  onClick={() => navigate(`/tickets/${activeBooking._id}`)}
+                >
+                  Already booked · View ticket <span aria-hidden="true">→</span>
+                </button>
+              ) : (
+                <button
+                  className="event-details__book-button"
+                  type="button"
+                  onClick={handleBooking}
+                  disabled={isBooking || isCheckingBooking}
+                >
+                  {isBooking
+                    ? 'Booking…'
+                    : isCheckingBooking
+                      ? 'Checking booking…'
+                      : user
+                        ? 'Book now'
+                        : 'Sign in to book'}
+                  {!isBooking && !isCheckingBooking && <span aria-hidden="true">→</span>}
+                </button>
+              )
+            )}
+          </aside>
+        </div>
+      </div>
     </main>
   );
 }

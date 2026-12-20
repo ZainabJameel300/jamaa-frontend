@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { getEvents } from '../../services/eventService';
+import EventSearchBar from '../../components/EventSearchBar';
+import CategoryFilter from '../../components/CategoryFilter';
 import './BrowseEventsPage.css';
 
 function getEventCategories(event) {
@@ -12,6 +14,18 @@ function getEventCategories(event) {
     .filter(Boolean);
 
   return [...names, ...(Array.isArray(event.activity) ? event.activity : [])];
+}
+
+function eventMatchesCategory(event, selectedCategory) {
+  if (!selectedCategory) return true;
+
+  const categories = Array.isArray(event.category) ? event.category : [event.category];
+
+  return categories.some((category) => (
+    typeof category === 'string'
+      ? category === selectedCategory
+      : (category?._id || category?.id) === selectedCategory
+  ));
 }
 
 function formatDate(date) {
@@ -38,6 +52,7 @@ function formatPrice(event) {
 function BrowseEventsPage() {
   const [events, setEvents] = useState([]);
   const [search, setSearch] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -70,8 +85,8 @@ function BrowseEventsPage() {
     const query = search.trim().toLowerCase();
 
     return events
-      .filter((event) => event.isPublic !== false)
       .filter((event) => {
+        if (!eventMatchesCategory(event, selectedCategory)) return false;
         if (!query) return true;
 
         const searchableText = [
@@ -86,43 +101,30 @@ function BrowseEventsPage() {
       .sort((first, second) => (
         new Date(first.startDate || 0) - new Date(second.startDate || 0)
       ));
-  }, [events, search]);
+  }, [events, search, selectedCategory]);
 
   return (
     <main className="browse-events">
-      <header className="browse-events__hero">
-        <div className="browse-events__hero-copy">
-          <span className="browse-events__eyebrow">GOOD THINGS HAPPEN TOGETHER</span>
-          <h1>Find your people.</h1>
-          <p>Discover local gatherings, try something new, and make room for a little more connection.</p>
-        </div>
-        <Link className="browse-events__create-link" to="/event/create">
-          Host an event <span aria-hidden="true">↗</span>
-        </Link>
-        <span className="browse-events__hero-orb" aria-hidden="true" />
-      </header>
+
 
       <section className="browse-events__listing" aria-labelledby="events-heading">
         <div className="browse-events__section-heading">
           <div>
             <span className="browse-events__eyebrow">OUT THERE, HAPPENING SOON</span>
-            <h2 id="events-heading">Explore events</h2>
+            <h1 id="events-heading">Explore events</h1>
           </div>
           {!isLoading && !error && (
             <p>{visibleEvents.length} {visibleEvents.length === 1 ? 'event' : 'events'}</p>
           )}
         </div>
 
-        <label className="browse-events__search">
-          <span aria-hidden="true">⌕</span>
-          <span className="browse-events__visually-hidden">Search events</span>
-          <input
-            type="search"
-            placeholder="Search events, activities, or places"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
+        <div className="browse-events__filters">
+          <EventSearchBar search={search} setSearch={setSearch} />
+          <CategoryFilter
+            selectedCategory={selectedCategory}
+            setSelectedCategory={setSelectedCategory}
           />
-        </label>
+        </div>
 
         {isLoading && (
           <p className="browse-events__message" role="status">Finding events for you…</p>
