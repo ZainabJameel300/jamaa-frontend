@@ -1,0 +1,139 @@
+import { useState, useEffect } from "react";
+import {getEventRequests,updateBookingStatus} from "../services/bookingService";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {faInbox,faCheck,faXmark} from "@fortawesome/free-solid-svg-icons";
+import EmptyState from "./EmptyState";
+import "../style/EventRequests.css";
+
+function EventRequests() {
+
+    const [requests, setRequests] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    async function loadRequests() {
+        try {
+            setLoading(true);
+            setError("");
+
+            const response = await getEventRequests();
+            setRequests(response);
+
+        } catch (err) {
+            console.log(err);
+            setError(err.response?.data?.message || "Unable to load requests.");
+
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    useEffect(() => {
+        loadRequests();
+    }, []);
+
+    async function handleUpdateStatus(bookingId, status) {
+        try {
+            setError("");
+            await updateBookingStatus(bookingId, status);
+            await loadRequests();
+
+        } catch (err) {
+            console.log(err);
+            setError(err.response?.data?.message || "Unable to update request.");
+        }
+    }
+
+    if (loading) {
+        return <p>Loading requests...</p>;
+    }
+
+    return (
+        <div className="event-requests-list">
+
+            {error && <p className="error">{error}</p>}
+
+            {requests.length === 0 && !error && (
+                <EmptyState
+                    icon={faInbox}
+                    title="No pending requests"
+                    description="Requests to join your private events will appear here."
+                />
+            )}
+
+            {requests.map((request) => (
+
+                <div className="event-request-card" key={request._id}>
+
+                    <div className="request-user">
+
+                        <div className="request-avatar">
+                            {request.user.avatar ? (
+                                <img
+                                    src={request.user.avatar}
+                                    alt={request.user.fullName}
+                                />
+                            ) : (
+                                request.user.username.charAt(0).toUpperCase()
+                            )}
+                        </div>
+
+                        <div className="request-user-info">
+                            <h3>{request.user.fullName}</h3>
+                            <p>@{request.user.username}</p>
+                        </div>
+
+                        <span className="request-status">
+                            {request.status}
+                        </span>
+
+                    </div>
+
+                    <div className="request-event-info">
+
+                        <span className="request-label">
+                            REQUESTED EVENT
+                        </span>
+
+                        <h2>{request.event.title}</h2>
+
+                        <p>
+                            Requested on{" "}
+                            {new Date(request.createdAt).toLocaleDateString("en-GB", {
+                                day: "numeric",
+                                month: "short",
+                                year: "numeric"
+                            })}
+                        </p>
+
+                    </div>
+
+                    <div className="request-actions">
+
+                        <button
+                            className="reject-request-button"
+                            onClick={() => handleUpdateStatus(request._id, "Rejected")}
+                        >
+                            <FontAwesomeIcon icon={faXmark} />
+                            Reject
+                        </button>
+
+                        <button
+                            className="approve-request-button"
+                            onClick={() => handleUpdateStatus(request._id, "Approved")}
+                        >
+                            <FontAwesomeIcon icon={faCheck} />
+                            Approve
+                        </button>
+
+                    </div>
+
+                </div>
+
+            ))}
+
+        </div>
+    );
+}
+
+export default EventRequests;

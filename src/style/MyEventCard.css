@@ -1,0 +1,124 @@
+.my-event-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    width: 100%;
+    padding: 12px;
+
+    background-color: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.my-event-image {
+    width: 165px;
+    height: 115px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--sage);
+    color: var(--sage-green);
+
+    border-radius: 12px;
+    overflow: hidden;
+    font-size: 28px;
+}
+
+.my-event-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.my-event-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.my-event-information h2 {
+    margin: 0 0 15px;
+
+    font-family: var(--font-heading);
+    color: var(--forest-green);
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.my-event-information p {
+    margin: 0;
+
+    font-family: var(--font-body);
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.my-event-menu {
+    align-self: flex-start;
+
+    background: none;
+    border: none;
+    color: var(--text-primary);
+
+    font-size: 20px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.my-event-menu:hover {
+    color: var(--sage-green);
+}
+
+.my-events-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.my-event-menu-container {
+    position: relative;
+    align-self: flex-start;
+}
+
+.my-event-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 10;
+    min-width: 140px;
+    padding: 6px;
+    background-color: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.my-event-dropdown button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 14px;
+    background: none;
+    border: none;
+    border-radius: 6px;
+    color: var(--forest-green);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.my-event-dropdown button:hover {
+    background-color: var(--sage);
+}
+
+.my-event-dropdown .delete-event-button {
+    color: #C75B5B;
+}
+
+.my-event-dropdown .delete-event-button:hover {
+    background-color: #FBEAEA;
+}

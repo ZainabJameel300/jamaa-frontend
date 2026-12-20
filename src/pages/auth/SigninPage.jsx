@@ -23,7 +23,7 @@ function SignInPage() {
     try {
       const signedInUser = await signIn(formData);
       setUser(signedInUser);
-      navigate("/dashboard");
+      navigate("/");
     } catch (err) {
       setError(err?.response?.data?.message || "Something went wrong. Try again.");
     } finally {
