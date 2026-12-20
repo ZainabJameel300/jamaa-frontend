@@ -164,7 +164,18 @@
   opacity: 0.9;
 }
 
-/* Responsive Design */
+.sidebar-avatar,
+.sidebar-username {
+    cursor: pointer;
+}
+
+.sidebar-username {
+    display: block;
+}
+
+/* .sidebar-username:hover {
+    color: var(--sage-green);
+} */
 
 @media (max-width: 600px) {
   .app-layout {

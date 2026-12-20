@@ -1,20 +1,14 @@
 import { useState, useEffect } from "react";
-import { useAuth } from "../context/AuthContext";
 import EventMap from "../components/EventMap";
-import EventPreviewCard from "../components/EventPreviewCard";
 import EventSearchBar from "../components/EventSearchBar";
 import CategoryFilter from "../components/CategoryFilter";
 import { getAllEvents } from "../services/eventService";
-import { calculatePersonalityMatch } from "../../utils/personalityMatch";
 
 import "../style/Homepage.css";
 
 function Homepage() {
 
-    const { user } = useAuth();
-
     const [events, setEvents] = useState([]);
-    const [selectedEvent, setSelectedEvent] = useState(null);
     const [search, setSearch] = useState("");
     const [selectedCategory, setSelectedCategory] = useState("");
 
@@ -24,7 +18,7 @@ function Homepage() {
 
         async function loadEvents() {
             try {
-                const response = await getAllEvents(search,selectedCategory);
+                const response = await getAllEvents(search, selectedCategory);
 
                 if (!ignore) {
                     setEvents(response);
@@ -42,51 +36,26 @@ function Homepage() {
             ignore = true;
         };
 
-    }, [search,selectedCategory]);
-
-    function handleSearch(value) {
-        setSearch(value);
-        setSelectedEvent(null);
-    }
-
-    function handleCategoryChange(categoryId) {
-    setSelectedCategory(categoryId);
-    setSelectedEvent(null);
-     }     
+    }, [search, selectedCategory]);
 
     return (
         <section className="homepage">
 
-            <EventMap
-                events={events}
-                onEventSelect={setSelectedEvent}
-            />
+            <EventMap events={events} />
 
             <div className="homepage-filters">
 
                 <EventSearchBar
                     search={search}
-                    setSearch={handleSearch}
+                    setSearch={setSearch}
                 />
 
                 <CategoryFilter
-                 selectedCategory={selectedCategory}
-                 setSelectedCategory={handleCategoryChange}
+                    selectedCategory={selectedCategory}
+                    setSelectedCategory={setSelectedCategory}
                 />
 
             </div>
-
-            {selectedEvent && (
-                <div className="event-preview-container">
-
-                    <EventPreviewCard
-                        event={selectedEvent}
-                        match={calculatePersonalityMatch(user, selectedEvent)}
-                        onClose={() => setSelectedEvent(null)}
-                    />
-
-                </div>
-            )}
 
         </section>
     );

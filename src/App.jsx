@@ -35,10 +35,11 @@ function App() {
           <Route path="/" element={<Homepage />} />
           <Route path="/sign-up" element={<SignupPage />} />
           <Route path="/sign-in" element={<SignInPage />} />
-          <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
           <Route path="/event" element={<BrowseEventsPage />} />
           <Route path="/event/create" element={<CreateEventPage />} />
           <Route path="/event/:eventId" element={<EventDetailsPage />} />
+          <Route path="/profile/:userId" element={<ProtectedRoute><Profile/></ProtectedRoute>}/>
+          <Route path="/tickets/:bookingId" element={<ProtectedRoute><TicketDetails/></ProtectedRoute>}/>
         </Routes>
       </main>
     </div>

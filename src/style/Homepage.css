@@ -5,21 +5,19 @@
     overflow: hidden;
 }
 
-.event-preview-container {
+/* .event-preview-container {
     position: absolute;
     bottom: 40px;
     right: 30px;
     z-index: 1000;
-
     width: 310px;
     max-width: calc(100% - 32px);
     max-height: calc(100% - 80px);
-
     overflow-y: auto;
     border-radius: 18px;
-
+    pointer-events: none;
     box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
-}
+} */
 
 .homepage-filters {
     position: absolute;
