@@ -54,6 +54,9 @@
 }
 
 .sidebar-links a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   margin: 0;
   padding: 12px;
   border-radius: 10px;
@@ -61,6 +64,11 @@
   text-decoration: none;
   color: var(--text-primary);
   transition: background-color 0.2s ease;
+}
+
+.sidebar-links a svg{
+    font-size: 16px;
+    width: 18px;
 }
 
 .sidebar-links a:hover {
@@ -98,8 +106,14 @@
   background-color: var(--sage);
   color: var(--forest-green);
   font-weight: 700;
+  overflow: hidden;
 }
 
+.sidebar-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .sidebar-account strong {
   font-size: 14px;
 }

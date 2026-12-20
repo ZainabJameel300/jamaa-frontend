@@ -1,0 +1,29 @@
+.category-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.category-filter {
+    padding: 12px 15px;
+    background-color: var(--ivory);
+    color: var(--forest-green);
+    border: 1px solid transparent;
+    border-radius: 30px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.category-filter:hover {
+    background-color: var(--sage);
+}
+
+.category-filter.active {
+    background-color: var(--forest-green);
+    color: var(--ivory);
+}
