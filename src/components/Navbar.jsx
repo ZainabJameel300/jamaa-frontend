@@ -2,7 +2,7 @@ import { Link, NavLink } from "react-router";
 import { useAuth } from "../context/AuthContext";
 import jamaaLogo from "../assets/jamaa_logo.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMap, faStar, faUser } from "@fortawesome/free-solid-svg-icons";
+import { faMap, faPlus, faShieldHalved, faStar, faUser } from "@fortawesome/free-solid-svg-icons";
 import { getPersonalityResults } from "../../utils/personalityResults";
 import '../style/Navbar.css';
 
@@ -47,6 +47,12 @@ function Navbar() {
           >
             <FontAwesomeIcon icon={faStar} />
             Personality Results
+          </NavLink>
+        )}
+        {user?.role === "admin" && (
+          <NavLink to="/admin">
+            <FontAwesomeIcon icon={faShieldHalved} />
+            Admin Dashboard
           </NavLink>
         )}
 
