@@ -54,7 +54,20 @@
 }
 
 .event-details__content {
-  max-width: 700px;
+  min-width: 0;
+}
+
+.event-details__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: stretch;
+  gap: 28px;
+}
+
+.event-details__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .event-details__header {
@@ -117,15 +130,277 @@
 .event-details__activities {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
+  gap: 8px;
   margin: 0;
-  padding: 0 0 0 18px;
-  color: var(--forest-green);
-  font-size: 13px;
+  padding: 0;
 }
 
-.event-details__activities li {
-  padding-left: 2px;
+.event-details__categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  margin-top: 1em;
+}
+
+.event-details__activities span,
+.event-details__categories span {
+  padding: 7px 14px;
+  border-radius: 20px;
+  background-color: var(--sage);
+  color: var(--forest-green);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.event-details__match {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border: 1px solid #e2dcd2;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 88%);
+}
+
+.event-details__match h2 {
+  margin: 0 0 12px;
+  color: var(--forest-green);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20px;
+  line-height: 1.12;
+  text-align: center;
+}
+
+.event-details__match-intro {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+}
+
+.event-details__match-intro p {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.event-details__match-ring {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(var(--forest-green) var(--match-value), #dfe7e4 0);
+  position: relative;
+}
+
+.event-details__match-ring::after {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--ivory);
+  content: "";
+}
+
+.event-details__match-ring span {
+  position: relative;
+  z-index: 1;
+  color: var(--forest-green);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.event-details__match-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 10px;
+  padding: 8px 0 9px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+
+.event-details__match-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.event-details__match-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+
+.event-details__legend-user {
+  background: var(--forest-green);
+}
+
+.event-details__legend-event {
+  background: var(--sage-green);
+}
+
+.event-details__traits {
+  display: grid;
+  gap: 8px;
+}
+
+.event-details__trait {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 8px;
+}
+
+.event-details__trait > strong {
+  color: var(--forest-green);
+  font-size: 11px;
+}
+
+.event-details__trait-bars {
+  display: grid;
+  gap: 4px;
+}
+
+.event-details__trait-bars span {
+  display: block;
+  height: 5px;
+  width: var(--trait-width);
+  border-radius: 999px;
+  background: var(--forest-green);
+}
+
+.event-details__trait-bars span:last-child {
+  background: var(--sage-green);
+}
+
+.event-details__trait-values {
+  display: grid;
+  gap: 2px;
+  color: var(--text-secondary);
+  font-size: 10px;
+  text-align: right;
+}
+
+.event-details__booking {
+  margin-top: auto;
+  padding: 22px 24px;
+  border: 1px solid #e2dcd2;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 88%);
+}
+
+.event-details__booking-eyebrow,
+.event-details__booking-info h3 {
+  margin: 0;
+  color: var(--forest-green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.event-details__booking-price {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 12px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.event-details__booking-price strong {
+  color: var(--forest-green);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 34px;
+}
+
+.event-details__booking-price span {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.event-details__booking-info {
+  display: grid;
+  gap: 18px;
+  padding: 6px 0 18px;
+}
+
+.event-details__booking-info h3 {
+  margin-bottom: 5px;
+}
+
+.event-details__booking-info p {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.event-details__booking-info .event-details__booking-type {
+  color: var(--forest-green);
+  font-weight: 700;
+}
+
+.event-details__booking-type span {
+  margin-right: 4px;
+}
+
+.event-details__booking-info .event-details__booking-confirmation {
+  margin-top: 3px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.event-details__booking-error {
+  margin: 0 0 12px;
+  color: #a33832;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.event-details__book-button {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--forest-green);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background-color 160ms ease, opacity 160ms ease;
+}
+
+.event-details__book-button:hover:not(:disabled) {
+  background: var(--sage-green);
+}
+
+.event-details__book-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.event-details__book-button--booked {
+  background: #e8eee9;
+  color: var(--forest-green);
+  box-shadow: inset 0 0 0 1px #cad8ce;
+}
+
+.event-details__book-button--booked:hover {
+  background: #dce8df;
 }
 
 .event-details__address {
@@ -240,6 +515,14 @@
 @media (max-width: 600px) {
   .event-details {
     padding-top: 16px;
+  }
+
+  .event-details__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .event-details__match {
+    width: 100%;
   }
 
   .event-details__hero {
