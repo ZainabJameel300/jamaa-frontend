@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { getEvents } from '../../services/eventService';
+import EventSearchBar from '../../components/EventSearchBar';
+import CategoryFilter from '../../components/CategoryFilter';
 import './BrowseEventsPage.css';
 
 function getEventCategories(event) {
@@ -12,6 +14,18 @@ function getEventCategories(event) {
     .filter(Boolean);
 
   return [...names, ...(Array.isArray(event.activity) ? event.activity : [])];
+}
+
+function eventMatchesCategory(event, selectedCategory) {
+  if (!selectedCategory) return true;
+
+  const categories = Array.isArray(event.category) ? event.category : [event.category];
+
+  return categories.some((category) => (
+    typeof category === 'string'
+      ? category === selectedCategory
+      : (category?._id || category?.id) === selectedCategory
+  ));
 }
 
 function formatDate(date) {
@@ -38,6 +52,7 @@ function formatPrice(event) {
 function BrowseEventsPage() {
   const [events, setEvents] = useState([]);
   const [search, setSearch] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -71,6 +86,7 @@ function BrowseEventsPage() {
 
     return events
       .filter((event) => {
+        if (!eventMatchesCategory(event, selectedCategory)) return false;
         if (!query) return true;
 
         const searchableText = [
@@ -85,7 +101,7 @@ function BrowseEventsPage() {
       .sort((first, second) => (
         new Date(first.startDate || 0) - new Date(second.startDate || 0)
       ));
-  }, [events, search]);
+  }, [events, search, selectedCategory]);
 
   return (
     <main className="browse-events">
@@ -102,16 +118,13 @@ function BrowseEventsPage() {
           )}
         </div>
 
-        <label className="browse-events__search">
-          <span aria-hidden="true">⌕</span>
-          <span className="browse-events__visually-hidden">Search events</span>
-          <input
-            type="search"
-            placeholder="Search events, activities, or places"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
+        <div className="browse-events__filters">
+          <EventSearchBar search={search} setSearch={setSearch} />
+          <CategoryFilter
+            selectedCategory={selectedCategory}
+            setSelectedCategory={setSelectedCategory}
           />
-        </label>
+        </div>
 
         {isLoading && (
           <p className="browse-events__message" role="status">Finding events for you…</p>
