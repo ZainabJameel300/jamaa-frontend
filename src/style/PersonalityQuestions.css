@@ -1,0 +1,241 @@
+.personality-questions {
+  width: min(100%, 980px);
+  margin-inline: auto;
+  padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 44px) 24px;
+}
+
+.personality-questions__header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.15;
+}
+
+.personality-questions h1:focus {
+  outline: none;
+}
+
+.personality-questions__summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 6px 0 16px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.personality-questions__summary p {
+  margin: 0;
+}
+
+.personality-questions__summary p:last-child {
+  color: var(--forest-green);
+  font-weight: 700;
+}
+
+.personality-questions progress {
+  display: block;
+  width: 100%;
+  height: 7px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  background: var(--match-bg);
+  appearance: none;
+}
+
+.personality-questions progress::-webkit-progress-bar {
+  background: var(--match-bg);
+}
+
+.personality-questions progress::-webkit-progress-value {
+  border-radius: 10px;
+  background: var(--sage-green);
+}
+
+.personality-questions progress::-moz-progress-bar {
+  border-radius: 10px;
+  background: var(--sage-green);
+}
+
+.personality-questions__card {
+  padding: 24px clamp(12px, 3vw, 28px) 4px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--ivory);
+}
+
+.personality-questions__question {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 8px 0 12px;
+  border: 0;
+}
+
+.personality-questions__question:not(:last-child) {
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.personality-questions__question legend {
+  position: relative;
+  width: 100%;
+  padding-inline: 28px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.personality-questions__number {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.3em;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.personality-questions__scale {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 460px) 1fr;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.personality-questions__agree {
+  color: var(--forest-green);
+}
+
+.personality-questions__disagree {
+  color: #65536f;
+}
+
+.personality-questions__options {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.personality-questions__option {
+  --circle-size: 32px;
+  --circle-fill: var(--sage);
+  --circle-edge: var(--forest-green);
+  position: relative;
+  display: grid;
+  min-height: 48px;
+  place-items: center;
+  cursor: pointer;
+}
+
+.personality-questions__option:nth-child(2),
+.personality-questions__option:nth-child(6) {
+  --circle-size: 27px;
+}
+
+.personality-questions__option:nth-child(3),
+.personality-questions__option:nth-child(5) {
+  --circle-size: 21px;
+}
+
+.personality-questions__option:nth-child(4) {
+  --circle-size: 15px;
+  --circle-fill: #efefe8;
+  --circle-edge: var(--text-secondary);
+}
+
+.personality-questions__option:nth-child(n + 5) {
+  --circle-fill: #f1ebf3;
+  --circle-edge: #65536f;
+}
+
+.personality-questions__option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.personality-questions__option span {
+  display: grid;
+  width: var(--circle-size);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--circle-edge);
+  border-radius: 50%;
+  background: var(--circle-fill);
+  pointer-events: none;
+}
+
+.personality-questions__option input:checked + span::after {
+  width: 50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--circle-edge);
+  content: "";
+}
+
+.personality-questions__option input:focus-visible + span {
+  outline: 2px solid var(--circle-edge);
+  outline-offset: 3px;
+}
+
+.personality-questions__actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.personality-questions__error {
+  color: var(--terracotta);
+}
+
+.personality-questions__button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.personality-questions__button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--ivory);
+  color: var(--forest-green);
+  font: 700 0.88rem var(--font-body);
+}
+
+.personality-questions__button--primary {
+  border-color: var(--forest-green);
+  background: var(--forest-green);
+  color: var(--ivory);
+}
+
+@media (max-width: 580px) {
+  .personality-questions__scale {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .personality-questions__options {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .personality-questions__agree {
+    justify-self: start;
+  }
+
+  .personality-questions__disagree {
+    justify-self: end;
+  }
+}

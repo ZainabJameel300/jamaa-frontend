@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 
-import { signUp } from "../../services/authService";
+import { useAuth } from "../../context/AuthContext";
+import { signIn, signUp } from "../../services/authService";
 import "../../style/SigninPage.css";
 
 function SignupPage() {
+  const { setUser } = useAuth();
   const navigate = useNavigate();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -22,12 +24,27 @@ function SignupPage() {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    setError("");
     setLoading(true);
+    let accountCreated = false;
+
     try {
       await signUp(formData);
-      navigate("/sign-in");
+      accountCreated = true;
+
+      const user = await signIn({
+        email: formData.email,
+        password: formData.password,
+      });
+
+      setUser(user);
+      navigate("/personality-test", { replace: true });
     } catch (err) {
-      setError(err?.response?.data?.message || "Something went wrong. Try again.");
+      setError(
+        accountCreated
+          ? "Your account was created. Use the Sign in link below to continue."
+          : err?.response?.data?.message || "Something went wrong. Try again."
+      );
     } finally {
       setLoading(false);
     }

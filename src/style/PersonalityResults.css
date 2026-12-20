@@ -1,0 +1,181 @@
+.app-layout--personality-results {
+  grid-template-columns: clamp(176px, 18.7vw, 228px) minmax(0, 1fr);
+}
+
+.personality-results {
+  width: min(100%, 1280px);
+  margin-inline: auto;
+  padding: clamp(24px, 3.5vw, 48px) clamp(16px, 3.6vw, 48px) 24px;
+}
+
+.personality-results__banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 3vw, 32px);
+  min-height: 190px;
+  padding: 22px clamp(24px, 3vw, 36px);
+  border-radius: 16px;
+  background: var(--forest-green);
+  color: var(--ivory);
+}
+
+.personality-results__eyebrow {
+  margin: 0 0 10px;
+  color: inherit;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.personality-results__banner h1 {
+  margin: 0;
+  color: var(--ivory);
+  font-size: clamp(2rem, 4.25vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.personality-results__banner h1:focus {
+  outline: none;
+}
+
+.personality-results__description {
+  max-width: 58ch;
+  margin: 12px 0 0;
+  color: var(--sage);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.personality-results__flower {
+  display: block;
+  width: clamp(105px, 16vw, 185px);
+  height: auto;
+  margin-inline-end: clamp(0px, 1.6vw, 24px);
+}
+
+.personality-results__breakdown {
+  margin-top: 18px;
+  padding: 20px clamp(18px, 2.5vw, 26px) clamp(26px, 4vw, 46px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--ivory);
+}
+
+.personality-results__breakdown .personality-results__eyebrow {
+  margin-bottom: 6px;
+  color: var(--forest-green);
+}
+
+.personality-results__breakdown h2 {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.3vw, 1.75rem);
+}
+
+.personality-results__spectrums {
+  display: grid;
+  gap: clamp(21px, 2.7vw, 30px);
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.personality-results__spectrum {
+  --spectrum-fill: #4f735b;
+  --spectrum-track: #dce5d8;
+}
+
+.personality-results__spectrum--social {
+  --spectrum-fill: #678570;
+}
+
+.personality-results__spectrum--creativity {
+  --spectrum-fill: #956842;
+  --spectrum-track: #f0e1d2;
+}
+
+.personality-results__spectrum--energy {
+  --spectrum-fill: #76627c;
+  --spectrum-track: #e8e0ea;
+}
+
+.personality-results__labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 7px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.personality-results__labels span:last-child {
+  color: var(--text-secondary);
+  text-align: end;
+}
+
+.personality-results__track {
+  position: relative;
+  height: 7px;
+  border-radius: 20px;
+  background: var(--spectrum-track);
+}
+
+.personality-results__track::after {
+  position: absolute;
+  inset-block: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+  background: var(--ivory);
+  content: "";
+}
+
+.personality-results__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--spectrum-fill);
+}
+
+.personality-results__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.personality-results__button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--ivory);
+  color: var(--forest-green);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.personality-results__button--primary {
+  border-color: var(--forest-green);
+  background: var(--forest-green);
+  color: var(--ivory);
+}
+
+@media (max-width: 650px) {
+  .app-layout--personality-results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .personality-results__banner {
+    grid-template-columns: 1fr;
+  }
+
+  .personality-results__flower {
+    grid-row: 1;
+    margin-inline-end: 0;
+  }
+}
