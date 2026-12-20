@@ -89,23 +89,13 @@ function BrowseEventsPage() {
 
   return (
     <main className="browse-events">
-      <header className="browse-events__hero">
-        <div className="browse-events__hero-copy">
-          <span className="browse-events__eyebrow">GOOD THINGS HAPPEN TOGETHER</span>
-          <h1>Find your people.</h1>
-          <p>Discover local gatherings, try something new, and make room for a little more connection.</p>
-        </div>
-        <Link className="browse-events__create-link" to="/event/create">
-          Host an event <span aria-hidden="true">↗</span>
-        </Link>
-        <span className="browse-events__hero-orb" aria-hidden="true" />
-      </header>
+
 
       <section className="browse-events__listing" aria-labelledby="events-heading">
         <div className="browse-events__section-heading">
           <div>
             <span className="browse-events__eyebrow">OUT THERE, HAPPENING SOON</span>
-            <h2 id="events-heading">Explore events</h2>
+            <h1 id="events-heading">Explore events</h1>
           </div>
           {!isLoading && !error && (
             <p>{visibleEvents.length} {visibleEvents.length === 1 ? 'event' : 'events'}</p>
