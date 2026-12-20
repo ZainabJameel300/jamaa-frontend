@@ -70,7 +70,6 @@ function BrowseEventsPage() {
     const query = search.trim().toLowerCase();
 
     return events
-      .filter((event) => event.isPublic !== false)
       .filter((event) => {
         if (!query) return true;
 

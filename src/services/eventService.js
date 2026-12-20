@@ -10,11 +10,6 @@ export async function createEvent(eventData) {
   return response.data;
 }
 
-export async function createEvent(postBody) {
-    const response = await api.post('/event', postBody);
-    return response.data;
-}
-
 export async function getAllEvents(search = "", category="") {
     const response = await api.get('/event',{
         params:{
