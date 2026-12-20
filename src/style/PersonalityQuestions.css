@@ -239,3 +239,35 @@
     justify-self: end;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .personality-questions__card {
+    animation: quiz-section-in 180ms ease-out;
+  }
+
+  .personality-questions__option input:checked + span::after {
+    animation: quiz-answer-in 140ms ease-out;
+  }
+}
+
+@keyframes quiz-section-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes quiz-answer-in {
+  from {
+    transform: scale(0.5);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
