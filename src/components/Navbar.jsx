@@ -4,7 +4,6 @@ import jamaaLogo from "../assets/jamaa_logo.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMap, faStar, faUser } from "@fortawesome/free-solid-svg-icons";
 import { getPersonalityResults } from "../../utils/personalityResults";
-import { faMap, faPlus, faUser } from "@fortawesome/free-solid-svg-icons";
 import '../style/Navbar.css';
 
 function Navbar() {
