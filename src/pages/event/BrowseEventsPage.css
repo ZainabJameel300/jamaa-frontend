@@ -92,9 +92,7 @@
   inset: 65px;
 }
 
-.browse-events__listing {
-  padding-top: 54px;
-}
+
 
 .browse-events__section-heading {
   display: flex;
@@ -141,6 +139,13 @@
   background: transparent;
   color: var(--text-primary);
   font-size: 14px;
+}
+
+.browse-events__filters {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 28px;
 }
 
 .browse-events__grid {
@@ -364,4 +369,13 @@
   .browse-events__grid {
     grid-template-columns: minmax(0, 1fr);
   }
+ 
 }
+ #events-heading {
+    margin: 0 0 10px;
+    font-family: var(--font-heading);
+    font-size: 50px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--forest-green);
+  }

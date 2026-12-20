@@ -4,6 +4,8 @@ import jamaaLogo from "../assets/jamaa_logo.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMap, faUser, faCompass } from "@fortawesome/free-solid-svg-icons";
 import "../style/Navbar.css";
+import { faMap, faPlus, faUser } from "@fortawesome/free-solid-svg-icons";
+import '../style/Navbar.css';
 
 function Navbar() {
   const { logout, user } = useAuth();
@@ -23,6 +25,13 @@ function Navbar() {
           <FontAwesomeIcon icon={faCompass} />
           Browse events
         </NavLink>
+
+        {user?.role === "organizer" && (
+          <NavLink to="/event/create">
+            <FontAwesomeIcon icon={faPlus} />
+            Create Event
+          </NavLink>
+        )}
 
         {user && (
           <NavLink to={`profile/${user._id}`}>

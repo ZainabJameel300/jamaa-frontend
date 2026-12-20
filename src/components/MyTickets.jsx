@@ -19,7 +19,22 @@ function MyTickets() {
             setError("");
 
             const response = await myBookings();
-            setBookings(response);
+            const seenEvents = new Set();
+            const recentBookings = [...response]
+                .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+                .filter((booking) => {
+                    const eventId = booking.event?._id?.toString();
+                    const key = eventId || `booking:${booking._id}`;
+
+                    if (seenEvents.has(key)) {
+                        return false;
+                    }
+
+                    seenEvents.add(key);
+                    return true;
+                });
+
+            setBookings(recentBookings);
 
         } catch (err) {
             console.log(err);
