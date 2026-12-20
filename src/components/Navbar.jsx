@@ -2,7 +2,7 @@ import { Link, NavLink } from "react-router";
 import { useAuth } from "../context/AuthContext";
 import jamaaLogo from "../assets/jamaa_logo.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMap, faUser, faCompass } from "@fortawesome/free-solid-svg-icons";
+import { faCompass } from "@fortawesome/free-solid-svg-icons";
 import "../style/Navbar.css";
 import { faMap, faPlus, faUser } from "@fortawesome/free-solid-svg-icons";
 import '../style/Navbar.css';
