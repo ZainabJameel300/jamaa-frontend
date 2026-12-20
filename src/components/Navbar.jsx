@@ -2,7 +2,7 @@ import { Link, NavLink } from "react-router";
 import { useAuth } from "../context/AuthContext";
 import jamaaLogo from "../assets/jamaa_logo.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMap, faPlus, faShieldHalved, faStar, faUser } from "@fortawesome/free-solid-svg-icons";
+import { faCalendarDays, faMap, faPlus, faShieldHalved, faStar, faUser } from "@fortawesome/free-solid-svg-icons";
 import { getPersonalityResults } from "../../utils/personalityResults";
 import '../style/Navbar.css';
 
@@ -24,6 +24,7 @@ function Navbar() {
           Discover
         </NavLink>
         <NavLink to="/event" end>
+          <FontAwesomeIcon icon={faCalendarDays} aria-hidden="true" />
           Browse events
         </NavLink>
 
