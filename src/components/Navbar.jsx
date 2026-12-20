@@ -21,6 +21,9 @@ function Navbar() {
           <FontAwesomeIcon icon={faMap} />
           Discover
         </NavLink>
+        <NavLink to="/event" end>
+          Browse events
+        </NavLink>
 
         {user && (
           <NavLink to={`profile/${user._id}`}>
