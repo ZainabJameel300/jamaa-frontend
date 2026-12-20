@@ -2,11 +2,13 @@ import { Link, NavLink } from "react-router";
 import { useAuth } from "../context/AuthContext";
 import jamaaLogo from "../assets/jamaa_logo.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMap, faPlus, faUser } from "@fortawesome/free-solid-svg-icons";
+import { faMap, faStar, faUser } from "@fortawesome/free-solid-svg-icons";
+import { getPersonalityResults } from "../../utils/personalityResults";
 import '../style/Navbar.css';
 
 function Navbar() {
   const { logout, user } = useAuth();
+  const results = getPersonalityResults(user);
 
   return (
     <aside className="sidebar">
@@ -36,6 +38,15 @@ function Navbar() {
           <NavLink to={`profile/${user._id}`}>
             <FontAwesomeIcon icon={faUser} />
             My Profile
+          </NavLink>
+        )}
+        {results && (
+          <NavLink
+            className="sidebar-results-link"
+            to="/personality-test/results"
+          >
+            <FontAwesomeIcon icon={faStar} />
+            Personality Results
           </NavLink>
         )}
 
