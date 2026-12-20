@@ -1,14 +1,20 @@
 import { useState, useEffect } from "react";
+import { useAuth } from "../context/AuthContext";
 import EventMap from "../components/EventMap";
+import EventSidePanel from "../components/EventSidePanel";
 import EventSearchBar from "../components/EventSearchBar";
 import CategoryFilter from "../components/CategoryFilter";
 import { getAllEvents } from "../services/eventService";
+import { calculatePersonalityMatch } from "../../utils/personalityMatch";
 
 import "../style/Homepage.css";
 
 function Homepage() {
 
+    const { user } = useAuth();
+
     const [events, setEvents] = useState([]);
+    const [selectedEvent, setSelectedEvent] = useState(null);
     const [search, setSearch] = useState("");
     const [selectedCategory, setSelectedCategory] = useState("");
 
@@ -38,24 +44,45 @@ function Homepage() {
 
     }, [search, selectedCategory]);
 
+    function handleSearch(value) {
+        setSearch(value);
+        setSelectedEvent(null);
+    }
+
+    function handleCategoryChange(categoryId) {
+        setSelectedCategory(categoryId);
+        setSelectedEvent(null);
+    }
+
     return (
         <section className="homepage">
 
-            <EventMap events={events} />
+            <EventMap
+                events={events}
+                onEventSelect={setSelectedEvent}
+            />
 
             <div className="homepage-filters">
 
                 <EventSearchBar
                     search={search}
-                    setSearch={setSearch}
+                    setSearch={handleSearch}
                 />
 
                 <CategoryFilter
                     selectedCategory={selectedCategory}
-                    setSelectedCategory={setSelectedCategory}
+                    setSelectedCategory={handleCategoryChange}
                 />
 
             </div>
+
+            {selectedEvent && (
+                <EventSidePanel
+                    event={selectedEvent}
+                    match={calculatePersonalityMatch(user, selectedEvent)}
+                    onClose={() => setSelectedEvent(null)}
+                />
+            )}
 
         </section>
     );
