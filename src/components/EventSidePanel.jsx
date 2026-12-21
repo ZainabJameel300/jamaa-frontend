@@ -4,13 +4,14 @@ import {faXmark,faImage,faLocationDot,faCalendarDays,faClock,faUsers,faArrowRigh
 import { getMatchColor } from "../../utils/personalityMatch";
 import "../style/EventSidePanel.css";
 
-function EventSidePanel({ event, match, onClose }) {
+function EventSidePanel({ event, match, onClose, closeButtonRef }) {
 
     return (
         <div className="event-side-panel">
 
             <button
                 className="event-panel-close"
+                ref={closeButtonRef}
                 onClick={onClose}
                 aria-label="Close event panel"
             >
