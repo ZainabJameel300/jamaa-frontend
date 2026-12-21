@@ -47,7 +47,7 @@ function App() {
           <Route path="/sign-up" element={<SignupPage />} />
           <Route path="/sign-in" element={<SignInPage />} />
           <Route path="/event" element={<BrowseEventsPage />} />
-          <Route path="/event/create" element={<CreateEventPage />} />
+          <Route path="/event/create" element={<ProtectedRoute><CreateEventPage /></ProtectedRoute>} />
           <Route path="/event/:eventId" element={<EventDetailsPage />} />
           <Route
             path="/personality-test/results"

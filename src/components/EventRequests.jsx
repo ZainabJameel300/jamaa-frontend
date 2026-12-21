@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {faInbox,faCheck,faXmark} from "@fortawesome/free-solid-svg-icons";
 import EmptyState from "./EmptyState";
 import "../style/EventRequests.css";
+import { SkeletonWrapper } from "react-skeletonify";
 
 function EventRequests() {
 
@@ -42,10 +43,6 @@ function EventRequests() {
             console.log(err);
             setError(err.response?.data?.message || "Unable to update request.");
         }
-    }
-
-    if (loading) {
-        return <p>Loading requests...</p>;
     }
 
     return (
