@@ -33,30 +33,20 @@
   font-weight: 700;
 }
 
-.personality-questions progress {
-  display: block;
-  width: 100%;
+.personality-questions__progress {
   height: 7px;
   margin-bottom: 22px;
   overflow: hidden;
-  border: 0;
   border-radius: 10px;
   background: var(--match-bg);
-  appearance: none;
 }
 
-.personality-questions progress::-webkit-progress-bar {
-  background: var(--match-bg);
-}
-
-.personality-questions progress::-webkit-progress-value {
-  border-radius: 10px;
+.personality-questions__progress-fill {
+  width: var(--quiz-progress-width);
+  height: 100%;
+  border-radius: inherit;
   background: var(--sage-green);
-}
-
-.personality-questions progress::-moz-progress-bar {
-  border-radius: 10px;
-  background: var(--sage-green);
+  transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .personality-questions__card {
@@ -240,18 +230,22 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .personality-questions__card[data-motion="exit"] {
-    animation: quiz-card-out 120ms ease-in both;
+@starting-style {
+  .personality-questions__progress-fill {
+    width: 2%;
   }
+}
 
-  .personality-questions__card[data-motion="enter"] {
-    animation: quiz-card-in 180ms ease-out both;
-  }
+.personality-questions__card[data-motion="exit"] {
+  animation: quiz-card-out 120ms ease-in both;
+}
 
-  .personality-questions__option input:checked + span::after {
-    animation: quiz-answer-in 140ms ease-out;
-  }
+.personality-questions__card[data-motion="enter"] {
+  animation: quiz-card-in 180ms ease-out both;
+}
+
+.personality-questions__option input:checked + span::after {
+  animation: quiz-answer-in 140ms ease-out;
 }
 
 @keyframes quiz-card-out {

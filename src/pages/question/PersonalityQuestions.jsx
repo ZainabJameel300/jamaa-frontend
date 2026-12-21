@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from "../../context/AuthContext";
 import { savePersonalityScores } from "../../services/profileService";
@@ -21,10 +21,18 @@ export default function PersonalityQuestions() {
   const [answers, setAnswers] = useState({});
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
+  const headingRef = useRef(null);
   const navigate = useNavigate();
   const { setUser } = useAuth();
   const { Page, title } = pages[pageIndex];
   const isLastPage = pageIndex === pages.length - 1;
+  const firstQuestion = pageIndex * questionsPerPage + 1;
+  const lastQuestion = (pageIndex + 1) * questionsPerPage;
+  const totalQuestions = pages.length * questionsPerPage;
+
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, [pageIndex]);
 
   const finishMotion = useCallback(() => {
     setSection((current) => {
@@ -49,15 +57,12 @@ export default function PersonalityQuestions() {
 
   function changeSection(direction) {
     if (saving) return;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     setSection((current) => {
       const nextIndex = current.pageIndex + direction;
       if (current.motion || nextIndex < 0 || nextIndex >= pages.length) return current;
 
-      return reduceMotion
-        ? { pageIndex: nextIndex, motion: null }
-        : { ...current, motion: { direction, phase: "exit" } };
+      return { ...current, motion: { direction, phase: "exit" } };
     });
   }
 
@@ -96,19 +101,38 @@ export default function PersonalityQuestions() {
   }
 
   return (
-    <Page
-      title={title}
-      firstQuestion={pageIndex * questionsPerPage + 1}
-      totalQuestions={pages.length * questionsPerPage}
-      answers={answers}
-      onAnswer={(number, value) => setAnswers((current) => ({ ...current, [number]: value }))}
-      onPrevious={pageIndex === 0 ? undefined : () => changeSection(-1)}
-      onNext={nextPage}
-      isLastPage={isLastPage}
-      saving={saving}
-      saveError={saveError}
-      motion={motion}
-      onMotionEnd={finishMotion}
-    />
+    <main className="personality-questions">
+      <header className="personality-questions__header">
+        <h1 ref={headingRef} tabIndex={-1}>{title}</h1>
+        <div className="personality-questions__summary">
+          <p>Choose the response that feels most like you.</p>
+          <p>Questions {firstQuestion}–{lastQuestion} of {totalQuestions}</p>
+        </div>
+        <div
+          className="personality-questions__progress"
+          role="progressbar"
+          aria-label="Questionnaire progress"
+          aria-valuemax={totalQuestions}
+          aria-valuenow={lastQuestion}
+        >
+          <div
+            className="personality-questions__progress-fill"
+            style={{ "--quiz-progress-width": `${(lastQuestion / totalQuestions) * 100}%` }}
+          />
+        </div>
+      </header>
+      <Page
+        firstQuestion={firstQuestion}
+        answers={answers}
+        onAnswer={(number, value) => setAnswers((current) => ({ ...current, [number]: value }))}
+        onPrevious={pageIndex === 0 ? undefined : () => changeSection(-1)}
+        onNext={nextPage}
+        isLastPage={isLastPage}
+        saving={saving}
+        saveError={saveError}
+        motion={motion}
+        onMotionEnd={finishMotion}
+      />
+    </main>
   );
 }
