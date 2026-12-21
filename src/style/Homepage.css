@@ -1,45 +1,34 @@
 .homepage {
     position: relative;
     width: 100%;
-    height: 100svh;
+    height: 100vh;
     overflow: hidden;
 }
 
-/* .event-preview-container {
-    position: absolute;
-    bottom: 40px;
-    right: 30px;
-    z-index: 1000;
-    width: 310px;
-    max-width: calc(100% - 32px);
-    max-height: calc(100% - 80px);
-    overflow-y: auto;
-    border-radius: 18px;
-    pointer-events: none;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
-} */
-
-.homepage-filters {
-    position: absolute;
-    top: 30px;
-    left: 30px;
-    z-index: 1100;
+.homepage-map-container {
     display: flex;
-    flex-direction: column;
-    gap: 16px;
-    max-width: calc(100% - 60px);
-    margin-left: 50px;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.homepage-map-content {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
 }
 
 .homepage-filters {
     position: absolute;
-    top: 30px;
-    left: 30px;
-    z-index: 1000;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    z-index: 1100;
 
     display: flex;
     flex-direction: column;
-    gap: 16px;
-
-    max-width: calc(100% - 60px);
+    gap: 12px;
 }

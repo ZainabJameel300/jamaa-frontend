@@ -54,27 +54,10 @@ function Homepage() {
         setSelectedEvent(null);
     }
 
-    return (
-        <section className="homepage">
+   return (
+    <section className="homepage">
 
-            <EventMap
-                events={events}
-                onEventSelect={setSelectedEvent}
-            />
-
-            <div className="homepage-filters">
-
-                <EventSearchBar
-                    search={search}
-                    setSearch={handleSearch}
-                />
-
-                <CategoryFilter
-                    selectedCategory={selectedCategory}
-                    setSelectedCategory={handleCategoryChange}
-                />
-
-            </div>
+        <div className="homepage-map-container">
 
             {selectedEvent && (
                 <EventSidePanel
@@ -84,8 +67,33 @@ function Homepage() {
                 />
             )}
 
-        </section>
-    );
+            <div className="homepage-map-content">
+
+                <EventMap
+                    events={events}
+                    onEventSelect={setSelectedEvent}
+                />
+
+                <div className="homepage-filters">
+
+                    <EventSearchBar
+                        search={search}
+                        setSearch={handleSearch}
+                    />
+
+                    <CategoryFilter
+                        selectedCategory={selectedCategory}
+                        setSelectedCategory={handleCategoryChange}
+                    />
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+);
 }
 
 export default Homepage;

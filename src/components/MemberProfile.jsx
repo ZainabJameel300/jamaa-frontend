@@ -18,10 +18,10 @@ function MemberProfile() {
                 </button>
 
                 <button
-                    className={activeTab === "Personality Test" ? "active" : ""}
-                    onClick={() => setActiveTab("Personality Test")}
+                    className={activeTab === "Upcoming events Calender" ? "active" : ""}
+                    onClick={() => setActiveTab("Upcoming events Calender")}
                 >
-                    Personality Test
+                    Upcoming events Calender
                 </button>
 
             </div>
@@ -30,8 +30,8 @@ function MemberProfile() {
                 <MyTickets/>
             )}
 
-            {activeTab === "Personality Test" && (
-                <div>Personality Test content</div>
+            {activeTab === "Upcoming events Calender" && (
+                <div>This is Upcoming events calnder</div>
             )}
 
         </div>
