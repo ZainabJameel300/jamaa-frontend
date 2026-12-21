@@ -10,139 +10,119 @@ import "react-skeletonify/dist/index.css";
 import "../style/Profile.css";
 
 function Profile() {
+  const { userId } = useParams();
 
-    const { userId } = useParams();
+  const [profile, setProfile] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
 
-    const [profile, setProfile] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
-    const [isDialogOpen, setIsDialogOpen] = useState(false);
+  async function loadProfile() {
+    try {
+      setLoading(true);
+      setError("");
 
-    async function loadProfile() {
-        try {
-            setLoading(true);
-            setError("");
+      const response = await getProfileById(userId);
 
-            const response = await getProfileById(userId);
-
-            setProfile(response);
-
-        } catch (err) {
-            console.log(err);
-            setError(err.response?.data?.message || "Unable to load profile.");
-
-        } finally {
-            setLoading(false);
-        }
+      setProfile(response);
+    } catch (err) {
+      console.log(err);
+      setError(err.response?.data?.message || "Unable to load profile.");
+    } finally {
+      setLoading(false);
     }
+  }
 
-    useEffect(() => {
-        loadProfile();
-    }, [userId]);
+  useEffect(() => {
+    loadProfile();
+  }, [userId]);
 
-    function getRoleLabel(role) {
-        if (role === "organizer") {
-            return "JAMAA Organizer";
-        } else if (role === "admin") {
-            return "JAMAA Admin";
-        } else {
-            return "JAMAA Member";
-        }
+  function getRoleLabel(role) {
+    if (role === "organizer") {
+      return "JAMAA Organizer";
+    } else if (role === "admin") {
+      return "JAMAA Admin";
+    } else {
+      return "JAMAA Member";
     }
+  }
 
-    if (error) {
-        return <p className="profile-message">{error}</p>;
-    }
+  if (error) {
+    return <p className="profile-message">{error}</p>;
+  }
 
-    if (!loading && !profile) {
-        return <p className="profile-message">Profile not found.</p>;
-    }
+  if (!loading && !profile) {
+    return <p className="profile-message">Profile not found.</p>;
+  }
 
-    return (
-        <section className="profile-page">
+  return (
+    <section className="profile-page">
+      <div className="profile-heading">
+        <h1>My Profile</h1>
+        <p>A little about you, and how you like to get together.</p>
+      </div>
 
-            <div className="profile-heading">
-                <h1>My Profile</h1>
-                <p>A little about you, and how you like to get together.</p>
+      <SkeletonWrapper
+        loading={loading}
+        overrideConfig={{
+          background: "#E3E3D8",
+          borderRadius: "8px",
+          animation: "animation-1",
+        }}
+      >
+        <div className="profile-container">
+          <div className="profile-top">
+            <div className="profile-avatar">
+              {profile?.avatar ? (
+                <img src={profile.avatar} alt={profile.fullName} />
+              ) : (
+                profile?.username?.charAt(0).toUpperCase() || "U"
+              )}
             </div>
 
-            <SkeletonWrapper
-                loading={loading}
-                overrideConfig={{
-                    background: "#E3E3D8",
-                    borderRadius: "8px",
-                    animation: "animation-1"
-                }}
+            <div className="profile-information">
+              <span className="profile-role">
+                {getRoleLabel(profile?.role)}
+              </span>
+
+              <h2>{profile?.fullName || "Full Name"}</h2>
+
+              <span className="profile-username">
+                @{profile?.username || "username"}
+              </span>
+            </div>
+
+            <button
+              className="profile-edit-button"
+              onClick={() => setIsDialogOpen(true)}
+              disabled={loading}
             >
+              Edit profile
+            </button>
+          </div>
 
-                <div className="profile-container">
+          <p className="profile-bio">
+            {loading
+              ? "This is a placeholder for the user's biography."
+              : profile?.bio || "No bio added yet."}
+          </p>
+        </div>
+      </SkeletonWrapper>
 
-                    <div className="profile-top">
+      {!loading && profile?.role === "user" && <MemberProfile />}
 
-                        <div className="profile-avatar">
-                            {profile?.avatar ? (
-                                <img
-                                    src={profile.avatar}
-                                    alt={profile.fullName}
-                                />
-                            ) : (
-                                profile?.username?.charAt(0).toUpperCase() || "U"
-                            )}
-                        </div>
+      {!loading && ["organizer", "admin"].includes(profile?.role) && (
+        <OrganizerProfile />
+      )}
 
-                        <div className="profile-information">
-
-                            <span className="profile-role">
-                                {getRoleLabel(profile?.role)}
-                            </span>
-
-                            <h2>
-                                {profile?.fullName || "Full Name"}
-                            </h2>
-
-                            <span className="profile-username">
-                                @{profile?.username || "username"}
-                            </span>
-
-                        </div>
-
-                        <button
-                            className="profile-edit-button"
-                            onClick={() => setIsDialogOpen(true)}
-                            disabled={loading}
-                        >
-                            Edit profile
-                        </button>
-
-                    </div>
-
-                    <p className="profile-bio">
-                        {loading
-                            ? "This is a placeholder for the user's biography."
-                            : profile?.bio || "No bio added yet."}
-                    </p>
-
-                </div>
-
-            </SkeletonWrapper>
-
-            {!loading && profile?.role === "user" && (
-                <MemberProfile />
-            )}
-
-            {!loading && profile?.role === "organizer" && (
-                <OrganizerProfile />
-            )}
-
-            {!loading && isDialogOpen && (
-                <EditProfileDialog
-                    userId={userId}
-                    onClose={() => setIsDialogOpen(false)}
-                />
-            )}
-
-        </section>
-    );
+      {!loading && isDialogOpen && (
+        <EditProfileDialog
+          userId={userId}
+          onClose={() => setIsDialogOpen(false)}
+        />
+      )}
+    </section>
+  );
 }
 
 export default Profile;

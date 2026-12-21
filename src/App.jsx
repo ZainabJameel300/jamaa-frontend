@@ -17,6 +17,8 @@ import AdminLayout from "./pages/admin/AdminLayout";
 import AdminUsers from "./pages/admin/AdminUsers";
 import AdminEvents from "./pages/admin/AdminEvents";
 import AdminBookings from "./pages/admin/AdminBookings";
+import EditEventPage from "./pages/event/EditEventPage";
+
 function App() {
   const signInMatch = useMatch("/sign-in");
   const signUpMatch = useMatch("/sign-up");
@@ -53,6 +55,7 @@ function App() {
           <Route path="/sign-in" element={<SignInPage />} />
           <Route path="/event" element={<BrowseEventsPage />} />
           <Route path="/event/create" element={<ProtectedRoute><CreateEventPage /></ProtectedRoute>} />
+          <Route path="/event/edit" element={<ProtectedRoute><EditEventPage /></ProtectedRoute>} />
           <Route path="/event/:eventId" element={<EventDetailsPage />} />
           <Route path="/admin" element={<ProtectedRoute requiredRole="admin"><AdminLayout /></ProtectedRoute>}>
             <Route index element={<AdminOverview />} />

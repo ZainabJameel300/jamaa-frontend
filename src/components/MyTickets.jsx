@@ -5,6 +5,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {faTicket,faImage,faArrowRight} from "@fortawesome/free-solid-svg-icons";
 import EmptyState from "./EmptyState";
 import "../style/MyTickets.css";
+import "../style/EventRequests.css";
+import { SkeletonWrapper } from "react-skeletonify";
 
 function MyTickets() {
 
