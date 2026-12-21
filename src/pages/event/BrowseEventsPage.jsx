@@ -110,7 +110,7 @@ function BrowseEventsPage() {
       <section className="browse-events__listing" aria-labelledby="events-heading">
         <div className="browse-events__section-heading">
           <div>
-            <span className="browse-events__eyebrow">OUT THERE, HAPPENING SOON</span>
+            {/* <span className="browse-events__eyebrow">OUT THERE, HAPPENING SOON</span> */}
             <h1 id="events-heading">Explore events</h1>
           </div>
           {!isLoading && !error && (

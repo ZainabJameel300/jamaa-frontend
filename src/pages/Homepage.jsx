@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import EventMap from "../components/EventMap";
-import EventPreviewCard from "../components/EventPreviewCard";
+import EventSidePanel from "../components/EventSidePanel";
 import EventSearchBar from "../components/EventSearchBar";
 import CategoryFilter from "../components/CategoryFilter";
 import { getAllEvents } from "../services/eventService";
@@ -24,7 +24,7 @@ function Homepage() {
 
         async function loadEvents() {
             try {
-                const response = await getAllEvents(search,selectedCategory);
+                const response = await getAllEvents(search, selectedCategory);
 
                 if (!ignore) {
                     setEvents(response);
@@ -42,7 +42,7 @@ function Homepage() {
             ignore = true;
         };
 
-    }, [search,selectedCategory]);
+    }, [search, selectedCategory]);
 
     function handleSearch(value) {
         setSearch(value);
@@ -50,46 +50,50 @@ function Homepage() {
     }
 
     function handleCategoryChange(categoryId) {
-    setSelectedCategory(categoryId);
-    setSelectedEvent(null);
-     }     
+        setSelectedCategory(categoryId);
+        setSelectedEvent(null);
+    }
 
-    return (
-        <section className="homepage">
+   return (
+    <section className="homepage">
 
-            <EventMap
-                events={events}
-                onEventSelect={setSelectedEvent}
-            />
-
-            <div className="homepage-filters">
-
-                <EventSearchBar
-                    search={search}
-                    setSearch={handleSearch}
-                />
-
-                <CategoryFilter
-                 selectedCategory={selectedCategory}
-                 setSelectedCategory={handleCategoryChange}
-                />
-
-            </div>
+        <div className="homepage-map-container">
 
             {selectedEvent && (
-                <div className="event-preview-container">
+                <EventSidePanel
+                    event={selectedEvent}
+                    match={calculatePersonalityMatch(user, selectedEvent)}
+                    onClose={() => setSelectedEvent(null)}
+                />
+            )}
 
-                    <EventPreviewCard
-                        event={selectedEvent}
-                        match={calculatePersonalityMatch(user, selectedEvent)}
-                        onClose={() => setSelectedEvent(null)}
+            <div className="homepage-map-content">
+
+                <EventMap
+                    events={events}
+                    onEventSelect={setSelectedEvent}
+                />
+
+                <div className="homepage-filters">
+
+                    <EventSearchBar
+                        search={search}
+                        setSearch={handleSearch}
+                    />
+
+                    <CategoryFilter
+                        selectedCategory={selectedCategory}
+                        setSelectedCategory={handleCategoryChange}
                     />
 
                 </div>
-            )}
 
-        </section>
-    );
+            </div>
+
+        </div>
+
+    </section>
+);
 }
 
 export default Homepage;

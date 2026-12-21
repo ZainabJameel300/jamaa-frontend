@@ -1,0 +1,225 @@
+.event-side-panel {
+    position: relative;
+    width: 350px;
+    flex-shrink: 0;
+    height: 100%;
+    background-color: var(--ivory);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    overflow-x: hidden;
+    font-family: var(--font-body);
+    animation: panel-slide-in 0.25s ease;
+}
+
+/* Opening Animation */
+
+@keyframes panel-slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+/* Close Button */
+
+.event-panel-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--ivory);
+    color: var(--forest-green);
+    border: none;
+    border-radius: 50%;
+    font-size: 14px;
+    cursor: pointer;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.event-panel-close:hover {
+    background-color: var(--sage);
+}
+
+
+.event-panel-image {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--sage);
+    color: var(--sage-green);
+    font-size: 30px;
+}
+
+.event-panel-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Panel Content */
+
+.event-panel-content {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Match and Price */
+
+.event-panel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.event-panel-match {
+    background-color: var(--match-bg);
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.event-panel-price {
+    margin-left: auto;
+    color: var(--forest-green);
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Event Title */
+
+.event-panel-content h2 {
+    margin: 0;
+    font-family: var(--font-heading);
+    color: var(--forest-green);
+    font-size: 25px;
+    line-height: 1.3;
+    text-transform: capitalize;
+}
+
+.event-panel-organizer {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* Categories and Activities */
+
+.event-panel-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.event-panel-pills span {
+    background-color: var(--sage);
+    color: var(--forest-green);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+/* Sections */
+
+.event-panel-section {
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.event-panel-section h3 {
+    margin: 0 0 10px;
+    font-family: var(--font-body);
+    color: var(--forest-green);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.event-panel-description {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* Event Information */
+
+.event-panel-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.event-panel-info div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.event-panel-info svg {
+    width: 14px;
+    flex-shrink: 0;
+    color: var(--sage-green);
+}
+
+/* View Details Button */
+
+.event-panel-button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background-color: var(--forest-green);
+    color: var(--ivory);
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: background-color 0.2s;
+}
+
+.event-panel-button:hover {
+    background-color: var(--sage-green);
+}
+
+/* Scrollbar */
+
+.event-side-panel::-webkit-scrollbar {
+    width: 5px;
+}
+
+.event-side-panel::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border-radius: 10px;
+}

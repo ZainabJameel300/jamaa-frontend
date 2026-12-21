@@ -2,7 +2,10 @@ import { Link, NavLink } from "react-router";
 import { useAuth } from "../context/AuthContext";
 import jamaaLogo from "../assets/jamaa_logo.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMap, faStar, faUser } from "@fortawesome/free-solid-svg-icons";
+import { faCompass } from "@fortawesome/free-solid-svg-icons";
+import "../style/Navbar.css";
+import { faPlus, faUser } from "@fortawesome/free-solid-svg-icons";
+import { faMap, faStar,} from "@fortawesome/free-solid-svg-icons";
 import { getPersonalityResults } from "../../utils/personalityResults";
 import '../style/Navbar.css';
 
@@ -12,18 +15,17 @@ function Navbar() {
 
   return (
     <aside className="sidebar">
-
       <Link className="sidebar-brand" to="/">
         <img src={jamaaLogo} alt="Jamaa Logo" />
       </Link>
 
       <nav className="sidebar-links">
-
         <NavLink to="/" end>
           <FontAwesomeIcon icon={faMap} />
           Discover
         </NavLink>
         <NavLink to="/event" end>
+          <FontAwesomeIcon icon={faCompass} />
           Browse events
         </NavLink>
 
@@ -55,20 +57,21 @@ function Navbar() {
       <div className="sidebar-footer">
         {user ? (
           <div className="sidebar-account">
-
-            <div className="sidebar-avatar">
+            <Link to={`/profile/${user._id}`} className="sidebar-avatar">
               {user.avatar ? (
                 <img src={user.avatar} alt={user.username} />
               ) : (
                 user.username?.charAt(0).toUpperCase() || ""
               )}
-            </div>
+            </Link>
 
             <div>
-              <strong>{user.username}</strong>
+              <Link to={`/profile/${user._id}`} className="sidebar-username">
+                <strong>{user.username}</strong>
+              </Link>
+
               <button onClick={logout}>Sign Out</button>
             </div>
-
           </div>
         ) : (
           <div className="sidebar-auth">
@@ -77,7 +80,6 @@ function Navbar() {
           </div>
         )}
       </div>
-
     </aside>
   );
 }

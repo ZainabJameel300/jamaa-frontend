@@ -1,19 +1,12 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {faLocationDot,faCalendarDays,faClock,faImage,faXmark} from "@fortawesome/free-solid-svg-icons";
+import {faLocationDot,faCalendarDays,faClock,faImage} from "@fortawesome/free-solid-svg-icons";
 import { getMatchColor } from "../../utils/personalityMatch";
 import "../style/EventPreviewCard.css";
 
-function EventPreviewCard({ event, match,onClose }) {
+function EventPreviewCard({ event, match }) {
 
     return (
         <div className="event-preview-card">
-             <button
-            className="event-preview-close"
-            onClick={onClose}
-            aria-label="Close event preview"
-        >
-            <FontAwesomeIcon icon={faXmark} />
-        </button>
 
             <div className="event-preview-image">
                 {event.image ? (
@@ -63,36 +56,24 @@ function EventPreviewCard({ event, match,onClose }) {
                     </span>
                 </div>
 
-                <div>
+                {/* <div>
                     <FontAwesomeIcon icon={faClock} />
                     <span>
                         {event.startTime} - {event.endTime}
                     </span>
-                </div>
+                </div> */}
 
             </div>
 
+            {/* <div className="event-preview-categories">
 
-            <div className="event-preview-categories">
-
-                {event.category.map((category) => (
+                {event.category?.map((category) => (
                     <span key={category._id}>
                         {category.category}
                     </span>
                 ))}
 
-            </div>
-
-            {/* <p className="event-preview-description">
-                {event.descreption}
-            </p> */}
-
-            <button
-                className="event-preview-button"
-                onClick={() => console.log(event._id)}
-            >
-                View Event Details
-            </button>
+            </div> */}
 
         </div>
     );

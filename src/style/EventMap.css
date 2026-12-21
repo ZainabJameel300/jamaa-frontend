@@ -8,7 +8,6 @@
     filter: saturate(0.45) brightness(1.03);
 } */
 
-
 .custom-event-marker {
     background: transparent;
     border: none;
@@ -37,4 +36,23 @@
 
 .match-marker:hover {
     transform: scale(1.15);
+}
+.event-map-tooltip.leaflet-tooltip {
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    white-space: normal;
+    font-family: var(--font-body);
+    pointer-events: none;
+}
+
+.event-map-tooltip.leaflet-tooltip-top::before {
+    border-top-color: var(--ivory);
+}
+
+.event-map-tooltip .event-preview-card {
+    margin: 0;
+    box-shadow: none;
 }
