@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
-import { myBookings } from "../services/bookingService";
+import { myBookings, getBookingQRCode } from "../services/bookingService";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {faTicket,faImage,faArrowRight} from "@fortawesome/free-solid-svg-icons";
 import EmptyState from "./EmptyState";

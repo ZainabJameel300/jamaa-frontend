@@ -266,7 +266,7 @@ function EventDetailsPage() {
         <article className="event-details__content">
         <header className="event-details__header">
           <h1>{event.title}</h1>
-          <p>Hosted by {organizerName}</p>
+          {/* <p>Hosted by {organizerName}</p> */}
           {(dateRange || timeRange || !event.isPaid || typeof event.price === 'number') && (
             <><div className="event-details__summary">
               {dateRange && <span>{dateRange}</span>}

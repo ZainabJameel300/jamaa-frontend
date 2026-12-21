@@ -1,0 +1,328 @@
+.entry-passes {
+    width: 100%;
+    padding: 0 25px;
+}
+
+.entry-passes-heading {
+    margin-bottom: 25px;
+}
+
+.entry-passes-heading h2 {
+    margin: 0 0 8px;
+    font-family: var(--font-heading);
+    font-size: 28px;
+    color: var(--forest-green);
+}
+
+.entry-passes-heading p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* Entry passes grid */
+
+.entry-passes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* Individual entry pass */
+
+.entry-pass-card {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 24px 16px;
+
+    background-color: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    text-align: center;
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+button.entry-pass-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--sage-green);
+    box-shadow: 0 6px 18px rgba(37, 77, 64, 0.08);
+}
+
+.entry-pass-card h3 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 20px;
+    line-height: 1.4;
+    color: var(--forest-green);
+    text-transform: capitalize;
+}
+
+.entry-pass-card p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* Small QR code */
+
+.entry-pass-card .booking-qr-code {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 150px;
+}
+
+.entry-pass-card .booking-qr-code img {
+    display: block;
+    width: 150px;
+    height: 150px;
+    padding: 8px;
+    object-fit: contain;
+
+    background-color: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.entry-pass-expand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    width: 100%;
+    padding-top: 15px;
+    border-top: 1px dashed var(--border);
+
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--sage-green);
+}
+
+/* Skeleton placeholder */
+
+.entry-pass-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 150px;
+    height: 150px;
+    background-color: var(--sage);
+    border-radius: 10px;
+}
+
+/* Dialog overlay */
+
+.entry-pass-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background-color: rgba(38, 51, 48, 0.55);
+    backdrop-filter: blur(4px);
+}
+
+/* Dialog container */
+
+.entry-pass-dialog {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+
+    width: 100%;
+    max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 35px 30px 25px;
+
+    background-color: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+
+    animation: entry-pass-appear 0.2s ease;
+}
+
+@keyframes entry-pass-appear {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Close icon */
+
+.entry-pass-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    background-color: var(--sage);
+    color: var(--forest-green);
+    border: none;
+    border-radius: 50%;
+    font-size: 15px;
+}
+
+.entry-pass-close:hover {
+    background-color: var(--border);
+}
+
+/* Dialog heading */
+
+.entry-pass-label {
+    color: var(--sage-green);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.entry-pass-dialog h2 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 28px;
+    color: var(--forest-green);
+    text-transform: capitalize;
+}
+
+.entry-pass-date {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* Enlarged QR code */
+
+.entry-pass-large-qr {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    padding: 20px 0;
+}
+
+.entry-pass-large-qr .booking-qr-code img {
+    display: block;
+    width: 260px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+
+    padding: 12px;
+    object-fit: contain;
+    background-color: white;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+/* Instructions */
+
+.entry-pass-instructions {
+    width: 100%;
+    padding-top: 18px;
+    border-top: 1px dashed var(--border);
+}
+
+.entry-pass-instructions h3 {
+    margin: 0 0 8px;
+    font-size: 19px;
+    color: var(--forest-green);
+}
+
+.entry-pass-instructions p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+/* Close button */
+
+.entry-pass-done {
+    width: 100%;
+    padding: 13px;
+
+    background-color: var(--forest-green);
+    color: var(--ivory);
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.entry-pass-done:hover {
+    background-color: var(--sage-green);
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .entry-passes {
+        padding: 0;
+    }
+
+    .entry-passes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .entry-pass-card {
+        padding: 16px 10px;
+    }
+
+    .entry-pass-card h3 {
+        font-size: 16px;
+    }
+
+    .entry-pass-card .booking-qr-code img {
+        width: 110px;
+        height: 110px;
+        max-width: 100%;
+    }
+
+    .entry-pass-dialog {
+        padding: 35px 20px 20px;
+    }
+}
