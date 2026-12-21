@@ -1,6 +1,8 @@
-import { MapContainer, TileLayer, Marker } from "react-leaflet";
+import {MapContainer,TileLayer,Marker,Tooltip,useMap} from "react-leaflet";
+import { useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import {calculatePersonalityMatch,getMatchColor,} from "../../utils/personalityMatch";
+import EventPreviewCard from "./EventPreviewCard";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "../style/EventMap.css";
@@ -21,6 +23,27 @@ function createMatchIcon(match) {
   });
 }
 
+function ResizeMap() {
+
+    const map = useMap();
+
+    useEffect(() => {
+
+        const observer = new ResizeObserver(() => {
+            map.invalidateSize({
+                pan: false
+            });
+        });
+
+        observer.observe(map.getContainer());
+
+        return () => observer.disconnect();
+
+    }, [map]);
+
+    return null;
+}
+
 function EventMap({ events, onEventSelect }) {
   const { user } = useAuth();
 
@@ -34,6 +57,7 @@ function EventMap({ events, onEventSelect }) {
       maxZoom={18}
       className="event-map"
     >
+      <ResizeMap/>
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -57,7 +81,16 @@ function EventMap({ events, onEventSelect }) {
             eventHandlers={{
               click: () => onEventSelect(event),
             }}
-          />
+          >
+            <Tooltip
+              direction="top"
+              offset={[0, -30]}
+              opacity={1}
+              className="event-map-tooltip"
+            >
+              <EventPreviewCard event={event} match={match} />
+            </Tooltip>
+          </Marker>
         );
       })}
     </MapContainer>
