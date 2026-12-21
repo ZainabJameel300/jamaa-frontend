@@ -83,7 +83,7 @@ function Homepage() {
             <div className="homepage-map-container">
                 <div className="homepage-map-content" ref={mapContentRef} tabIndex={-1}>
                     <EventMap events={events} onEventSelect={handleEventSelect} />
-                    <div className="homepage-filters">
+                        <div className={`homepage-filters${panelOpen ? " is-panel-open" : ""}`}>
                         <EventSearchBar search={search} setSearch={handleSearch} />
                         <CategoryFilter
                             selectedCategory={selectedCategory}
