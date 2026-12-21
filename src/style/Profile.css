@@ -147,6 +147,22 @@
     color: var(--text-secondary);
 }
 
+.profile-personality-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 18px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background-color: var(--forest-green);
+    color: var(--ivory);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-personality-link:hover {
+    opacity: 0.9;
+}
 
 
 @media (max-width: 768px) {

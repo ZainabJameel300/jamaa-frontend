@@ -12,6 +12,11 @@ import EventDetailsPage from "./pages/event/EventDetailsPage";
 import PersonalityTest from "./pages/question/PersonalityTest";
 import PersonalityQuestions from "./pages/question/PersonalityQuestions";
 import PersonalityResults from "./pages/question/PersonalityResults";
+import AdminOverview from "./pages/admin/AdminOverview";
+import AdminLayout from "./pages/admin/AdminLayout";
+import AdminUsers from "./pages/admin/AdminUsers";
+import AdminEvents from "./pages/admin/AdminEvents";
+import AdminBookings from "./pages/admin/AdminBookings";
 function App() {
   const signInMatch = useMatch("/sign-in");
   const signUpMatch = useMatch("/sign-up");
@@ -49,6 +54,12 @@ function App() {
           <Route path="/event" element={<BrowseEventsPage />} />
           <Route path="/event/create" element={<CreateEventPage />} />
           <Route path="/event/:eventId" element={<EventDetailsPage />} />
+          <Route path="/admin" element={<ProtectedRoute requiredRole="admin"><AdminLayout /></ProtectedRoute>}>
+            <Route index element={<AdminOverview />} />
+            <Route path="users" element={<AdminUsers />} />
+            <Route path="events" element={<AdminEvents />} />
+            <Route path="bookings" element={<AdminBookings />} />
+          </Route>
           <Route
             path="/personality-test/results"
             element={<ProtectedRoute><PersonalityResults /></ProtectedRoute>}

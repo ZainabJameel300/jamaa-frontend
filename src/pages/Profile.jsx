@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { getProfileById } from "../services/profileService";
 import EditProfileDialog from "../components/EditProfileDialog";
 import MemberProfile from "../components/MemberProfile";
 import OrganizerProfile from "../components/OrganizerProfile";
+import { getPersonalityResults } from "../../utils/personalityResults";
 
 import "../style/Profile.css";
 
@@ -93,6 +94,11 @@ function Profile() {
         </div>
 
         <p className="profile-bio">{profile.bio || "No bio added yet."}</p>
+        {!getPersonalityResults(profile) && (
+          <Link className="profile-personality-link" to="/personality-test">
+            Take personality test
+          </Link>
+        )}
       </div>
 
       {profile.role === "user" && (
