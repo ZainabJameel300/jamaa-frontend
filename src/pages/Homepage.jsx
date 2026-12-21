@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useAuth } from "../context/AuthContext";
 import EventMap from "../components/EventMap";
 import EventSidePanel from "../components/EventSidePanel";
@@ -15,8 +15,15 @@ function Homepage() {
 
     const [events, setEvents] = useState([]);
     const [selectedEvent, setSelectedEvent] = useState(null);
+    const [panelOpen, setPanelOpen] = useState(false);
     const [search, setSearch] = useState("");
     const [selectedCategory, setSelectedCategory] = useState("");
+    const mapContentRef = useRef(null);
+    const closePanelButtonRef = useRef(null);
+
+    useEffect(() => {
+        if (panelOpen) closePanelButtonRef.current?.focus({ preventScroll: true });
+    }, [panelOpen, selectedEvent]);
 
     useEffect(() => {
 
@@ -46,54 +53,62 @@ function Homepage() {
 
     function handleSearch(value) {
         setSearch(value);
-        setSelectedEvent(null);
+        setPanelOpen(false);
     }
 
     function handleCategoryChange(categoryId) {
         setSelectedCategory(categoryId);
-        setSelectedEvent(null);
+        setPanelOpen(false);
     }
 
-   return (
-    <section className="homepage">
+    function handleEventSelect(event) {
+        setSelectedEvent(event);
+        setPanelOpen(true);
+    }
 
-        <div className="homepage-map-container">
+    function closePanel() {
+        setPanelOpen(false);
+        mapContentRef.current?.focus({ preventScroll: true });
+    }
 
-            {selectedEvent && (
-                <EventSidePanel
-                    event={selectedEvent}
-                    match={calculatePersonalityMatch(user, selectedEvent)}
-                    onClose={() => setSelectedEvent(null)}
-                />
-            )}
+    function handleKeyDown(event) {
+        if (event.key === "Escape" && panelOpen) {
+            event.preventDefault();
+            closePanel();
+        }
+    }
 
-            <div className="homepage-map-content">
-
-                <EventMap
-                    events={events}
-                    onEventSelect={setSelectedEvent}
-                />
-
-                <div className="homepage-filters">
-
-                    <EventSearchBar
-                        search={search}
-                        setSearch={handleSearch}
-                    />
-
-                    <CategoryFilter
-                        selectedCategory={selectedCategory}
-                        setSelectedCategory={handleCategoryChange}
-                    />
-
+    return (
+        <section className="homepage" onKeyDown={handleKeyDown}>
+            <div className="homepage-map-container">
+                <div className="homepage-map-content" ref={mapContentRef} tabIndex={-1}>
+                    <EventMap events={events} onEventSelect={handleEventSelect} />
+                    <div className="homepage-filters">
+                        <EventSearchBar search={search} setSearch={handleSearch} />
+                        <CategoryFilter
+                            selectedCategory={selectedCategory}
+                            setSelectedCategory={handleCategoryChange}
+                        />
+                    </div>
                 </div>
 
+                <div
+                    className={`homepage-event-overlay${panelOpen ? " is-open" : ""}`}
+                    inert={!panelOpen}
+                >
+                    {selectedEvent && (
+                        <EventSidePanel
+                            key={selectedEvent._id}
+                            event={selectedEvent}
+                            match={calculatePersonalityMatch(user, selectedEvent)}
+                            onClose={closePanel}
+                            closeButtonRef={closePanelButtonRef}
+                        />
+                    )}
+                </div>
             </div>
-
-        </div>
-
-    </section>
-);
+        </section>
+    );
 }
 
 export default Homepage;
