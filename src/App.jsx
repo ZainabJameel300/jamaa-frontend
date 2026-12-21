@@ -55,7 +55,7 @@ function App() {
           <Route path="/sign-in" element={<SignInPage />} />
           <Route path="/event" element={<BrowseEventsPage />} />
           <Route path="/event/create" element={<ProtectedRoute><CreateEventPage /></ProtectedRoute>} />
-          <Route path="/event/edit" element={<ProtectedRoute><EditEventPage /></ProtectedRoute>} />
+          <Route path="/event/:eventId/edit" element={<ProtectedRoute><EditEventPage /></ProtectedRoute>} />
           <Route path="/event/:eventId" element={<EventDetailsPage />} />
           <Route path="/admin" element={<ProtectedRoute requiredRole="admin"><AdminLayout /></ProtectedRoute>}>
             <Route index element={<AdminOverview />} />
