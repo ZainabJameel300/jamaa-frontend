@@ -13,7 +13,7 @@ const responseOptions = [
 
 export default function QuestionPage({
   title, questions, firstQuestion, totalQuestions, answers,
-  onAnswer, onPrevious, onNext, isLastPage, saving, saveError,
+  onAnswer, onPrevious, onNext, isLastPage, saving, saveError, motion, onMotionEnd,
 }) {
   const headingRef = useRef(null);
   const lastQuestion = firstQuestion + questions.length - 1;
@@ -39,7 +39,14 @@ export default function QuestionPage({
       </header>
 
       <form onSubmit={handleSubmit}>
-        <div className="personality-questions__card">
+        <div
+          className="personality-questions__card"
+          data-motion={motion?.phase}
+          style={motion ? { "--quiz-slide-distance": `${motion.direction * 18}px` } : undefined}
+          onAnimationEnd={(event) => {
+            if (event.target === event.currentTarget && motion) onMotionEnd();
+          }}
+        >
           {questions.map((question, index) => {
             const number = firstQuestion + index;
 
@@ -61,7 +68,7 @@ export default function QuestionPage({
                           aria-label={label}
                           checked={answers[number] === value}
                           onChange={() => onAnswer(number, value)}
-                          disabled={saving}
+                          disabled={saving || Boolean(motion)}
                           required
                         />
                         <span aria-hidden="true" />
@@ -78,7 +85,14 @@ export default function QuestionPage({
         {saveError && <p className="personality-questions__error" role="alert">{saveError}</p>}
         <div className="personality-questions__actions">
           {!onPrevious ? (
-            <Link className="personality-questions__button" to="/personality-test">
+            <Link
+              className="personality-questions__button"
+              to="/personality-test"
+              aria-disabled={Boolean(motion)}
+              onClick={(event) => {
+                if (motion) event.preventDefault();
+              }}
+            >
               <span aria-hidden="true">←</span> Previous
             </Link>
           ) : (
@@ -86,12 +100,12 @@ export default function QuestionPage({
               className="personality-questions__button"
               type="button"
               onClick={onPrevious}
-              disabled={saving}
+              disabled={saving || Boolean(motion)}
             >
               <span aria-hidden="true">←</span> Previous
             </button>
           )}
-          <button className="personality-questions__button personality-questions__button--primary" type="submit" disabled={saving}>
+          <button className="personality-questions__button personality-questions__button--primary" type="submit" disabled={saving || Boolean(motion)}>
             {saving ? "Saving…" : isLastPage ? "Finish" : "Next"} <span aria-hidden="true">→</span>
           </button>
         </div>

@@ -241,8 +241,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .personality-questions__card {
-    animation: quiz-section-in 180ms ease-out;
+  .personality-questions__card[data-motion="exit"] {
+    animation: quiz-card-out 120ms ease-in both;
+  }
+
+  .personality-questions__card[data-motion="enter"] {
+    animation: quiz-card-in 180ms ease-out both;
   }
 
   .personality-questions__option input:checked + span::after {
@@ -250,15 +254,17 @@
   }
 }
 
-@keyframes quiz-section-in {
+@keyframes quiz-card-out {
+  to {
+    opacity: 0;
+    transform: translateX(calc(0px - var(--quiz-slide-distance)));
+  }
+}
+
+@keyframes quiz-card-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: translateX(var(--quiz-slide-distance));
   }
 }
 

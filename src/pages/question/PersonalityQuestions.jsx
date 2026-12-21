@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from "../../context/AuthContext";
 import { savePersonalityScores } from "../../services/profileService";
@@ -17,7 +17,7 @@ const pages = [
 
 const questionsPerPage = 5;
 export default function PersonalityQuestions() {
-  const [pageIndex, setPageIndex] = useState(0);
+  const [{ pageIndex, motion }, setSection] = useState({ pageIndex: 0, motion: null });
   const [answers, setAnswers] = useState({});
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
@@ -26,12 +26,47 @@ export default function PersonalityQuestions() {
   const { Page, title } = pages[pageIndex];
   const isLastPage = pageIndex === pages.length - 1;
 
-  async function nextPage() {
+  const finishMotion = useCallback(() => {
+    setSection((current) => {
+      if (!motion || current.motion !== motion) return current;
+      if (motion.phase === "exit") {
+        return {
+          pageIndex: current.pageIndex + motion.direction,
+          motion: { direction: motion.direction, phase: "enter" },
+        };
+      }
+      return { ...current, motion: null };
+    });
+  }, [motion]);
+
+  useEffect(() => {
+    if (!motion) return;
+
+    // Keep navigation usable if the CSS animation is interrupted.
+    const fallback = window.setTimeout(finishMotion, 250);
+    return () => window.clearTimeout(fallback);
+  }, [motion, finishMotion]);
+
+  function changeSection(direction) {
     if (saving) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    setSection((current) => {
+      const nextIndex = current.pageIndex + direction;
+      if (current.motion || nextIndex < 0 || nextIndex >= pages.length) return current;
+
+      return reduceMotion
+        ? { pageIndex: nextIndex, motion: null }
+        : { ...current, motion: { direction, phase: "exit" } };
+    });
+  }
+
+  async function nextPage() {
+    if (saving || motion) return;
     setSaveError("");
 
     if (!isLastPage) {
-      setPageIndex(pageIndex + 1);
+      changeSection(1);
       return;
     }
 
@@ -67,11 +102,13 @@ export default function PersonalityQuestions() {
       totalQuestions={pages.length * questionsPerPage}
       answers={answers}
       onAnswer={(number, value) => setAnswers((current) => ({ ...current, [number]: value }))}
-      onPrevious={pageIndex === 0 ? undefined : () => setPageIndex(pageIndex - 1)}
+      onPrevious={pageIndex === 0 ? undefined : () => changeSection(-1)}
       onNext={nextPage}
       isLastPage={isLastPage}
       saving={saving}
       saveError={saveError}
+      motion={motion}
+      onMotionEnd={finishMotion}
     />
   );
 }
