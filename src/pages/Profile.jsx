@@ -4,17 +4,19 @@ import { getProfileById } from "../services/profileService";
 import EditProfileDialog from "../components/EditProfileDialog";
 import MemberProfile from "../components/MemberProfile";
 import OrganizerProfile from "../components/OrganizerProfile";
+import Skeleton from "../components/Skeleton";
 import { getPersonalityResults } from "../../utils/personalityResults";
 
+import "react-skeletonify/dist/index.css";
 import "../style/Profile.css";
 
 function Profile() {
   const { userId } = useParams();
+
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-
 
   async function loadProfile() {
     try {
@@ -26,7 +28,6 @@ function Profile() {
       setProfile(response);
     } catch (err) {
       console.log(err);
-
       setError(err.response?.data?.message || "Unable to load profile.");
     } finally {
       setLoading(false);
@@ -47,70 +48,92 @@ function Profile() {
     }
   }
 
+  const heading = (
+    <div className="profile-heading">
+      <h1>My Profile</h1>
+      <p>A little about you, and how you like to get together.</p>
+    </div>
+  );
+
   if (loading) {
-    return <p className="profile-message">Loading profile...</p>;
+    return (
+      <section className="profile-page">
+        {heading}
+        <span className="skeleton-loading-label" role="status">Loading profile.</span>
+        <div className="profile-container">
+          <div className="profile-top">
+            <Skeleton className="profile-avatar skeleton--pill" />
+            <div className="skeleton-stack">
+              <Skeleton width={85} height={11} />
+              <Skeleton width={150} height={30} />
+              <Skeleton width={95} height={14} />
+            </div>
+          </div>
+          <div className="profile-bio skeleton-stack">
+            <Skeleton width="76%" height={15} />
+            <Skeleton width="47%" height={15} />
+          </div>
+        </div>
+      </section>
+    );
   }
 
   if (error) {
     return <p className="profile-message">{error}</p>;
   }
 
-  if (!profile) {
+  if (!loading && !profile) {
     return <p className="profile-message">Profile not found.</p>;
   }
 
   return (
     <section className="profile-page">
-      <div className="profile-heading">
-        <h1>My Profile</h1>
+      {heading}
+        <div className="profile-container">
+          <div className="profile-top">
+            <div className="profile-avatar">
+              {profile?.avatar ? (
+                <img src={profile.avatar} alt={profile.fullName} />
+              ) : (
+                profile?.username?.charAt(0).toUpperCase() || "U"
+              )}
+            </div>
 
-        <p>A little about you, and how you like to get together.</p>
-      </div>
+            <div className="profile-information">
+              <span className="profile-role">
+                {getRoleLabel(profile?.role)}
+              </span>
 
-      <div className="profile-container">
-        <div className="profile-top">
-          <div className="profile-avatar">
-            {profile.avatar ? (
-              <img src={profile.avatar} alt={profile.fullName} />
-            ) : (
-              profile.username?.charAt(0).toUpperCase()
-            )}
+              <h2>{profile?.fullName || "Full Name"}</h2>
+
+              <span className="profile-username">
+                @{profile?.username || "username"}
+              </span>
+            </div>
+
+            <button
+              className="profile-edit-button"
+              onClick={() => setIsDialogOpen(true)}
+              disabled={loading}
+            >
+              Edit profile
+            </button>
           </div>
 
-          <div className="profile-information">
-            <span className="profile-role">{getRoleLabel(profile.role)}</span>
-
-            <h2>{profile.fullName}</h2>
-
-            <span className="profile-username">@{profile.username}</span>
-          </div>
-
-          <button
-            className="profile-edit-button"
-            onClick={() => setIsDialogOpen(true)}
-          >
-            Edit profile
-          </button>
+          <p className="profile-bio">
+            {loading
+              ? "This is a placeholder for the user's biography."
+              : profile?.bio || "No bio added yet."}
+          </p>
         </div>
 
-        <p className="profile-bio">{profile.bio || "No bio added yet."}</p>
-        {!getPersonalityResults(profile) && (
-          <Link className="profile-personality-link" to="/personality-test">
-            Take personality test
-          </Link>
-        )}
-      </div>
+      {!loading && profile?.role === "user" && <MemberProfile />}
 
-      {profile.role === "user" && (
-          <MemberProfile />
+      {!loading && ["organizer", "admin"].includes(profile?.role) && (
+        <OrganizerProfile />
       )}
 
-      {profile.role === "organizer" && (
-        <OrganizerProfile/>
-      )}
-
-
-      {isDialogOpen && (
+      {!loading && isDialogOpen && (
         <EditProfileDialog
           userId={userId}
           onClose={() => setIsDialogOpen(false)}

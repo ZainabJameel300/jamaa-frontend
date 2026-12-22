@@ -6,7 +6,6 @@
     font-family: var(--font-body);
 }
 
-/* Back button */
 
 .ticket-back-button {
     display: flex;
@@ -25,7 +24,7 @@
     text-decoration: underline;
 }
 
-/* Cover image */
+
 
 .ticket-cover {
     width: 100%;
@@ -46,7 +45,7 @@
     object-fit: cover;
 }
 
-/* Main layout */
+
 
 .ticket-details-layout {
     display: grid;
@@ -56,7 +55,7 @@
     margin-top: 25px;
 }
 
-/* Event information */
+
 
 .ticket-event-content h1 {
     margin: 0 0 8px;
@@ -74,7 +73,7 @@
     font-weight: 600;
 }
 
-/* Categories and activities */
+
 
 .ticket-pills {
     display: flex;
@@ -92,7 +91,7 @@
     text-transform: capitalize;
 }
 
-/* Content sections */
+
 
 .ticket-content-section {
     margin-top: 25px;
@@ -130,7 +129,6 @@
     z-index: 0;
 }
 
-/* Organizer information */
 
 .ticket-organizer {
     display: flex;
@@ -208,7 +206,7 @@
     color: var(--forest-green);
 }
 
-/* Booking status */
+
 
 .ticket-status {
     display: inline-block;
@@ -243,7 +241,6 @@
     color: var(--text-secondary);
 }
 
-/* Booking information */
 
 .ticket-booking-field h4 {
     margin: 0 0 6px;
@@ -272,8 +269,6 @@
     line-height: 1.6;
 }
 
-/* Cancel button */
-
 .cancel-booking-button {
     width: 100%;
     padding: 13px;
@@ -290,8 +285,6 @@
     background-color: #FBEAEA;
 }
 
-/* Responsive layout */
-
 @media (max-width: 1000px) {
     .ticket-details-page {
         padding: 30px;
@@ -307,5 +300,67 @@
 
     .ticket-event-content h1 {
         font-size: 32px;
+    }
+}
+
+.ticket-qr-section {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 20px;
+    margin-top: 15px;
+    background-color: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.booking-qr-code {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.booking-qr-code img {
+    display: block;
+    width: 150px;
+    height: 150px;
+    padding: 8px;
+    background-color: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.ticket-qr-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ticket-qr-info h4 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 22px;
+    color: var(--forest-green);
+}
+
+.ticket-qr-info p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.ticket-qr-info span {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--sage-green);
+}
+
+@media (max-width: 600px) {
+    .ticket-qr-section {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
     }
 }

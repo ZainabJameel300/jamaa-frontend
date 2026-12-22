@@ -5,6 +5,8 @@ import {
     cancelBooking,
     verifyBookingPayment
 } from "../services/bookingService";
+import { getBookingbyId, cancelBooking } from "../services/bookingService";
+import Skeleton from "../components/Skeleton";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {faArrowLeft,faImage,faLock,faGlobe} from "@fortawesome/free-solid-svg-icons";
 import { MapContainer, TileLayer, CircleMarker } from "react-leaflet";
@@ -90,7 +92,30 @@ function TicketDetails() {
     }
 
     if (loading) {
-        return <p>Loading booking...</p>;
+        return (
+            <div className="ticket-details-page">
+                <span className="skeleton-loading-label" role="status">Loading booking.</span>
+                <button className="ticket-back-button" type="button" onClick={() => navigate(-1)}>
+                    <FontAwesomeIcon icon={faArrowLeft} />
+                    Back to My Tickets
+                </button>
+                <Skeleton className="ticket-cover" />
+                <div className="ticket-details-layout">
+                    <div className="skeleton-stack">
+                        <Skeleton width="72%" height={42} />
+                        <Skeleton width="38%" height={16} />
+                        <Skeleton width="90%" height={15} />
+                        <Skeleton width="70%" height={15} />
+                    </div>
+                    <div className="ticket-booking-card">
+                        <Skeleton width="48%" height={14} />
+                        <Skeleton width="32%" height={26} />
+                        <Skeleton width="85%" height={16} />
+                        <Skeleton width="65%" height={16} />
+                    </div>
+                </div>
+            </div>
+        );
     }
 
     if (!booking?.event) {
@@ -126,9 +151,9 @@ function TicketDetails() {
 
                     <h1>{event.title}</h1>
 
-                    <p className="ticket-host">
+                    {/* <p className="ticket-host">
                         Hosted by {event.organizer?.fullName}
-                    </p>
+                    </p> */}
 
                     <div className="ticket-pills">
                         {event.category?.map(category => (
@@ -200,7 +225,7 @@ function TicketDetails() {
 
                     </section>
 
-                    {/* {event.organizer && (
+                    {event.organizer && (
 
                         <div className="ticket-organizer">
 
@@ -222,7 +247,7 @@ function TicketDetails() {
 
                         </div>
 
-                    )} */}
+                    )}
 
                 </div>
 

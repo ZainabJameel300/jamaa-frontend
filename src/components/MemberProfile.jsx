@@ -1,5 +1,6 @@
 import { useState } from "react";
 import MyTickets from "./MyTickets";
+import EntryPasses from "./EntryPasses";
 
 function MemberProfile() {
 
@@ -18,10 +19,10 @@ function MemberProfile() {
                 </button>
 
                 <button
-                    className={activeTab === "Upcoming events Calender" ? "active" : ""}
-                    onClick={() => setActiveTab("Upcoming events Calender")}
+                    className={activeTab === "Entry Passes" ? "active" : ""}
+                    onClick={() => setActiveTab("Entry Passes")}
                 >
-                    Upcoming events Calender
+                    Entry Passes
                 </button>
 
             </div>
@@ -30,8 +31,8 @@ function MemberProfile() {
                 <MyTickets/>
             )}
 
-            {activeTab === "Upcoming events Calender" && (
-                <div>This is Upcoming events calnder</div>
+            {activeTab === "Entry Passes" && (
+                <EntryPasses/>
             )}
 
         </div>

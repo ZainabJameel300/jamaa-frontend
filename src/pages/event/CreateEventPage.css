@@ -767,3 +767,85 @@
     font-size: 0.8rem;
   }
 }
+
+.edit-event-cover-preview {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border);
+}
+
+.edit-event-add-activity {
+    width: 100%;
+    padding: 10px;
+    border: 1px dashed var(--sage-green);
+    border-radius: 8px;
+    background-color: transparent;
+    color: var(--forest-green);
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.edit-event-add-activity:hover {
+    background-color: var(--sage);
+}
+
+.edit-event-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.edit-event-actions .create-event__submit {
+    width: auto;
+    margin: 0;
+    padding: 14px 30px;
+}
+
+.edit-event-cancel {
+    padding: 14px 30px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--ivory);
+    color: var(--forest-green);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.edit-event-cancel:hover {
+    background-color: var(--sage);
+}
+
+.edit-event-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+.create-event__layout {
+    align-items: start;
+}
+
+.create-event__main-column,
+.create-event__side-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-self: start;
+    gap: 16px;
+    min-width: 0;
+    height: auto;
+}
+
+.create-event__card,
+.create-event__schedule-card,
+.create-event__personality-card,
+.create-event__cover-card,
+.create-event__tickets-card {
+    height: auto;
+    min-height: 0;
+    flex: none;
+}

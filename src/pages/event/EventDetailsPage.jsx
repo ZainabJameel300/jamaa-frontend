@@ -6,6 +6,7 @@ import 'leaflet/dist/leaflet.css';
 import { getEvents } from '../../services/eventService';
 import { createBooking, myBookings } from '../../services/bookingService';
 import { useAuth } from '../../context/AuthContext';
+import Skeleton from '../../components/Skeleton';
 import { calculatePersonalityMatch } from '../../../utils/personalityMatch';
 import './EventDetailsPage.css';
 
@@ -169,8 +170,23 @@ function EventDetailsPage() {
 
   if (isLoading) {
     return (
-      <main className="event-details event-details--state">
-        <p role="status">Loading event details…</p>
+      <main className="event-details">
+        <span className="skeleton-loading-label" role="status">Loading event details.</span>
+        <Link className="event-details__back" to="/event">← Back to events</Link>
+        <Skeleton className="event-details__hero event-details__hero--skeleton" />
+        <div className="event-details__layout">
+          <div className="event-details__header skeleton-stack">
+            <Skeleton width="70%" height={46} />
+            <Skeleton width="38%" height={15} />
+            <Skeleton width="100%" height={14} />
+            <Skeleton width="82%" height={14} />
+          </div>
+          <div className="event-details__booking skeleton-stack">
+            <Skeleton width="46%" height={14} />
+            <Skeleton width="32%" height={30} />
+            <Skeleton width="100%" height={100} />
+          </div>
+        </div>
       </main>
     );
   }
@@ -288,7 +304,7 @@ function EventDetailsPage() {
         <article className="event-details__content">
         <header className="event-details__header">
           <h1>{event.title}</h1>
-          <p>Hosted by {organizerName}</p>
+          {/* <p>Hosted by {organizerName}</p> */}
           {(dateRange || timeRange || !event.isPaid || typeof event.price === 'number') && (
             <><div className="event-details__summary">
               {dateRange && <span>{dateRange}</span>}

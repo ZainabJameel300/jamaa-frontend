@@ -168,6 +168,20 @@
   box-shadow: 0 14px 30px rgb(38 51 48 / 8%);
 }
 
+.browse-event-card--skeleton {
+  pointer-events: none;
+}
+
+.browse-event-card--skeleton .browse-event-card__art {
+  background: var(--sage);
+  border-radius: 0;
+}
+
+.browse-event-card__body--skeleton {
+  display: grid;
+  gap: 12px;
+}
+
 .browse-event-card__art {
   position: relative;
   display: flex;

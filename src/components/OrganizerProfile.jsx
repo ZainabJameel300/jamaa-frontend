@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import { getMyEvents } from "../services/eventService";
 import { faCalendarDays } from "@fortawesome/free-solid-svg-icons";
+import { SkeletonWrapper } from "react-skeletonify";
 import MyEventCard from "./MyEventCard";
 import EventRequests from "./EventRequests";
 import EmptyState from "./EmptyState";
+import Skeleton from "./Skeleton";
 
 function OrganizerProfile() {
 
@@ -11,7 +13,6 @@ function OrganizerProfile() {
     const [events, setEvents] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
-
 
     async function loadEvents() {
         try {
@@ -33,8 +34,6 @@ function OrganizerProfile() {
     useEffect(() => {
         loadEvents();
     }, []);
-
-
 
     return (
         <div className="profile-bottom">
@@ -61,12 +60,25 @@ function OrganizerProfile() {
                 <div className="my-events-list">
 
                     {loading ? (
-                        <p>Loading events...</p>
+                        <>
+                            <span className="skeleton-loading-label" role="status">Loading your events.</span>
+                            {[1, 2].map((row) => (
+                                <div className="my-event-card" key={row} aria-hidden="true">
+                                    <Skeleton className="my-event-image" />
+                                    <div className="my-event-information skeleton-stack">
+                                        <Skeleton width="68%" height={24} />
+                                        <Skeleton width="48%" height={14} />
+                                    </div>
+                                </div>
+                            ))}
+                        </>
 
                     ) : error ? (
+
                         <p className="error">{error}</p>
 
                     ) : events.length === 0 ? (
+
                         <EmptyState
                             icon={faCalendarDays}
                             title="No events yet"
@@ -74,6 +86,7 @@ function OrganizerProfile() {
                         />
 
                     ) : (
+
                         events.map((event) => (
                             <MyEventCard
                                 key={event._id}
@@ -81,13 +94,14 @@ function OrganizerProfile() {
                                 loadEvents={loadEvents}
                             />
                         ))
+
                     )}
 
                 </div>
             )}
 
             {activeTab === "Event Requests" && (
-                <EventRequests/>
+                <EventRequests />
             )}
 
         </div>

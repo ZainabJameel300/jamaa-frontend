@@ -53,6 +53,15 @@
   object-fit: cover;
 }
 
+.event-details__hero.event-details__hero--skeleton {
+  background: var(--sage);
+}
+
+.event-details__hero--skeleton::before,
+.event-details__hero--skeleton::after {
+  content: none;
+}
+
 .event-details__content {
   min-width: 0;
 }
