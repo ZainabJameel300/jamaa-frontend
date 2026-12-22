@@ -4,12 +4,8 @@ import { getProfileById } from "../services/profileService";
 import EditProfileDialog from "../components/EditProfileDialog";
 import MemberProfile from "../components/MemberProfile";
 import OrganizerProfile from "../components/OrganizerProfile";
-<<<<<<< HEAD
-import { SkeletonWrapper } from "react-skeletonify";
-=======
 import Skeleton from "../components/Skeleton";
 import { getPersonalityResults } from "../../utils/personalityResults";
->>>>>>> 91f202e799ae98c3189c493b4d6c090df74c5c5b
 
 import "react-skeletonify/dist/index.css";
 import "../style/Profile.css";
@@ -52,8 +48,6 @@ function Profile() {
     }
   }
 
-<<<<<<< HEAD
-=======
   const heading = (
     <div className="profile-heading">
       <h1>My Profile</h1>
@@ -84,7 +78,6 @@ function Profile() {
     );
   }
 
->>>>>>> 91f202e799ae98c3189c493b4d6c090df74c5c5b
   if (error) {
     return <p className="profile-message">{error}</p>;
   }
@@ -95,14 +88,7 @@ function Profile() {
 
   return (
     <section className="profile-page">
-<<<<<<< HEAD
-      <div className="profile-heading">
-        <h1>My Profile</h1>
-        <p>A little about you, and how you like to get together.</p>
-      </div>
-=======
       {heading}
->>>>>>> 91f202e799ae98c3189c493b4d6c090df74c5c5b
 
       <SkeletonWrapper
         loading={loading}
