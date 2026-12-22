@@ -9,6 +9,7 @@ import {
   faUsers,
 } from "@fortawesome/free-solid-svg-icons";
 import { getAdminStats } from "../../services/adminService";
+import Skeleton from "../../components/Skeleton";
 import "../../style/AdminOverview.css";
 
 const metrics = [
@@ -63,22 +64,22 @@ export default function AdminOverview() {
         <p>Monitor users, events, and bookings across Jamaa.</p>
       </header>
 
-      {!stats && !error && <p className="admin-overview__notice" role="status">Loading dashboard counts…</p>}
+      {!stats && !error && <span className="skeleton-loading-label" role="status">Loading dashboard counts.</span>}
       {error && (
         <div className="admin-overview__notice">
           <p role="alert">{error}</p>
           <button type="button" onClick={retry}>Try again</button>
         </div>
       )}
-      {stats && (
-        <dl className="admin-overview__metrics">
+      {!error && (
+        <dl className="admin-overview__metrics" aria-busy={!stats}>
           {metrics.map(({ key, label, icon }) => (
             <div className="admin-overview__metric" key={key}>
               <span className="admin-overview__icon" aria-hidden="true">
                 <FontAwesomeIcon icon={icon} />
               </span>
               <dt>{label}</dt>
-              <dd>{formatCount.format(stats[key])}</dd>
+              <dd>{stats ? formatCount.format(stats[key]) : <Skeleton width={68} height="1em" />}</dd>
             </div>
           ))}
         </dl>

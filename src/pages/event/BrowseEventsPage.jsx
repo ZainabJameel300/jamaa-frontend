@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { getEvents } from '../../services/eventService';
 import EventSearchBar from '../../components/EventSearchBar';
 import CategoryFilter from '../../components/CategoryFilter';
+import Skeleton from '../../components/Skeleton';
 import './BrowseEventsPage.css';
 
 function getEventCategories(event) {
@@ -127,7 +128,26 @@ function BrowseEventsPage() {
         </div>
 
         {isLoading && (
-          <p className="browse-events__message" role="status">Finding events for you…</p>
+          <div role="status">
+            <span className="skeleton-loading-label">Loading events.</span>
+            <div className="browse-events__grid" aria-hidden="true">
+              {[1, 2, 3].map((card) => (
+                <div className="browse-event-card browse-event-card--skeleton" key={card}>
+                  <Skeleton className="browse-event-card__art" />
+                  <div className="browse-event-card__body browse-event-card__body--skeleton">
+                    <div className="browse-event-card__meta">
+                      <Skeleton width="32%" height={12} />
+                      <Skeleton width="18%" height={12} />
+                    </div>
+                    <Skeleton width="65%" height={21} />
+                    <Skeleton width="100%" height={14} />
+                    <Skeleton width="78%" height={14} />
+                    <Skeleton width="42%" height={14} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         )}
         {!isLoading && error && (
           <p className="browse-events__message browse-events__message--error" role="alert">

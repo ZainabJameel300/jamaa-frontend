@@ -1,3 +1,5 @@
+import Skeleton from "../../components/Skeleton";
+
 export default function AdminTable({ title, columns, rows, error, reload, emptyMessage, children }) {
   if (error) {
     return (
@@ -8,19 +10,24 @@ export default function AdminTable({ title, columns, rows, error, reload, emptyM
     );
   }
 
-  if (!rows) {
-    return <p className="admin-dashboard__notice" role="status">Loading {title.toLowerCase()}…</p>;
-  }
-
-  if (rows.length === 0) return <p className="admin-dashboard__notice" role="status">{emptyMessage}</p>;
+  if (rows?.length === 0) return <p className="admin-dashboard__notice" role="status">{emptyMessage}</p>;
 
   return (
     <div className="admin-table-wrap">
-      <table className="admin-table" aria-label={title}>
+      {!rows && <span className="skeleton-loading-label" role="status">Loading {title.toLowerCase()}.</span>}
+      <table className="admin-table" aria-label={title} aria-busy={!rows}>
         <thead>
           <tr>{columns.map((label) => <th key={label} scope="col">{label}</th>)}</tr>
         </thead>
-        <tbody>{children}</tbody>
+        <tbody>
+          {rows ? children : [1, 2, 3].map((row) => (
+            <tr key={row} aria-hidden="true">
+              {columns.map((label) => (
+                <td key={label}><Skeleton width="76%" height={18} /></td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
       </table>
     </div>
   );
