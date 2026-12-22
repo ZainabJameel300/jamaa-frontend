@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { getMyEvents } from "../services/eventService";
 import { faCalendarDays } from "@fortawesome/free-solid-svg-icons";
+import { SkeletonWrapper } from "react-skeletonify";
 import MyEventCard from "./MyEventCard";
 import EventRequests from "./EventRequests";
 import EmptyState from "./EmptyState";
@@ -12,7 +13,6 @@ function OrganizerProfile() {
     const [events, setEvents] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
-
 
     async function loadEvents() {
         try {
@@ -34,8 +34,6 @@ function OrganizerProfile() {
     useEffect(() => {
         loadEvents();
     }, []);
-
-
 
     return (
         <div className="profile-bottom">
@@ -76,9 +74,11 @@ function OrganizerProfile() {
                         </>
 
                     ) : error ? (
+
                         <p className="error">{error}</p>
 
                     ) : events.length === 0 ? (
+
                         <EmptyState
                             icon={faCalendarDays}
                             title="No events yet"
@@ -86,6 +86,7 @@ function OrganizerProfile() {
                         />
 
                     ) : (
+
                         events.map((event) => (
                             <MyEventCard
                                 key={event._id}
@@ -93,13 +94,14 @@ function OrganizerProfile() {
                                 loadEvents={loadEvents}
                             />
                         ))
+
                     )}
 
                 </div>
             )}
 
             {activeTab === "Event Requests" && (
-                <EventRequests/>
+                <EventRequests />
             )}
 
         </div>

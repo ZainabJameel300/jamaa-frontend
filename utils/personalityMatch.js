@@ -36,7 +36,7 @@ export function getMatchColor(match) {
         return "#658665";
     }
 
-    if (match >= 80) {
+    if (match >= 70) {
         return "#33A474";
     } else if (match >= 50) {
         return "#C28C45";

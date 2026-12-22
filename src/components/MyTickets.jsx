@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
-import { myBookings } from "../services/bookingService";
+import { myBookings, getBookingQRCode } from "../services/bookingService";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {faTicket,faImage,faArrowRight} from "@fortawesome/free-solid-svg-icons";
 import EmptyState from "./EmptyState";
 import Skeleton from "./Skeleton";
 import "../style/MyTickets.css";
+import "../style/EventRequests.css";
+import { SkeletonWrapper } from "react-skeletonify";
 
 function MyTickets() {
 

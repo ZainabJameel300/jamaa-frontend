@@ -113,9 +113,9 @@ function TicketDetails() {
 
                     <h1>{event.title}</h1>
 
-                    <p className="ticket-host">
+                    {/* <p className="ticket-host">
                         Hosted by {event.organizer?.fullName}
-                    </p>
+                    </p> */}
 
                     <div className="ticket-pills">
                         {event.category?.map(category => (
@@ -187,7 +187,7 @@ function TicketDetails() {
 
                     </section>
 
-                    {/* {event.organizer && (
+                    {event.organizer && (
 
                         <div className="ticket-organizer">
 
@@ -209,7 +209,7 @@ function TicketDetails() {
 
                         </div>
 
-                    )} */}
+                    )}
 
                 </div>
 

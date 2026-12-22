@@ -37,3 +37,8 @@ export async function getEventRequests(){
     const respone = await api.get('booking/event-requests')
     return respone.data
 }
+
+export async function getBookingQRCode(bookingId) {
+    const response = await api.get(`/booking/${bookingId}/qrcode`);
+    return response.data;
+}
