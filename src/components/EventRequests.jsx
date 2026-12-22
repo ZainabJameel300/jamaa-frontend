@@ -3,6 +3,7 @@ import {getEventRequests,updateBookingStatus} from "../services/bookingService";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {faInbox,faCheck,faXmark} from "@fortawesome/free-solid-svg-icons";
 import EmptyState from "./EmptyState";
+import Skeleton from "./Skeleton";
 import "../style/EventRequests.css";
 
 function EventRequests() {
@@ -45,7 +46,25 @@ function EventRequests() {
     }
 
     if (loading) {
-        return <p>Loading requests...</p>;
+        return (
+            <div className="event-requests-list">
+                <span className="skeleton-loading-label" role="status">Loading requests.</span>
+                {[1, 2].map((row) => (
+                    <div className="event-request-card" key={row} aria-hidden="true">
+                        <div className="request-user">
+                            <Skeleton className="request-avatar skeleton--pill" />
+                            <div className="request-user-info skeleton-stack">
+                                <Skeleton width={120} height={16} />
+                                <Skeleton width={82} height={12} />
+                            </div>
+                            <Skeleton className="skeleton--pill" width={68} height={27} />
+                        </div>
+                        <Skeleton width="60%" height={23} />
+                        <Skeleton width="40%" height={14} />
+                    </div>
+                ))}
+            </div>
+        );
     }
 
     return (

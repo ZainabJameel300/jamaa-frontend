@@ -4,6 +4,7 @@ import { getProfileById } from "../services/profileService";
 import EditProfileDialog from "../components/EditProfileDialog";
 import MemberProfile from "../components/MemberProfile";
 import OrganizerProfile from "../components/OrganizerProfile";
+import Skeleton from "../components/Skeleton";
 import { getPersonalityResults } from "../../utils/personalityResults";
 
 import "../style/Profile.css";
@@ -47,8 +48,34 @@ function Profile() {
     }
   }
 
+  const heading = (
+    <div className="profile-heading">
+      <h1>My Profile</h1>
+      <p>A little about you, and how you like to get together.</p>
+    </div>
+  );
+
   if (loading) {
-    return <p className="profile-message">Loading profile...</p>;
+    return (
+      <section className="profile-page">
+        {heading}
+        <span className="skeleton-loading-label" role="status">Loading profile.</span>
+        <div className="profile-container">
+          <div className="profile-top">
+            <Skeleton className="profile-avatar skeleton--pill" />
+            <div className="skeleton-stack">
+              <Skeleton width={85} height={11} />
+              <Skeleton width={150} height={30} />
+              <Skeleton width={95} height={14} />
+            </div>
+          </div>
+          <div className="profile-bio skeleton-stack">
+            <Skeleton width="76%" height={15} />
+            <Skeleton width="47%" height={15} />
+          </div>
+        </div>
+      </section>
+    );
   }
 
   if (error) {
@@ -61,11 +88,7 @@ function Profile() {
 
   return (
     <section className="profile-page">
-      <div className="profile-heading">
-        <h1>My Profile</h1>
-
-        <p>A little about you, and how you like to get together.</p>
-      </div>
+      {heading}
 
       <div className="profile-container">
         <div className="profile-top">
