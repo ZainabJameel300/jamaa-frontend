@@ -4,6 +4,7 @@ import { myBookings, getBookingQRCode } from "../services/bookingService";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {faTicket,faImage,faArrowRight} from "@fortawesome/free-solid-svg-icons";
 import EmptyState from "./EmptyState";
+import Skeleton from "./Skeleton";
 import "../style/MyTickets.css";
 import "../style/EventRequests.css";
 import { SkeletonWrapper } from "react-skeletonify";
@@ -52,7 +53,21 @@ function MyTickets() {
     }, []);
 
     if (loading) {
-        return <p>Loading tickets...</p>;
+        return (
+            <div className="my-tickets-list">
+                <span className="skeleton-loading-label" role="status">Loading tickets.</span>
+                {[1, 2].map((row) => (
+                    <div className="ticket-card" key={row} aria-hidden="true">
+                        <Skeleton className="ticket-image" />
+                        <div className="ticket-information skeleton-stack">
+                            <Skeleton className="skeleton--pill" width={72} height={20} />
+                            <Skeleton width="70%" height={23} />
+                            <Skeleton width="56%" height={13} />
+                        </div>
+                    </div>
+                ))}
+            </div>
+        );
     }
 
     if (error) {

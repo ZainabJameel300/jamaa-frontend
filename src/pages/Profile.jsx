@@ -4,7 +4,12 @@ import { getProfileById } from "../services/profileService";
 import EditProfileDialog from "../components/EditProfileDialog";
 import MemberProfile from "../components/MemberProfile";
 import OrganizerProfile from "../components/OrganizerProfile";
+<<<<<<< HEAD
 import { SkeletonWrapper } from "react-skeletonify";
+=======
+import Skeleton from "../components/Skeleton";
+import { getPersonalityResults } from "../../utils/personalityResults";
+>>>>>>> 91f202e799ae98c3189c493b4d6c090df74c5c5b
 
 import "react-skeletonify/dist/index.css";
 import "../style/Profile.css";
@@ -47,6 +52,39 @@ function Profile() {
     }
   }
 
+<<<<<<< HEAD
+=======
+  const heading = (
+    <div className="profile-heading">
+      <h1>My Profile</h1>
+      <p>A little about you, and how you like to get together.</p>
+    </div>
+  );
+
+  if (loading) {
+    return (
+      <section className="profile-page">
+        {heading}
+        <span className="skeleton-loading-label" role="status">Loading profile.</span>
+        <div className="profile-container">
+          <div className="profile-top">
+            <Skeleton className="profile-avatar skeleton--pill" />
+            <div className="skeleton-stack">
+              <Skeleton width={85} height={11} />
+              <Skeleton width={150} height={30} />
+              <Skeleton width={95} height={14} />
+            </div>
+          </div>
+          <div className="profile-bio skeleton-stack">
+            <Skeleton width="76%" height={15} />
+            <Skeleton width="47%" height={15} />
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+>>>>>>> 91f202e799ae98c3189c493b4d6c090df74c5c5b
   if (error) {
     return <p className="profile-message">{error}</p>;
   }
@@ -57,10 +95,14 @@ function Profile() {
 
   return (
     <section className="profile-page">
+<<<<<<< HEAD
       <div className="profile-heading">
         <h1>My Profile</h1>
         <p>A little about you, and how you like to get together.</p>
       </div>
+=======
+      {heading}
+>>>>>>> 91f202e799ae98c3189c493b4d6c090df74c5c5b
 
       <SkeletonWrapper
         loading={loading}

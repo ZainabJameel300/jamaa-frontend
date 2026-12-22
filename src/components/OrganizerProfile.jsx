@@ -5,6 +5,7 @@ import { SkeletonWrapper } from "react-skeletonify";
 import MyEventCard from "./MyEventCard";
 import EventRequests from "./EventRequests";
 import EmptyState from "./EmptyState";
+import Skeleton from "./Skeleton";
 
 function OrganizerProfile() {
 
@@ -59,36 +60,18 @@ function OrganizerProfile() {
                 <div className="my-events-list">
 
                     {loading ? (
-
-                        <SkeletonWrapper
-                            loading={loading}
-                            overrideConfig={{
-                                background: "#E3E3D8",
-                                borderRadius: "8px",
-                                animation: "animation-1"
-                            }}
-                        >
-
-                            {[1, 2, 3].map((item) => (
-                                <div
-                                    className="profile-skeleton-card"
-                                    key={item}
-                                >
-                                    <div className="profile-skeleton-image">
-                                        Image
+                        <>
+                            <span className="skeleton-loading-label" role="status">Loading your events.</span>
+                            {[1, 2].map((row) => (
+                                <div className="my-event-card" key={row} aria-hidden="true">
+                                    <Skeleton className="my-event-image" />
+                                    <div className="my-event-information skeleton-stack">
+                                        <Skeleton width="68%" height={24} />
+                                        <Skeleton width="48%" height={14} />
                                     </div>
-
-                                    <div className="profile-skeleton-info">
-                                        <h2>Event Title Placeholder</h2>
-                                        <p>Event date and time</p>
-                                        <p>Event location address</p>
-                                    </div>
-
-                                    <button>View Details</button>
                                 </div>
                             ))}
-
-                        </SkeletonWrapper>
+                        </>
 
                     ) : error ? (
 
@@ -124,5 +107,4 @@ function OrganizerProfile() {
         </div>
     );
 }
-
 export default OrganizerProfile;

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { getProfileById, updateProfile } from "../services/profileService";
+import Skeleton from "./Skeleton";
 import "../style/EditProfileDialog.css";
 
 function EditProfileDialog({ userId, onClose }) {
@@ -11,12 +12,13 @@ function EditProfileDialog({ userId, onClose }) {
         bio: ""
     });
 
-    const [loading, setLoading] = useState(true);
+    const [loadingProfile, setLoadingProfile] = useState(true);
+    const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
 
     async function loadProfile() {
         try {
-            setLoading(true);
+            setLoadingProfile(true);
             setError("");
 
             const response = await getProfileById(userId);
@@ -33,7 +35,7 @@ function EditProfileDialog({ userId, onClose }) {
             setError(err.response?.data?.message || "Unable to load profile.");
 
         } finally {
-            setLoading(false);
+            setLoadingProfile(false);
         }
     }
 
@@ -57,9 +59,10 @@ function EditProfileDialog({ userId, onClose }) {
 
     async function handleSubmit(event) {
         event.preventDefault();
+        if (loadingProfile || saving) return;
 
         try {
-            setLoading(true);
+            setSaving(true);
             setError("");
 
             const data = new FormData();
@@ -82,7 +85,7 @@ function EditProfileDialog({ userId, onClose }) {
             setError(err.response?.data?.message || "Unable to update profile.");
 
         } finally {
-            setLoading(false);
+            setSaving(false);
         }
     }
 
@@ -109,7 +112,20 @@ function EditProfileDialog({ userId, onClose }) {
                     </button>
                 </div>
 
-                <form onSubmit={handleSubmit}>
+                {loadingProfile && (
+                    <div className="skeleton-stack">
+                        <span className="skeleton-loading-label" role="status">Loading profile editor.</span>
+                        {[44, 44, 44, 104].map((height, index) => (
+                            <div className="skeleton-stack" key={index}>
+                                <Skeleton width={94} height={14} />
+                                <Skeleton width="100%" height={height} />
+                            </div>
+                        ))}
+                        <Skeleton width={125} height={42} />
+                    </div>
+                )}
+
+                <form onSubmit={handleSubmit} hidden={loadingProfile}>
 
                     <label htmlFor="fullName">
                         Full Name
@@ -178,9 +194,9 @@ function EditProfileDialog({ userId, onClose }) {
                         <button
                             type="submit"
                             className="save-profile-button"
-                            disabled={loading}
+                            disabled={saving}
                         >
-                            {loading ? "Loading..." : "Save Changes"}
+                            {saving ? "Saving..." : "Save Changes"}
                         </button>
 
                     </div>
