@@ -89,15 +89,6 @@ function Profile() {
   return (
     <section className="profile-page">
       {heading}
-
-      <SkeletonWrapper
-        loading={loading}
-        overrideConfig={{
-          background: "#E3E3D8",
-          borderRadius: "8px",
-          animation: "animation-1",
-        }}
-      >
         <div className="profile-container">
           <div className="profile-top">
             <div className="profile-avatar">
@@ -135,7 +126,6 @@ function Profile() {
               : profile?.bio || "No bio added yet."}
           </p>
         </div>
-      </SkeletonWrapper>
 
       {!loading && profile?.role === "user" && <MemberProfile />}
 
