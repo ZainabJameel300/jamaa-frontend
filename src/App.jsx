@@ -17,6 +17,7 @@ import AdminLayout from "./pages/admin/AdminLayout";
 import AdminUsers from "./pages/admin/AdminUsers";
 import AdminEvents from "./pages/admin/AdminEvents";
 import AdminBookings from "./pages/admin/AdminBookings";
+import Chat from "./pages/chat";
 function App() {
   const signInMatch = useMatch("/sign-in");
   const signUpMatch = useMatch("/sign-up");
@@ -37,6 +38,8 @@ function App() {
       />
       <Route path="/profile/:userId" element={<ProtectedRoute><Profile/></ProtectedRoute>}/>
       <Route path="/tickets/:bookingId" element={<ProtectedRoute><TicketDetails/></ProtectedRoute>}/>
+      <Route path="/chat/:roomId" element={<Chat />} />
+      <Route path="/room/:roomId" element={<Chat />} />
     </Routes>
   );
 
@@ -66,6 +69,8 @@ function App() {
           />
           <Route path="/profile/:userId" element={<ProtectedRoute><Profile/></ProtectedRoute>}/>
           <Route path="/tickets/:bookingId" element={<ProtectedRoute><TicketDetails/></ProtectedRoute>}/>
+          <Route path="/chat/:roomId" element={<Chat />} />
+          <Route path="/room/:roomId" element={<Chat />} />
         </Routes>
       </main>
     </div>
