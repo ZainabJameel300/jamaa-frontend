@@ -1,6 +1,10 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router";
-import { getBookingbyId, cancelBooking } from "../services/bookingService";
+import {
+    getBookingbyId,
+    cancelBooking,
+    verifyBookingPayment
+} from "../services/bookingService";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {faArrowLeft,faImage,faLock,faGlobe} from "@fortawesome/free-solid-svg-icons";
 import { MapContainer, TileLayer, CircleMarker } from "react-leaflet";
@@ -15,12 +19,10 @@ function TicketDetails() {
     const [booking, setBooking] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [isCheckingPayment, setIsCheckingPayment] = useState(false);
 
     async function loadBooking() {
         try {
-            setLoading(true);
-            setError("");
-
             const response = await getBookingbyId(bookingId);
             setBooking(response);
 
@@ -34,7 +36,24 @@ function TicketDetails() {
     }
 
     useEffect(() => {
-        loadBooking();
+        let isCurrent = true;
+
+        getBookingbyId(bookingId)
+            .then((response) => {
+                if (isCurrent) setBooking(response);
+            })
+            .catch((err) => {
+                if (isCurrent) {
+                    setError(err.response?.data?.message || "Unable to load booking.");
+                }
+            })
+            .finally(() => {
+                if (isCurrent) setLoading(false);
+            });
+
+        return () => {
+            isCurrent = false;
+        };
     }, [bookingId]);
 
     async function handleCancelBooking() {
@@ -44,11 +63,29 @@ function TicketDetails() {
         }
 
         try {
+            setError("");
             await cancelBooking(bookingId);
             await loadBooking();
 
         } catch (err) {
             setError(err.response?.data?.message || "Unable to cancel booking.");
+        }
+    }
+
+    async function handleVerifyPayment() {
+        try {
+            setIsCheckingPayment(true);
+            setError("");
+            const result = await verifyBookingPayment(bookingId);
+            if (!result.paid) {
+                setError("Payment has not been confirmed yet. Please try again shortly.");
+                return;
+            }
+            await loadBooking();
+        } catch (err) {
+            setError(err.response?.data?.message || "Unable to verify payment.");
+        } finally {
+            setIsCheckingPayment(false);
         }
     }
 
@@ -193,7 +230,7 @@ function TicketDetails() {
 
                     <h3>Your Booking</h3>
 
-                    <span className={`ticket-status ${booking.status.toLowerCase()}`}>
+                    <span className={`ticket-status ${booking.status.toLowerCase().replace(/\s+/g, "-")}`}>
                         {booking.status}
                     </span>
 
@@ -245,8 +282,25 @@ function TicketDetails() {
 
                     {booking.status === "Pending" && (
                         <p className="ticket-booking-message">
-                            Your request is awaiting organizer approval.
+                            {booking.paymentStatus === "Paid"
+                                ? "Your payment is confirmed. Your request is awaiting organizer approval."
+                                : "Your request is awaiting organizer approval."}
                         </p>
+                    )}
+
+                    {booking.status === "Payment Pending" && (
+                        <>
+                            <p className="ticket-booking-message">
+                                Your payment is awaiting confirmation. This booking is not a ticket yet.
+                            </p>
+                            <button
+                                className="cancel-booking-button"
+                                onClick={handleVerifyPayment}
+                                disabled={isCheckingPayment}
+                            >
+                                {isCheckingPayment ? "Checking payment..." : "Check payment status"}
+                            </button>
+                        </>
                     )}
 
                     {booking.status === "Approved" && (
@@ -268,7 +322,7 @@ function TicketDetails() {
                     )}
 
                     {(booking.status === "Approved" ||
-                      booking.status === "Pending") && (
+                      (booking.status === "Pending" && booking.paymentStatus !== "Pending")) && (
 
                         <button
                             className="cancel-booking-button"

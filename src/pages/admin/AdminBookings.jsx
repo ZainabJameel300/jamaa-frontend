@@ -6,6 +6,7 @@ import useAdminList from "./useAdminList";
 const statusColors = {
   Approved: "admin-badge--positive",
   Pending: "admin-badge--pending",
+  "Payment Pending": "admin-badge--pending",
   Rejected: "admin-badge--rejected",
 };
 

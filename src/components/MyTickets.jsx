@@ -13,40 +13,42 @@ function MyTickets() {
     const [error, setError] = useState("");
     const navigate = useNavigate()
 
-    async function loadBookings() {
-        try {
-            setLoading(true);
-            setError("");
-
-            const response = await myBookings();
-            const seenEvents = new Set();
-            const recentBookings = [...response]
-                .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-                .filter((booking) => {
-                    const eventId = booking.event?._id?.toString();
-                    const key = eventId || `booking:${booking._id}`;
-
-                    if (seenEvents.has(key)) {
-                        return false;
-                    }
-
-                    seenEvents.add(key);
-                    return true;
-                });
-
-            setBookings(recentBookings);
-
-        } catch (err) {
-            console.log(err);
-            setError(err.response?.data?.message || "Unable to load tickets.");
-
-        } finally {
-            setLoading(false);
-        }
-    }
-
     useEffect(() => {
-        loadBookings();
+        let isCurrent = true;
+
+        myBookings()
+            .then((response) => {
+                if (!isCurrent) return;
+
+                const seenEvents = new Set();
+                const recentBookings = [...response]
+                    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+                    .filter((booking) => {
+                        const eventId = booking.event?._id?.toString();
+                        const key = eventId || `booking:${booking._id}`;
+
+                        if (seenEvents.has(key)) {
+                            return false;
+                        }
+
+                        seenEvents.add(key);
+                        return true;
+                    });
+
+                setBookings(recentBookings);
+            })
+            .catch((err) => {
+                if (isCurrent) {
+                    setError(err.response?.data?.message || "Unable to load tickets.");
+                }
+            })
+            .finally(() => {
+                if (isCurrent) setLoading(false);
+            });
+
+        return () => {
+            isCurrent = false;
+        };
     }, []);
 
     if (loading) {
@@ -87,7 +89,7 @@ function MyTickets() {
 
                     <div className="ticket-information">
 
-                        <span className={`ticket-status ${booking.status.toLowerCase()}`}>
+                        <span className={`ticket-status ${booking.status.toLowerCase().replace(/\s+/g, "-")}`}>
                             {booking.status}
                         </span>
 

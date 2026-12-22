@@ -228,6 +228,11 @@
     color: #9B742F;
 }
 
+.ticket-status.payment-pending {
+    background-color: #F7EFDD;
+    color: #9B742F;
+}
+
 .ticket-status.rejected {
     background-color: #FBEAEA;
     color: #C75B5B;

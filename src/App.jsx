@@ -5,6 +5,7 @@ import Homepage from "./pages/Homepage";
 import SignInPage from "./pages/auth/SigninPage";
 import Profile from "./pages/Profile";
 import TicketDetails from "./pages/TicketDetails";
+import PaymentReturnPage from "./pages/PaymentReturnPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import CreateEventPage from "./pages/event/CreateEventPage";
 import BrowseEventsPage from "./pages/event/BrowseEventsPage";
@@ -57,6 +58,7 @@ function App() {
           <Route path="/event" element={<BrowseEventsPage />} />
           <Route path="/event/create" element={<CreateEventPage />} />
           <Route path="/event/:eventId" element={<EventDetailsPage />} />
+          <Route path="/payment/return" element={<ProtectedRoute><PaymentReturnPage /></ProtectedRoute>} />
           <Route path="/admin" element={<ProtectedRoute requiredRole="admin"><AdminLayout /></ProtectedRoute>}>
             <Route index element={<AdminOverview />} />
             <Route path="users" element={<AdminUsers />} />

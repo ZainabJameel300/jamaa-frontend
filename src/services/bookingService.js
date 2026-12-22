@@ -4,6 +4,17 @@ export async function createBooking(eventId,postBody) {
     const response = await api.post(`/booking/event/${eventId}`, postBody);
     return response.data;
 }
+
+export async function verifyBookingPayment(bookingId) {
+    const response = await api.post(`/booking/${bookingId}/verify-payment`);
+    return response.data;
+}
+
+export async function verifyPaymentByTrackId(trackId) {
+    const response = await api.post('/booking/verify-payment', { track_id: trackId });
+    return response.data;
+}
+
  export async function myBookings (){
     const respone = await api.get('/booking/my-bookings')
     return respone.data;
