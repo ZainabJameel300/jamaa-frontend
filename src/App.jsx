@@ -40,7 +40,6 @@ function App() {
       />
       <Route path="/profile/:userId" element={<ProtectedRoute><Profile/></ProtectedRoute>}/>
       <Route path="/tickets/:bookingId" element={<ProtectedRoute><TicketDetails/></ProtectedRoute>}/>
-      <Route path="/chat/:roomId" element={<Chat />} />
       <Route path="/room/:roomId" element={<Chat />} />
     </Routes>
   );
