@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
-import { myBookings, getBookingQRCode } from "../services/bookingService";
+import { myBookings } from "../services/bookingService";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faTicket,
@@ -12,7 +12,6 @@ import EmptyState from "./EmptyState";
 import Skeleton from "./Skeleton";
 import "../style/MyTickets.css";
 import "../style/EventRequests.css";
-import { SkeletonWrapper } from "react-skeletonify";
 import { getOrCreateRoom } from "../services/chat";
 
 function MyTickets() {
@@ -21,24 +20,43 @@ function MyTickets() {
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
-  async function loadBookings() {
-    try {
+  useEffect(() => {
+    let isCurrent = true;
+
+    async function loadBookings() {
+      try {
         setLoading(true);
         setError("");
 
         const response = await myBookings();
-        setBookings(response);
+        if (!isCurrent) return;
 
-    } catch (err) {
-        console.log(err);
-        setError("Unable to load tickets.");
-    } finally {
-        setLoading(false);
+        const seenEvents = new Set();
+        const recentBookings = [...response]
+          .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+          .filter((booking) => {
+            const eventId = booking.event?._id?.toString();
+            const key = eventId || `booking:${booking._id}`;
+
+            if (seenEvents.has(key)) return false;
+            seenEvents.add(key);
+            return true;
+          });
+
+        setBookings(recentBookings);
+      } catch (err) {
+        if (isCurrent) {
+          setError(err.response?.data?.message || "Unable to load tickets.");
+        }
+      } finally {
+        if (isCurrent) setLoading(false);
+      }
     }
-}
 
-  useEffect(() => {
     loadBookings();
+    return () => {
+      isCurrent = false;
+    };
   }, []);
 
   async function handleChat(eventId) {

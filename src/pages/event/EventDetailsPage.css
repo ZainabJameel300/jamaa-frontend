@@ -417,7 +417,7 @@
 }
 
 .event-details__map {
-  width: min(100%, 420px);
+  width: 88%;
   height: 220px;
   overflow: hidden;
   border-radius: 10px;

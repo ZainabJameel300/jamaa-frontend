@@ -1,10 +1,15 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router";
-import { getBookingbyId, cancelBooking } from "../services/bookingService";
+import {
+    getBookingbyId,
+    cancelBooking,
+    verifyBookingPayment
+} from "../services/bookingService";
 import Skeleton from "../components/Skeleton";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {faArrowLeft,faImage,faLock,faGlobe} from "@fortawesome/free-solid-svg-icons";
 import { MapContainer, TileLayer, CircleMarker } from "react-leaflet";
+import GoogleMapsClickHandler from "../components/GoogleMapsClickHandler";
 import "leaflet/dist/leaflet.css";
 import "../style/TicketDetails.css";
 
@@ -16,12 +21,10 @@ function TicketDetails() {
     const [booking, setBooking] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [isCheckingPayment, setIsCheckingPayment] = useState(false);
 
     async function loadBooking() {
         try {
-            setLoading(true);
-            setError("");
-
             const response = await getBookingbyId(bookingId);
             setBooking(response);
 
@@ -35,7 +38,42 @@ function TicketDetails() {
     }
 
     useEffect(() => {
-        loadBooking();
+        let isCurrent = true;
+
+        async function loadBookingAndCheckPayment() {
+            try {
+                const response = await getBookingbyId(bookingId);
+                if (!isCurrent) return;
+                setBooking(response);
+
+                if (response.status === "Payment Pending" && response.paymentStatus === "Pending") {
+                    setIsCheckingPayment(true);
+                    try {
+                        await verifyBookingPayment(bookingId);
+                        const updatedBooking = await getBookingbyId(bookingId);
+                        if (isCurrent) setBooking(updatedBooking);
+                    } catch (err) {
+                        if (isCurrent) {
+                            setError(err.response?.data?.message || "Unable to verify payment.");
+                        }
+                    } finally {
+                        if (isCurrent) setIsCheckingPayment(false);
+                    }
+                }
+            } catch (err) {
+                if (isCurrent) {
+                    setError(err.response?.data?.message || "Unable to load booking.");
+                }
+            } finally {
+                if (isCurrent) setLoading(false);
+            }
+        }
+
+        loadBookingAndCheckPayment();
+
+        return () => {
+            isCurrent = false;
+        };
     }, [bookingId]);
 
     async function handleCancelBooking() {
@@ -45,11 +83,29 @@ function TicketDetails() {
         }
 
         try {
+            setError("");
             await cancelBooking(bookingId);
             await loadBooking();
 
         } catch (err) {
             setError(err.response?.data?.message || "Unable to cancel booking.");
+        }
+    }
+
+    async function handleVerifyPayment() {
+        try {
+            setIsCheckingPayment(true);
+            setError("");
+            const result = await verifyBookingPayment(bookingId);
+            if (!result.paid) {
+                setError("Payment has not been confirmed yet. Please try again shortly.");
+                return;
+            }
+            await loadBooking();
+        } catch (err) {
+            setError(err.response?.data?.message || "Unable to verify payment.");
+        } finally {
+            setIsCheckingPayment(false);
         }
     }
 
@@ -164,6 +220,12 @@ function TicketDetails() {
                                 className="ticket-location-map"
                             >
 
+                                <GoogleMapsClickHandler
+                                    coordinates={[
+                                        event.location.latitude,
+                                        event.location.longitude
+                                    ]}
+                                />
                                 <TileLayer
                                     url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
                                     attribution="&copy; OpenStreetMap contributors"
@@ -217,7 +279,7 @@ function TicketDetails() {
 
                     <h3>Your Booking</h3>
 
-                    <span className={`ticket-status ${booking.status.toLowerCase()}`}>
+                    <span className={`ticket-status ${booking.status.toLowerCase().replace(/\s+/g, "-")}`}>
                         {booking.status}
                     </span>
 
@@ -263,8 +325,37 @@ function TicketDetails() {
                         </p>
                     </div>
 
+                    {booking.status === "Payment Pending" && (
+                        <>
+                            <button
+                                className="cancel-booking-button"
+                                onClick={handleVerifyPayment}
+                                disabled={isCheckingPayment}
+                            >
+                                {isCheckingPayment ? "Checking payment..." : "Check payment status"}
+                            </button>
+                        </>
+                    )}
+
+                    {booking.status === "Approved" && (
+                        <p className="ticket-booking-message">
+                            Your booking has been confirmed. See you there!
+                        </p>
+                    )}
+
+                    {booking.status === "Rejected" && (
+                        <p className="ticket-booking-message">
+                            Your booking request has been declined.
+                        </p>
+                    )}
+
+                    {booking.status === "Cancelled" && (
+                        <p className="ticket-booking-message">
+                            You have cancelled this booking.
+                        </p>
+                    )}
                     {(booking.status === "Approved" ||
-                      booking.status === "Pending") && (
+                      (booking.status === "Pending" && booking.paymentStatus !== "Pending")) && (
 
                         <button
                             className="cancel-booking-button"

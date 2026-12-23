@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router';
 import {MapContainer,Marker,TileLayer,useMap,useMapEvents} from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import './CreateEventPage.css';
-import { createEvent } from '../../services/eventService';
+import { analyzeEvent, createEvent } from '../../services/eventService';
 import { getAllCategories } from '../../services/categoryService';
 
 const initialMapPosition = [26.2154, 50.5832];
@@ -22,6 +22,11 @@ const personalityTraits = [
     { id: 'creative', left: 'Practical', right: 'Creative', value: 81 },
     { id: 'energetic', left: 'Relaxed', right: 'Energetic', value: 59 },
 ];
+const traitIds = personalityTraits.map(({ id }) => id);
+
+function hasValidTraitScores(scores) {
+    return scores && traitIds.every((trait) => Number.isFinite(scores[trait]));
+}
 
 function MapClickHandler({ onLocationChange }) {
     useMapEvents({
@@ -51,6 +56,8 @@ function CreateEventPage() {
     const [locationMessage, setLocationMessage] = useState('');
     const [error, setError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [analyzedDescription, setAnalyzedDescription] = useState('');
+    const [analysisError, setAnalysisError] = useState(null);
 
     const [eventCategories, setEventCategories] = useState([]);
     const [categoriesLoading, setCategoriesLoading] = useState(true);
@@ -97,6 +104,64 @@ function CreateEventPage() {
         loadCategories();
     }, []);
 
+    useEffect(() => {
+        const description = formData.description.trim();
+
+        if (!description) {
+            return undefined;
+        }
+
+        let cancelled = false;
+
+        const timeoutId = setTimeout(async () => {
+            try {
+                const { scores } = await analyzeEvent(description);
+                if (!hasValidTraitScores(scores)) {
+                    throw new Error('Unable to analyze all event traits.');
+                }
+
+                if (!cancelled) {
+                    setFormData((current) => ({
+                        ...current,
+                        personality: {
+                            ...current.personality,
+                            ...scores,
+                        },
+                    }));
+                    setAnalyzedDescription(description);
+                    setAnalysisError(null);
+                }
+            } catch (analysisError) {
+                if (!cancelled) {
+                    setAnalysisError({
+                        description,
+                        message:
+                            analysisError?.response?.data?.error ||
+                            analysisError?.response?.data?.message ||
+                            analysisError?.message ||
+                            'Unable to analyze the event description.',
+                    });
+                }
+            }
+        }, 600);
+
+        return () => {
+            cancelled = true;
+            clearTimeout(timeoutId);
+        };
+    }, [formData.description]);
+
+    const currentDescription = formData.description.trim();
+    const analysisMessage =
+        analysisError?.description === currentDescription
+            ? analysisError.message
+            : '';
+    const isAnalyzing = Boolean(
+        currentDescription &&
+        analyzedDescription !== currentDescription &&
+        !analysisMessage
+    );
+
     const handleCoverFile = (file) => {
 
         if (!file) return;
@@ -122,6 +187,9 @@ function CreateEventPage() {
         const { name, value, type, checked, files, dataset } = event.target;
 
         setError('');
+        if (name === 'description') {
+            setAnalysisError(null);
+        }
 
         if (name === 'coverImage') {
             handleCoverFile(files[0]);
@@ -218,7 +286,26 @@ function CreateEventPage() {
     setError('');
     setIsSubmitting(true);
 
-    try {
+        try {
+            let scores = formData.personality;
+            const description = formData.description.trim();
+
+            if (analyzedDescription !== description || !hasValidTraitScores(scores)) {
+                const result = await analyzeEvent(description);
+                if (!hasValidTraitScores(result.scores)) {
+                    throw new Error('Unable to analyze all event traits. Please try again.');
+                }
+                scores = result.scores;
+                setFormData((current) => ({
+                    ...current,
+                    personality: {
+                        ...current.personality,
+                        ...scores,
+                    },
+                }));
+                setAnalyzedDescription(description);
+                setAnalysisError(null);
+            }
 
         const data = new FormData();
 
@@ -260,22 +347,22 @@ function CreateEventPage() {
 
         data.append(
             'adventurous',
-            formData.personality.adventurous
+            scores.adventurous
         );
 
         data.append(
             'social',
-            formData.personality.social
+            scores.social
         );
 
         data.append(
             'creative',
-            formData.personality.creative
+            scores.creative
         );
 
         data.append(
             'energetic',
-            formData.personality.energetic
+            scores.energetic
         );
 
         data.append('latitude', formData.location[0]);
@@ -599,42 +686,72 @@ navigate(`/event/${createdEvent._id}`);
                                 the right people.
                             </p>
 
-                            <div className="create-event__traits">
+                            {analysisMessage && (
+                                <p
+                                    className="create-event__analysis-status"
+                                    role="alert"
+                                >
+                                    {analysisMessage}
+                                </p>
+                            )}
+
+                            <div
+                                className="create-event__traits"
+                                aria-busy={isAnalyzing}
+                            >
 
                                 {personalityTraits.map(({ id, left, right }) => (
 
                                     <div
-                                        className={`create-event__trait create-event__trait--${id}`}
+                                        className={`create-event__trait create-event__trait--${id}${isAnalyzing ? ' is-loading' : ''}`}
                                         key={id}
                                         style={{
                                             '--trait-value': `${formData.personality[id]}%`
                                         }}
                                     >
 
-                                        <div className="create-event__trait-labels">
+                                        <div className="create-event__trait-content">
 
-                                            <span>
-                                                <strong>{right}</strong>{' '}
-                                                {formData.personality[id]}%
-                                            </span>
+                                            <div className="create-event__trait-labels">
 
-                                            <span>
-                                                {100 - formData.personality[id]}%{' '}
-                                                <strong>{left}</strong>
-                                            </span>
+                                                <span>
+                                                    <strong>{right}</strong>{' '}
+                                                    {formData.personality[id]}%
+                                                </span>
+
+                                                <span>
+                                                    {100 - formData.personality[id]}%{' '}
+                                                    <strong>{left}</strong>
+                                                </span>
+
+                                            </div>
+
+                                            <input
+                                                id={`personality-${id}`}
+                                                name={`personality.${id}`}
+                                                type="range"
+                                                min="0"
+                                                max="100"
+                                                value={formData.personality[id]}
+                                                onChange={handleChange}
+                                                aria-label={`${left} to ${right}`}
+                                                disabled={isAnalyzing}
+                                            />
 
                                         </div>
 
-                                        <input
-                                            id={`personality-${id}`}
-                                            name={`personality.${id}`}
-                                            type="range"
-                                            min="0"
-                                            max="100"
-                                            value={formData.personality[id]}
-                                            onChange={handleChange}
-                                            aria-label={`${left} to ${right}`}
-                                        />
+                                        {isAnalyzing && (
+                                            <div
+                                                className="create-event__trait-skeleton"
+                                                aria-hidden="true"
+                                            >
+                                                <div className="create-event__trait-skeleton-labels">
+                                                    <span />
+                                                    <span />
+                                                </div>
+                                                <span className="create-event__trait-skeleton-track" />
+                                            </div>
+                                        )}
 
                                     </div>
 
@@ -901,7 +1018,7 @@ navigate(`/event/${createdEvent._id}`);
                 <button
                     className="create-event__submit"
                     type="submit"
-                    disabled={isSubmitting || categoriesLoading}
+                    disabled={isSubmitting || categoriesLoading || isAnalyzing}
                 >
                     {isSubmitting ? 'Creating event...' : 'Create event'}
                 </button>

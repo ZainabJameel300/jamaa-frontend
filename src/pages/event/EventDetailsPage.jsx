@@ -6,6 +6,7 @@ import 'leaflet/dist/leaflet.css';
 import { getEvents } from '../../services/eventService';
 import { createBooking, myBookings } from '../../services/bookingService';
 import { useAuth } from '../../context/AuthContext';
+import GoogleMapsClickHandler from '../../components/GoogleMapsClickHandler';
 import Skeleton from '../../components/Skeleton';
 import { calculatePersonalityMatch } from '../../../utils/personalityMatch';
 import './EventDetailsPage.css';
@@ -143,7 +144,7 @@ function EventDetailsPage() {
           ? bookings.find((booking) => {
             const bookedEventId = booking.event?._id || booking.event?.id || booking.event;
             return bookedEventId === eventId
-              && ['Pending', 'Approved'].includes(booking.status);
+              && ['Pending', 'Approved', 'Payment Pending'].includes(booking.status);
           })
           : null;
 
@@ -242,16 +243,38 @@ function EventDetailsPage() {
       return;
     }
 
+    const paymentTab = window.open('', '_blank');
+    if (paymentTab) paymentTab.opener = null;
+
     setBookingError('');
     setIsBooking(true);
 
     try {
       const booking = await createBooking(event._id || event.id, {});
+      if (booking?.payment_required) {
+        if (!booking.payment_url) {
+          throw new Error('Payment started, but the checkout page could not be opened.');
+        }
+        if (paymentTab) {
+          if (!booking.booking_id) {
+            throw new Error('Booking was created, but the ticket could not be opened.');
+          }
+          paymentTab.location.assign(booking.payment_url);
+          navigate(`/tickets/${booking.booking_id}`);
+        } else {
+          window.location.assign(booking.payment_url);
+        }
+        return;
+      }
+
+      if (paymentTab) paymentTab.close();
+
       if (!booking?._id) {
         throw new Error('Booking was created, but the ticket could not be opened.');
       }
       navigate(`/tickets/${booking._id}`);
     } catch (requestError) {
+      if (paymentTab && !paymentTab.closed) paymentTab.close();
       setBookingError(
         requestError?.response?.data?.message
           || requestError?.message
@@ -335,6 +358,7 @@ function EventDetailsPage() {
                 scrollWheelZoom={false}
                 className="event-details__map-canvas"
               >
+                <GoogleMapsClickHandler coordinates={coordinates} />
                 <TileLayer
                   attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                   url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -400,8 +424,8 @@ function EventDetailsPage() {
                       <span style={{ '--trait-width': `${eventValue}%` }} />
                     </div>
                     <div className="event-details__trait-values">
-                      <span>{userValue}%</span>
-                      <span>{eventValue}%</span>
+                      <span>{Math.round(userValue)}%</span>
+                      <span>{Math.round(eventValue)}%</span>
                     </div>
                   </div>
                 );
@@ -460,7 +484,10 @@ function EventDetailsPage() {
                   type="button"
                   onClick={() => navigate(`/tickets/${activeBooking._id}`)}
                 >
-                  Already booked · View ticket <span aria-hidden="true">→</span>
+                  {activeBooking.status === 'Payment Pending'
+                    ? 'Payment pending · Check status'
+                    : 'Already booked · View ticket'}
+                  <span aria-hidden="true">→</span>
                 </button>
               ) : (
                 <button
@@ -474,7 +501,9 @@ function EventDetailsPage() {
                     : isCheckingBooking
                       ? 'Checking booking…'
                       : user
-                        ? 'Book now'
+                        ? event.isPaid && event.price > 0
+                          ? 'Pay and book'
+                          : 'Book now'
                         : 'Sign in to book'}
                   {!isBooking && !isCheckingBooking && <span aria-hidden="true">→</span>}
                 </button>
