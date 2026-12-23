@@ -12,4 +12,9 @@ const create = async (roomId, text) => {
   return response.data
 }
 
-export { index, create }
+const getOrCreateRoom = async (eventId) => {
+    const response = await api.post(`/chat/room/${eventId}`)
+    return response.data
+}
+
+export { index, create, getOrCreateRoom }
