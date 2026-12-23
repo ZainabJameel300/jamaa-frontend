@@ -38,6 +38,12 @@
   font-size: 1rem;
 }
 
+.create-event__analysis-status {
+  margin: 0 0 14px;
+  color: #a33c32;
+  font-size: 0.875rem;
+}
+
 .create-event__card {
   width: 100%;
   min-width: 0;
@@ -340,6 +346,76 @@
 
 .create-event__trait-labels strong {
   font-weight: 700;
+}
+
+.create-event__trait {
+  position: relative;
+}
+
+.create-event__trait-content {
+  position: relative;
+  transition: opacity 180ms ease;
+}
+
+.create-event__trait.is-loading .create-event__trait-content {
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.create-event__trait-skeleton {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 12px 10px;
+  gap: 10px;
+  align-content: start;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.create-event__trait-skeleton-labels {
+  display: flex;
+  justify-content: space-between;
+}
+
+.create-event__trait-skeleton-labels span,
+.create-event__trait-skeleton-track {
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--trait-background) 20%,
+    var(--ivory) 50%,
+    var(--trait-background) 80%
+  );
+  background-size: 200% 100%;
+  animation: trait-skeleton-shimmer 1.2s ease-in-out infinite;
+}
+
+.create-event__trait-skeleton-labels span:first-child {
+  width: 34%;
+}
+
+.create-event__trait-skeleton-labels span:last-child {
+  width: 42%;
+}
+
+.create-event__trait-skeleton-track {
+  display: block;
+  width: 100%;
+  height: 10px;
+}
+
+@keyframes trait-skeleton-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .create-event__trait-skeleton-labels span,
+  .create-event__trait-skeleton-track {
+    animation: none;
+  }
 }
 
 .create-event__trait--adventurous,

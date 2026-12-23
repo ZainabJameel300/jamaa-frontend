@@ -6,6 +6,7 @@ import 'leaflet/dist/leaflet.css';
 import { getEvents } from '../../services/eventService';
 import { createBooking, myBookings } from '../../services/bookingService';
 import { useAuth } from '../../context/AuthContext';
+import GoogleMapsClickHandler from '../../components/GoogleMapsClickHandler';
 import Skeleton from '../../components/Skeleton';
 import { calculatePersonalityMatch } from '../../../utils/personalityMatch';
 import './EventDetailsPage.css';
@@ -357,6 +358,7 @@ function EventDetailsPage() {
                 scrollWheelZoom={false}
                 className="event-details__map-canvas"
               >
+                <GoogleMapsClickHandler coordinates={coordinates} />
                 <TileLayer
                   attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                   url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

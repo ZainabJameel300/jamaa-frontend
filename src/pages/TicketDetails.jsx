@@ -5,11 +5,11 @@ import {
     cancelBooking,
     verifyBookingPayment
 } from "../services/bookingService";
-import { getBookingbyId, cancelBooking } from "../services/bookingService";
 import Skeleton from "../components/Skeleton";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {faArrowLeft,faImage,faLock,faGlobe} from "@fortawesome/free-solid-svg-icons";
 import { MapContainer, TileLayer, CircleMarker } from "react-leaflet";
+import GoogleMapsClickHandler from "../components/GoogleMapsClickHandler";
 import "leaflet/dist/leaflet.css";
 import "../style/TicketDetails.css";
 
@@ -40,18 +40,36 @@ function TicketDetails() {
     useEffect(() => {
         let isCurrent = true;
 
-        getBookingbyId(bookingId)
-            .then((response) => {
-                if (isCurrent) setBooking(response);
-            })
-            .catch((err) => {
+        async function loadBookingAndCheckPayment() {
+            try {
+                const response = await getBookingbyId(bookingId);
+                if (!isCurrent) return;
+                setBooking(response);
+
+                if (response.status === "Payment Pending" && response.paymentStatus === "Pending") {
+                    setIsCheckingPayment(true);
+                    try {
+                        await verifyBookingPayment(bookingId);
+                        const updatedBooking = await getBookingbyId(bookingId);
+                        if (isCurrent) setBooking(updatedBooking);
+                    } catch (err) {
+                        if (isCurrent) {
+                            setError(err.response?.data?.message || "Unable to verify payment.");
+                        }
+                    } finally {
+                        if (isCurrent) setIsCheckingPayment(false);
+                    }
+                }
+            } catch (err) {
                 if (isCurrent) {
                     setError(err.response?.data?.message || "Unable to load booking.");
                 }
-            })
-            .finally(() => {
+            } finally {
                 if (isCurrent) setLoading(false);
-            });
+            }
+        }
+
+        loadBookingAndCheckPayment();
 
         return () => {
             isCurrent = false;
@@ -202,6 +220,12 @@ function TicketDetails() {
                                 className="ticket-location-map"
                             >
 
+                                <GoogleMapsClickHandler
+                                    coordinates={[
+                                        event.location.latitude,
+                                        event.location.longitude
+                                    ]}
+                                />
                                 <TileLayer
                                     url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
                                     attribution="&copy; OpenStreetMap contributors"
