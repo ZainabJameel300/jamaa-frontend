@@ -259,37 +259,9 @@ function TicketDetails() {
                     <div className="ticket-booking-field">
                         <h4>Event type</h4>
                         <p>
-                            <FontAwesomeIcon
-                                icon={event.isPublic ? faGlobe : faLock}
-                            />
-                            {" "}
                             {event.isPublic ? "Public Event" : "Private Event"}
                         </p>
                     </div>
-
-                    {booking.status === "Pending" && (
-                        <p className="ticket-booking-message">
-                            Your request is awaiting organizer approval.
-                        </p>
-                    )}
-
-                    {booking.status === "Approved" && (
-                        <p className="ticket-booking-message">
-                            Your booking has been confirmed. See you there!
-                        </p>
-                    )}
-
-                    {booking.status === "Rejected" && (
-                        <p className="ticket-booking-message">
-                            Your booking request has been declined.
-                        </p>
-                    )}
-
-                    {booking.status === "Cancelled" && (
-                        <p className="ticket-booking-message">
-                            You have cancelled this booking.
-                        </p>
-                    )}
 
                     {(booking.status === "Approved" ||
                       booking.status === "Pending") && (
