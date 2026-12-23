@@ -1,6 +1,7 @@
 .skeleton {
   max-width: 100%;
-  background: var(--sage);
+  background: #A3B69B;
+  box-shadow: inset 0 0 0 1px rgba(37, 77, 64, 0.16);
   border-radius: 6px;
 }
 
