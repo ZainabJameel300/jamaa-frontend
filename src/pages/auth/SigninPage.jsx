@@ -23,7 +23,13 @@ function SignInPage() {
     try {
       const signedInUser = await signIn(formData);
       setUser(signedInUser);
-      navigate("/");
+      if(signedInUser.role === "user"){
+
+        navigate("/");
+      }
+      else{
+        navigate(`/profile/${signedInUser._id}`);
+      }
     } catch (err) {
       setError(err?.response?.data?.message || "Something went wrong. Try again.");
     } finally {

@@ -2,13 +2,16 @@ import { Link, NavLink } from "react-router";
 import { useAuth } from "../context/AuthContext";
 import jamaaLogo from "../assets/jamaa_logo3.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCalendarDays, faShieldHalved} from "@fortawesome/free-solid-svg-icons";
+import {
+  faCalendarDays,
+  faShieldHalved,
+} from "@fortawesome/free-solid-svg-icons";
 import { faCompass } from "@fortawesome/free-solid-svg-icons";
 import "../style/Navbar.css";
 import { faPlus, faUser } from "@fortawesome/free-solid-svg-icons";
-import { faMap, faStar,} from "@fortawesome/free-solid-svg-icons";
+import { faMap, faStar } from "@fortawesome/free-solid-svg-icons";
 import { getPersonalityResults } from "../../utils/personalityResults";
-import '../style/Navbar.css';
+import "../style/Navbar.css";
 
 function Navbar() {
   const { logout, user } = useAuth();
@@ -16,19 +19,27 @@ function Navbar() {
 
   return (
     <aside className="sidebar">
-      <Link className="sidebar-brand" to="/">
+      <Link
+        className="sidebar-brand"
+        to={user?.role === "organizer" ? `/profile/${user._id}` : "/"}
+      >
         <img src={jamaaLogo} alt="Jamaa Logo" />
       </Link>
 
       <nav className="sidebar-links">
-        <NavLink to="/" end>
-          <FontAwesomeIcon icon={faMap} />
-          Discover
-        </NavLink>
-        <NavLink to="/event" end>
-          <FontAwesomeIcon icon={faCompass} />
-          Browse events
-        </NavLink>
+        {user?.role !== "organizer" && (
+          <>
+            <NavLink to="/" end>
+              <FontAwesomeIcon icon={faMap} />
+              Discover
+            </NavLink>
+
+            <NavLink to="/event" end>
+              <FontAwesomeIcon icon={faCompass} />
+              Browse events
+            </NavLink>
+          </>
+        )}
 
         {user?.role === "organizer" && (
           <NavLink to="/event/create">
@@ -58,7 +69,6 @@ function Navbar() {
             Admin Dashboard
           </NavLink>
         )}
-
       </nav>
 
       <div className="sidebar-footer">
