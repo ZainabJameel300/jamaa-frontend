@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import socket from '../socket'
 import * as chatService from '../services/chat'
+import { useAuth } from '../context/AuthContext'
 
 function Chat() {
   const { roomId } = useParams();
@@ -11,6 +12,7 @@ function Chat() {
 
 function ChatRoom({ roomId }) {
   const navigate = useNavigate()
+  const { user } = useAuth()
 
   const [isConnected, setIsConnected] = useState(socket.connected)
   const [formData, setFormData] = useState('')
@@ -152,12 +154,33 @@ function ChatRoom({ roomId }) {
             {messages.length === 0 ? (
               <p className="chat-room-empty">No messages yet. Start the conversation.</p>
             ) : (
-              messages.map((message) => (
-                <article className="chat-room-message" key={message.id}>
-                  <p className="chat-room-message-author">{message.username}</p>
-                  <p>{message.text}</p>
-                </article>
-              ))
+              messages.map((message) => {
+                const isOwnMessage = message.userId === user?._id
+                const initial = message.fullName?.trim()?.charAt(0)?.toUpperCase() || '?'
+
+                return (
+                  <article
+                    className={`chat-room-message ${
+                      isOwnMessage ? 'chat-room-message--mine' : 'chat-room-message--other'
+                    }`}
+                    key={message.id}
+                  >
+                    <div className="chat-room-message-avatar" aria-hidden="true">
+                      {message.avatar ? (
+                        <img src={message.avatar} alt="" />
+                      ) : (
+                        <span>{initial}</span>
+                      )}
+                    </div>
+                    <div className="chat-room-message-content">
+                      <p className="chat-room-message-author">
+                        {message.fullName || 'User'}
+                      </p>
+                      <p>{message.text}</p>
+                    </div>
+                  </article>
+                )
+              })
             )}
           </div>
         )}

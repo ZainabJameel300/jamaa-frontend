@@ -424,8 +424,8 @@ function EventDetailsPage() {
                       <span style={{ '--trait-width': `${eventValue}%` }} />
                     </div>
                     <div className="event-details__trait-values">
-                      <span>{userValue}%</span>
-                      <span>{eventValue}%</span>
+                      <span>{Math.round(userValue)}%</span>
+                      <span>{Math.round(eventValue)}%</span>
                     </div>
                   </div>
                 );

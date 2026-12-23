@@ -325,19 +325,8 @@ function TicketDetails() {
                         </p>
                     </div>
 
-                    {booking.status === "Pending" && (
-                        <p className="ticket-booking-message">
-                            {booking.paymentStatus === "Paid"
-                                ? "Your payment is confirmed. Your request is awaiting organizer approval."
-                                : "Your request is awaiting organizer approval."}
-                        </p>
-                    )}
-
                     {booking.status === "Payment Pending" && (
                         <>
-                            <p className="ticket-booking-message">
-                                Your payment is awaiting confirmation. This booking is not a ticket yet.
-                            </p>
                             <button
                                 className="cancel-booking-button"
                                 onClick={handleVerifyPayment}
