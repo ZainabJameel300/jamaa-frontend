@@ -1,17 +1,9 @@
 import { useEffect, useState } from 'react';
 import L from 'leaflet';
 import { useNavigate } from 'react-router';
-import {
-    MapContainer,
-    Marker,
-    TileLayer,
-    useMap,
-    useMapEvents
-} from 'react-leaflet';
-
+import {MapContainer,Marker,TileLayer,useMap,useMapEvents} from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import './CreateEventPage.css';
-
 import { analyzeEvent, createEvent } from '../../services/eventService';
 import { getAllCategories } from '../../services/categoryService';
 
@@ -290,9 +282,9 @@ function CreateEventPage() {
 
     const handleSubmit = async (event) => {
 
-        event.preventDefault();
-        setError('');
-        setIsSubmitting(true);
+    event.preventDefault();
+    setError('');
+    setIsSubmitting(true);
 
         try {
             let scores = formData.personality;
@@ -315,51 +307,87 @@ function CreateEventPage() {
                 setAnalysisError(null);
             }
 
-            await createEvent({
-                title: formData.title,
-                descreption: formData.description,
-                capacity: Number(formData.capacity),
-                isPublic: formData.visibility === 'public',
-                isPaid: formData.ticketType === 'paid',
+        const data = new FormData();
 
-                category: formData.categories,
+        data.append('title', formData.title);
+        data.append('descreption', formData.description);
+        data.append('capacity', formData.capacity);
 
-                startDate: formData.startDate,
-                startTime: formData.startTime,
-                endDate: formData.endDate,
-                endTime: formData.endTime,
+        data.append(
+            'isPublic',
+            formData.visibility === 'public'
+        );
 
-                price: formData.ticketType === 'paid'
-                    ? Number(formData.price)
-                    : 0,
+        data.append(
+            'isPaid',
+            formData.ticketType === 'paid'
+        );
 
-                activity: formData.activities
-                    .map((activity) => activity.trim())
-                    .filter(Boolean),
+        formData.categories.forEach((category) => {
+    data.append('category[]', category);
+});
 
-                adventurous: scores.adventurous,
-                social: scores.social,
-                creative: scores.creative,
-                energetic: scores.energetic,
+        data.append('startDate', formData.startDate);
+        data.append('startTime', formData.startTime);
+        data.append('endDate', formData.endDate);
+        data.append('endTime', formData.endTime);
 
-                latitude: formData.location[0],
-                longitude: formData.location[1],
-            });
+        data.append(
+            'price',
+            formData.ticketType === 'paid'
+                ? Number(formData.price)
+                : 0
+        );
 
-            navigate('/dashboard');
+        formData.activities.forEach((activity) => {
+    if (activity.trim()) {
+        data.append('activity[]', activity.trim());
+    }
+});
 
-        } catch (submitError) {
+        data.append(
+            'adventurous',
+            scores.adventurous
+        );
 
-            setError(
-                submitError?.response?.data?.message ||
-                submitError?.message ||
-                'Unable to create event.'
-            );
+        data.append(
+            'social',
+            scores.social
+        );
 
-        } finally {
-            setIsSubmitting(false);
+        data.append(
+            'creative',
+            scores.creative
+        );
+
+        data.append(
+            'energetic',
+            scores.energetic
+        );
+
+        data.append('latitude', formData.location[0]);
+        data.append('longitude', formData.location[1]);
+
+        // Append the selected image
+        if (formData.coverImage) {
+            data.append('image', formData.coverImage);
         }
-    };
+const createdEvent = await createEvent(data);
+
+navigate(`/event/${createdEvent._id}`);
+
+    } catch (submitError) {
+
+        setError(
+            submitError?.response?.data?.message ||
+            submitError?.message ||
+            'Unable to create event.'
+        );
+
+    } finally {
+        setIsSubmitting(false);
+    }
+};
 
     return (
         <main className="create-event">

@@ -321,10 +321,6 @@ function TicketDetails() {
                     <div className="ticket-booking-field">
                         <h4>Event type</h4>
                         <p>
-                            <FontAwesomeIcon
-                                icon={event.isPublic ? faGlobe : faLock}
-                            />
-                            {" "}
                             {event.isPublic ? "Public Event" : "Private Event"}
                         </p>
                     </div>
@@ -369,7 +365,6 @@ function TicketDetails() {
                             You have cancelled this booking.
                         </p>
                     )}
-
                     {(booking.status === "Approved" ||
                       (booking.status === "Pending" && booking.paymentStatus !== "Pending")) && (
 

@@ -122,3 +122,29 @@
 .my-event-dropdown .delete-event-button:hover {
     background-color: #FBEAEA;
 }
+.my-event-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.my-event-chat-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid #254D40;
+    border-radius: 8px;
+    background-color: transparent;
+    color: #254D40;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.my-event-chat-button:hover {
+    background-color: #254D40;
+    color: white;
+}
